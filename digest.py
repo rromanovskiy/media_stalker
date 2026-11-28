@@ -60,17 +60,23 @@ def clean(text, limit=250):
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
 
 
+GENERIC_SEGMENTS = {
+    "all", "index", "feed", "rss", "atom", "news", "list", "page", "rubrics", "rubric", "category",
+    "categories", "tag", "tags", "topic", "topics", "section", "sections", "ru", "en",
+}
+
+
 def feed_ok(page_url, feed_url):
     """Страница раздела не должна подменяться общей лентой всего сайта:
-    берём найденную ленту, только если в её адресе есть название раздела."""
+    берём найденную ленту, только если в её адресе есть название именно этого раздела."""
     p = urlparse(page_url)
     if "youtube.com" in p.netloc.lower():
         return True
     parts = [x for x in p.path.lower().split("/") if x]
     if not parts:
         return True  # главная страница: общая лента подходит
-    key = parts[-1]
-    return len(key) >= 3 and key in feed_url.lower()
+    keys = [x for x in parts if x not in GENERIC_SEGMENTS and len(x) >= 4 and not x.isdigit()]
+    return bool(keys) and keys[-1] in feed_url.lower()
 
 
 def find_feed(url, soup):
@@ -149,6 +155,13 @@ def candidates(url, soup):
         if SKIP_PATH.search(p.path) or (p.path.count("/") < 2 and "-" not in p.path):
             continue
         title = clean(a.get_text(" ", strip=True), 300)
+        hd = a.find(["h1", "h2", "h3", "h4", "h5"])
+        if hd:
+            ht = clean(hd.get_text(" ", strip=True), 300)
+            if len(ht) >= 25:
+                title = ht
+        if len(title) > 200:
+            title = title[:200].rsplit(" ", 1)[0] + "…"
         if len(title) < 25 or href in seen:
             continue
         seen.add(href)
