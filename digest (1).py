@@ -1,0 +1,686 @@
+#!/usr/bin/env python3
+"""Ежедневный дайджест новых публикаций.
+
+Читает ссылки из sources.txt, находит новые статьи (через RSS, если он есть,
+иначе разбором HTML), хранит историю за последние дни и собирает страницу
+site/index.html. Если заданы переменные окружения, отправляет список
+в Telegram и/или на почту.
+"""
+import html
+import json
+import os
+import re
+import smtplib
+import sys
+import time
+from datetime import datetime
+from email.mime.text import MIMEText
+from urllib.parse import parse_qs, urljoin, urlparse
+from zoneinfo import ZoneInfo
+
+import feedparser
+import requests
+from bs4 import BeautifulSoup
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCES = os.path.join(HERE, "sources.txt")
+STATE = os.path.join(HERE, "seen.json")
+HISTORY = os.path.join(HERE, "history.json")
+OUT_DIR = os.path.join(HERE, "site")
+
+TZ = ZoneInfo("Europe/Prague")
+NOW = datetime.now(TZ)
+TODAY = NOW.date().isoformat()
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DailyDigest/1.0)"}
+TIMEOUT = 20
+MAX_NEW_PER_SOURCE = 30
+MAX_SEEN_PER_SOURCE = 2000
+HISTORY_DAYS = 7
+AI_MODEL = "claude-haiku-5-5"
+MAX_CANDIDATES = 120
+FEED_GUESSES = ["/feed", "/rss", "/feed.xml", "/rss.xml", "/atom.xml", "/index.xml"]
+SKIP_PATH = re.compile(
+    r"/(tag|tags|category|categories|author|authors|page|topic|topics|search|about|contact|login|subscribe)(/|$)",
+    re.I,
+)
+
+
+# ---------- сбор статей ----------
+
+def fetch(url):
+    r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+    r.raise_for_status()
+    return r
+
+
+def clean(text, limit=250):
+    text = BeautifulSoup(text or "", "html.parser").get_text(" ", strip=True)
+    text = re.sub(r"\s+", " ", text)
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
+
+
+def feed_ok(page_url, feed_url):
+    """Страница раздела не должна подменяться общей лентой всего сайта:
+    берём найденную ленту, только если в её адресе есть название раздела."""
+    p = urlparse(page_url)
+    if "youtube.com" in p.netloc.lower():
+        return True
+    parts = [x for x in p.path.lower().split("/") if x]
+    if not parts:
+        return True  # главная страница: общая лента подходит
+    key = parts[-1]
+    return len(key) >= 3 and key in feed_url.lower()
+
+
+def find_feed(url, soup):
+    """Ищем RSS/Atom, который относится именно к этой странице."""
+    candidates = []
+    for link in soup.find_all("link", href=True):
+        t = (link.get("type") or "").lower()
+        if "rss" in t or "atom" in t:
+            c = urljoin(url, link["href"])
+            if feed_ok(url, c):
+                candidates.append(c)
+    p = urlparse(url)
+    if not [x for x in p.path.split("/") if x]:  # только для главной страницы
+        root = "{0.scheme}://{0.netloc}".format(p)
+        candidates += [root + g for g in FEED_GUESSES]
+    for c in candidates:
+        try:
+            parsed = feedparser.parse(fetch(c).content)
+            if parsed.entries:
+                return parsed
+        except Exception:
+            continue
+    return None
+
+
+def from_feed(parsed):
+    items = []
+    for e in parsed.entries:
+        link = e.get("link")
+        title = clean(e.get("title"), 300)
+        if link and title:
+            items.append({"title": title, "subtitle": clean(e.get("summary")), "url": link})
+    return items
+
+
+def _links(url, host, scopes):
+    items, seen = [], set()
+    for scope in scopes:
+        for a in scope.find_all("a", href=True):
+            href = urljoin(url, a["href"]).split("#")[0]
+            p = urlparse(href)
+            if p.netloc != host or href.rstrip("/") == url.rstrip("/"):
+                continue
+            if SKIP_PATH.search(p.path) or (p.path.count("/") < 2 and "-" not in p.path):
+                continue
+            title = clean(a.get_text(" ", strip=True), 300)
+            if len(title) < 25 or href in seen:
+                continue
+            seen.add(href)
+            items.append({"title": title, "subtitle": "", "url": href})
+    return items
+
+
+def _label(tag):
+    cls = ".".join((tag.get("class") or [])[:2])
+    ident = "#" + tag["id"] if tag.get("id") else ""
+    return (tag.name + ident + ("." + cls if cls else ""))[:40]
+
+
+def candidates(url, soup):
+    """Все ссылки на страницы, похожие на статьи, с контекстом: в каком блоке страницы стоит ссылка.
+    Дальше ИИ решает, какие из них относятся к самому разделу (а не к меню, «популярному» и т.п.)."""
+    host = urlparse(url).netloc
+    for t in soup.find_all(["nav", "footer", "aside"]):
+        t.extract()
+    for t in soup.find_all("header"):
+        if not t.find_parent("article"):
+            t.extract()
+    main = soup.find("main") or soup.find(attrs={"role": "main"})
+    out, seen = [], set()
+    for a in soup.find_all("a", href=True):
+        href = urljoin(url, a["href"]).split("#")[0]
+        p = urlparse(href)
+        if p.netloc != host or href.rstrip("/") == url.rstrip("/"):
+            continue
+        if SKIP_PATH.search(p.path) or (p.path.count("/") < 2 and "-" not in p.path):
+            continue
+        title = clean(a.get_text(" ", strip=True), 300)
+        if len(title) < 25 or href in seen:
+            continue
+        seen.add(href)
+        ctx = "<".join(_label(x) for x in list(a.parents)[:5] if x.name not in ("[document]", "html", "body"))
+        head = ""
+        for h in a.find_all_previous(["h1", "h2", "h3", "h4", "h5"], limit=6):
+            tx = clean(h.get_text(" ", strip=True), 60)
+            if tx and len(tx) <= 40 and not h.find("a"):
+                head = tx
+                break
+        sub = ""
+        card = a.find_parent(["li", "article"])
+        if card and card.find("p"):
+            sub = clean(card.find("p").get_text(" ", strip=True), 200)
+            if len(sub) < 30 or sub == title:
+                sub = ""
+        in_main = main is None or any(x is main for x in a.parents)
+        out.append({"title": title, "subtitle": sub, "url": href, "ctx": ctx, "head": head, "in_main": in_main})
+    return out
+
+
+def llm_pick(src, section, cands):
+    """Просит модель Claude выбрать из ссылок те, что относятся именно к основному списку раздела.
+    Возвращает список индексов или None, если ответа нет."""
+    key = os.getenv("ANTHROPIC_API_KEY")
+    if not key or not cands:
+        return None
+    lines = [
+        f"{n}. [{c['ctx']}] блок: {c['head'] or '-'} | {c['title']} | {urlparse(c['url']).path}"
+        for n, c in enumerate(cands)
+    ]
+    prompt = (
+        f"Ты помогаешь собирать новые материалы с сайта СМИ. Страница раздела: {src} "
+        f"(пользователь называет этот раздел «{section}»).\n"
+        "Ниже пронумерованные ссылки, найденные на странице. В квадратных скобках цепочка HTML-контейнеров "
+        "(от ближайшего к дальнему), затем название ближайшего блока, заголовок ссылки и путь адреса.\n"
+        "Выбери ссылки, которые ведут на материалы (статьи, расследования, репортажи, видео), относящиеся "
+        "именно к этому разделу и входящие в его основной список. Не выбирай: баннеры, рекламу, блоки "
+        "«популярное», «читайте также», «последние новости», «лента новостей», материалы других разделов, "
+        "рубрики, теги, авторов, ссылки на разделы сайта, пагинацию. Если сомневаешься, выбирай только то, "
+        "что уверенно относится к основному списку раздела.\n"
+        "Ответ: только JSON-массив номеров, например [0, 2, 5]. Если подходящих нет, верни [].\n\n"
+        + "\n".join(lines)
+    )
+    for attempt in range(2):
+        try:
+            r = requests.post(
+                "https://api.anthropic.com/v1/messages",
+                headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                json={"model": AI_MODEL, "max_tokens": 1000, "messages": [{"role": "user", "content": prompt}]},
+                timeout=90,
+            )
+            r.raise_for_status()
+            text = "".join(b.get("text", "") for b in r.json().get("content", []))
+            m = re.search(r"\[[\d,\s]*\]", text)
+            if m:
+                return [i for i in json.loads(m.group(0)) if isinstance(i, int) and 0 <= i < len(cands)]
+        except Exception as e:
+            print(f"[!] ИИ ({src}): {why(e)}", file=sys.stderr)
+        time.sleep(3)
+    return None
+
+
+def from_html(url, soup, selector=None):
+    """Запасной вариант без RSS: берём ссылки, похожие на статьи, из основной части страницы.
+    Если в sources.txt указан селектор, ищем только внутри него."""
+    host = urlparse(url).netloc
+    if selector:
+        return _links(url, host, soup.select(selector))
+    for t in soup.find_all(["nav", "footer", "aside"]):
+        t.extract()
+    for t in soup.find_all("header"):
+        if not t.find_parent("article"):
+            t.extract()
+    main = soup.find("main") or soup.find(attrs={"role": "main"})
+    items = _links(url, host, [main]) if main else []
+    return items or _links(url, host, [soup])
+
+
+def fill_subtitle(item):
+    """Подзаголовок для новой статьи берём из meta description страницы."""
+    if item["subtitle"] or urlparse(item["url"]).netloc in ("t.me", "fbk.info"):
+        return
+    try:
+        soup = BeautifulSoup(fetch(item["url"]).text, "html.parser")
+        for attrs in ({"property": "og:description"}, {"name": "description"}):
+            tag = soup.find("meta", attrs=attrs)
+            if tag and tag.get("content"):
+                item["subtitle"] = clean(tag["content"])
+                return
+    except Exception:
+        pass
+
+
+def from_telegram(url):
+    """Публичный Telegram-канал читаем через веб-версию t.me/s/<канал>."""
+    name = urlparse(url).path.strip("/").split("/")[-1]
+    soup = BeautifulSoup(fetch(f"https://t.me/s/{name}").text, "html.parser")
+    items = []
+    for w in soup.select(".tgme_widget_message_wrap"):
+        a = w.select_one("a.tgme_widget_message_date")
+        t = w.select_one(".tgme_widget_message_text")
+        if not (a and t and a.get("href")):
+            continue
+        lines = [l for l in t.get_text("\n", strip=True).split("\n") if l.strip()]
+        if lines:
+            items.append({"title": clean(lines[0], 200), "subtitle": clean(" ".join(lines[1:])), "url": a["href"]})
+    return items
+
+
+def from_fbk(url, page):
+    """fbk.info (Next.js): список расследований лежит в данных страницы, а не в HTML-ссылках."""
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', page)
+    blob = "".join(json.loads('"' + c + '"') for c in chunks)
+    i = blob.find('"investigationsList":')
+    if i < 0:
+        return []
+    start = blob.index("[", i)
+    data, _ = json.JSONDecoder().raw_decode(blob[start:])
+    base = "{0.scheme}://{0.netloc}/ru/investigations/".format(urlparse(url))
+    items = []
+    for d in data:
+        title, slug = clean(d.get("title") or "", 300), d.get("slug")
+        if title and slug:
+            items.append({"title": title, "subtitle": clean(d.get("description") or ""), "url": base + slug})
+    return items
+
+
+def collect(url, selector=None):
+    """Возвращает (способ, элементы). Способ «html» значит: это кандидаты, их ещё нужно отфильтровать."""
+    p = urlparse(url)
+    host = p.netloc.lower()
+    if host in ("t.me", "telegram.me"):
+        return "telegram", from_telegram(url)
+    if "youtube.com" in host and "list" in parse_qs(p.query):
+        feed = "https://www.youtube.com/feeds/videos.xml?playlist_id=" + parse_qs(p.query)["list"][0]
+        return "RSS", from_feed(feedparser.parse(fetch(feed).content))
+    resp = fetch(url)
+    if host.endswith("fbk.info") and "investigations" in p.path:
+        return "данные страницы", from_fbk(url, resp.text)
+    if resp.content[:500].lstrip().lower().startswith((b"<?xml", b"<rss", b"<feed")):
+        return "RSS", from_feed(feedparser.parse(resp.content))  # сама ссылка ведёт на RSS
+    soup = BeautifulSoup(resp.text, "html.parser")
+    if selector:
+        return "селектор", from_html(url, soup, selector)
+    parsed = find_feed(url, soup)
+    if parsed:
+        return "RSS раздела", from_feed(parsed)
+    return "html", candidates(url, soup)
+
+
+def why(e):
+    r = getattr(e, "response", None)
+    return f"ошибка {r.status_code}" if r is not None else type(e).__name__
+
+
+DEFAULT_SECTION = "Расследования"
+
+
+def load_sources():
+    """sources.txt: заголовок раздела в квадратных скобках, под ним ссылки этого раздела."""
+    section, out = DEFAULT_SECTION, []
+    with open(SOURCES, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("[") and line.endswith("]"):
+                section = line[1:-1].strip() or DEFAULT_SECTION
+            else:
+                url, _, selector = line.partition("|")
+                out.append((section, url.strip(), selector.strip() or None))
+    return out
+
+
+def load_json(path, default):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+
+
+# ---------- страница ----------
+
+CSS = """
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:linear-gradient(135deg,#3b2fd0 0%,#7b24a6 55%,#b01f7e 100%);background-attachment:fixed;color:#1c1b29;
+padding:28px 16px 48px}
+main{max-width:1480px;margin:0 auto}
+h1{color:#fff;font-size:26px;margin:0 0 4px}
+.sub{color:rgba(255,255,255,.8);margin:0 0 22px;font-size:14px}
+details{background:rgba(255,255,255,.95);border-radius:16px;margin:0 0 14px;padding:4px 20px}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;list-style-position:outside}
+.n{display:inline-block;background:#4a2fc4;color:#fff;border-radius:10px;padding:0 8px;font-size:13px;margin-left:6px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#6b6880;margin:14px 0 6px}
+ul{list-style:none;margin:0 0 12px;padding:0}
+li{position:relative;padding:10px 40px 10px 0;border-top:1px solid #ecebf3}
+li a{color:#3a22b0;font-weight:600;text-decoration:none;font-size:16px;line-height:1.35}
+li a:hover{text-decoration:underline}
+li p{margin:4px 0 0;color:#4b4960;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
+h2{color:#fff;font-size:21px;margin:0 0 12px}
+h2 .n{background:rgba(255,255,255,.22)}
+.sv{position:absolute;right:0;top:8px;border:0;background:none;font-size:21px;line-height:1;cursor:pointer;color:#8a86a3;padding:4px}
+.sv:hover{color:#4a2fc4}
+.sv.on{color:#d99a00}
+.saved-card{background:rgba(255,255,255,.95);border-radius:16px;padding:4px 20px}
+.saved-card ul{margin:0}
+.saved-card li:first-child{border-top:0}
+.src{font-size:12px;color:#6b6880;margin:3px 0 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tools button{border:0;border-radius:12px;padding:8px 14px;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;font-size:13px}
+.tools button:hover{background:rgba(255,255,255,.34)}
+.hint{color:#6b6880;font-size:14px;margin:14px 0}
+.note{color:rgba(255,255,255,.75);font-size:12px;margin:8px 0 0}
+.empty{background:rgba(255,255,255,.95);border-radius:16px;padding:18px 20px;margin:0 0 14px}
+"""
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def day_block(day, sources, is_open, interactive=True):
+    n = sum(len(v) for v in sources.values())
+    label = "Сегодня" if day == TODAY else datetime.fromisoformat(day).strftime("%d.%m.%Y")
+    parts = [f"<details{' open' if is_open else ''}><summary>{label}<span class='n'>{n}</span></summary>"]
+    for src, items in sources.items():
+        parts.append(f"<h3>{esc(urlparse(src).netloc)}</h3><ul>")
+        for i in items:
+            sub = f"<p>{esc(i['subtitle'])}</p>" if i.get("subtitle") else ""
+            btn = "<button class='sv add' title='Сохранить' aria-label='Сохранить'>☆</button>" if interactive else ""
+            parts.append(
+                f"<li data-url='{esc(i['url'])}' data-title='{esc(i['title'])}' "
+                f"data-sub='{esc(i.get('subtitle') or '')}' data-src='{esc(urlparse(src).netloc)}'>"
+                f"<a href='{esc(i['url'])}' target='_blank' rel='noopener'>{esc(i['title'])}</a>{btn}{sub}</li>"
+            )
+        parts.append("</ul>")
+    parts.append("</details>")
+    return "".join(parts)
+
+
+SAVED_HTML = (
+    "<section><h2>Сохраненное<span class='n' id='saved-n'>0</span></h2>"
+    "<div class='saved-card'><ul id='saved-list'></ul>"
+    "<p class='hint' id='saved-empty'>Пока ничего не сохранено. Нажмите ☆ рядом с публикацией, "
+    "и она появится здесь.</p></div>"
+    "<div class='tools'><button id='saved-export'>Скопировать список</button>"
+    "<button id='saved-import'>Вставить список</button>"
+    "<button id='saved-clear'>Очистить всё</button></div>"
+    "<p class='note'>Список хранится только в этом браузере на этом устройстве.</p></section>"
+)
+
+SAVED_JS = r"""
+<script>
+(function () {
+  var KEY = 'digest_saved_v1';
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function store(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); return true; }
+    catch (e) { alert('Не удалось сохранить: браузер не разрешает хранить данные на этой странице.'); return false; }
+  }
+  function isUrl(u) { return typeof u === 'string' && /^https?:\/\//i.test(u); }
+
+  function syncStars() {
+    var urls = load().map(function (x) { return x.url; });
+    document.querySelectorAll('.sv.add').forEach(function (b) {
+      var on = urls.indexOf(b.closest('li').dataset.url) >= 0;
+      b.classList.toggle('on', on);
+      b.textContent = on ? '★' : '☆';
+      b.title = on ? 'Убрать из сохранённого' : 'Сохранить';
+    });
+  }
+
+  function renderSaved() {
+    var list = load(), ul = document.getElementById('saved-list');
+    ul.textContent = '';
+    document.getElementById('saved-n').textContent = list.length;
+    document.getElementById('saved-empty').style.display = list.length ? 'none' : '';
+    list.forEach(function (it) {
+      var li = document.createElement('li');
+      li.dataset.url = it.url;
+      var a = document.createElement('a');
+      a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = it.title;
+      var rm = document.createElement('button');
+      rm.className = 'sv rm'; rm.title = 'Удалить из сохранённого'; rm.textContent = '✕';
+      li.appendChild(a); li.appendChild(rm);
+      if (it.sub) { var p = document.createElement('p'); p.textContent = it.sub; li.appendChild(p); }
+      if (it.src) { var s = document.createElement('p'); s.className = 'src'; s.textContent = it.src; li.appendChild(s); }
+      ul.appendChild(li);
+    });
+  }
+
+  function refresh() { syncStars(); renderSaved(); }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.classList.contains('add')) {
+      var li = t.closest('li'), url = li.dataset.url, list = load();
+      var i = list.findIndex(function (x) { return x.url === url; });
+      if (i >= 0) list.splice(i, 1);
+      else list.unshift({ url: url, title: li.dataset.title, sub: li.dataset.sub, src: li.dataset.src, ts: Date.now() });
+      if (store(list)) refresh();
+    } else if (t.classList.contains('rm')) {
+      var url2 = t.closest('li').dataset.url;
+      if (store(load().filter(function (x) { return x.url !== url2; }))) refresh();
+    } else if (t.id === 'saved-clear') {
+      if (load().length && confirm('Удалить все сохранённые публикации?')) { if (store([])) refresh(); }
+    } else if (t.id === 'saved-export') {
+      var text = JSON.stringify(load());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { alert('Список скопирован.'); },
+          function () { prompt('Скопируйте список:', text); });
+      } else { prompt('Скопируйте список:', text); }
+    } else if (t.id === 'saved-import') {
+      var raw = prompt('Вставьте ранее скопированный список:');
+      if (!raw) return;
+      try {
+        var incoming = JSON.parse(raw), cur = load();
+        var have = {}; cur.forEach(function (x) { have[x.url] = 1; });
+        incoming.forEach(function (x) {
+          if (x && isUrl(x.url) && typeof x.title === 'string' && !have[x.url]) {
+            cur.push({ url: x.url, title: x.title, sub: String(x.sub || ''), src: String(x.src || ''), ts: x.ts || Date.now() });
+            have[x.url] = 1;
+          }
+        });
+        if (store(cur)) refresh();
+      } catch (err) { alert('Не удалось прочитать список: проверьте, что вставлен весь текст.'); }
+    }
+  });
+  refresh();
+})();
+</script>
+"""
+
+
+def render_page(history, section_of, note="", failed=(), interactive=True, report=None):
+    cols = []
+    for sec in dict.fromkeys(section_of.values()):
+        days = []
+        for d in sorted(history, reverse=True):
+            srcs = {u: it for u, it in history[d].items() if it and section_of.get(u) == sec}
+            if srcs:
+                days.append((d, srcs))
+        today_n = sum(len(v) for v in dict(days).get(TODAY, {}).values())
+        col = [f"<section><h2>{esc(sec)}<span class='n'>сегодня: {today_n}</span></h2>"]
+        if not today_n:
+            col.append("<div class='empty'>Сегодня новых публикаций нет.</div>")
+        for idx, (d, srcs) in enumerate(days):
+            col.append(day_block(d, srcs, idx == 0, interactive))
+        col.append("</section>")
+        cols.append("".join(col))
+    if interactive:
+        cols.append(SAVED_HTML)
+    body = []
+    if note:
+        body.append(f"<div class='empty'>{esc(note)}</div>")
+    body.append("<div class='grid'>" + "".join(cols) + "</div>")
+    if interactive and report:
+        rows = []
+        for u, r in report.items():
+            ex = "; ".join("«" + esc(t) + "»" for t in r["sample"])
+            rows.append(
+                f"<li><b>{esc(urlparse(u).netloc + urlparse(u).path)}</b><p>{esc(r['mode'])}: "
+                f"найдено {r['found']}, новых {r['new']}" + (f"<br>примеры: {ex}" if ex else "") + "</p></li>"
+            )
+        body.append(
+            "<details class='diag' style='margin-top:20px'><summary>Проверка источников "
+            f"<span class='n'>{len(report)}</span></summary><ul style='margin:0 0 12px'>" + "".join(rows) + "</ul></details>"
+        )
+    if failed:
+        names = ", ".join(esc(urlparse(u).netloc + urlparse(u).path) + f" ({esc(w)})" for u, w in failed)
+        body.append(f"<p class='sub' style='margin-top:20px'>Не удалось прочитать: {names}</p>")
+    return (
+        "<!doctype html><html lang='ru'><head><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+        "<meta name='robots' content='noindex, nofollow'>"
+        "<title>Новые публикации</title>"
+        f"<style>{CSS}</style></head><body><main>"
+        "<h1>Новые публикации</h1>"
+        f"<p class='sub'>Обновлено {NOW:%d.%m.%Y в %H:%M} (Прага)</p>"
+        + "".join(body)
+        + "</main>" + (SAVED_JS if interactive else "") + "</body></html>"
+    )
+
+
+def render_text(results, section_of):
+    lines = [f"Новые публикации — {NOW:%d.%m.%Y}", ""]
+    for sec in dict.fromkeys(section_of.values()):
+        srcs = {u: it for u, it in results.items() if section_of.get(u) == sec}
+        if not srcs:
+            continue
+        lines += [f"=== {sec} ===", ""]
+        for src, items in srcs.items():
+            lines.append(urlparse(src).netloc)
+            for i in items:
+                lines.append(f"• {i['title']}")
+                if i.get("subtitle"):
+                    lines.append(f"  {i['subtitle']}")
+                lines.append(f"  {i['url']}")
+                lines.append("")
+    return "\n".join(lines)
+
+
+# ---------- доставка (по желанию) ----------
+
+def send_telegram(text):
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if not (token and chat):
+        return
+    for i in range(0, len(text), 3900):
+        requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            data={"chat_id": chat, "text": text[i:i + 3900], "disable_web_page_preview": True},
+            timeout=TIMEOUT,
+        )
+
+
+def send_email(body_html):
+    host, to = os.getenv("SMTP_HOST"), os.getenv("MAIL_TO")
+    if not (host and to):
+        return
+    user, pwd = os.getenv("SMTP_USER", ""), os.getenv("SMTP_PASS", "")
+    msg = MIMEText(body_html, "html", "utf-8")
+    msg["Subject"] = f"Новые публикации — {NOW:%d.%m.%Y}"
+    msg["From"] = user or to
+    msg["To"] = to
+    with smtplib.SMTP_SSL(host, int(os.getenv("SMTP_PORT", "465"))) as s:
+        if user:
+            s.login(user, pwd)
+        s.send_message(msg)
+
+
+# ---------- главный запуск ----------
+
+def main():
+    state = load_json(STATE, {})
+    history = load_json(HISTORY, {})
+    results, baselined, failed, report = {}, 0, [], {}
+    sources = load_sources()
+    section_of = {u: sec for sec, u, _ in sources}
+    use_ai = bool(os.getenv("ANTHROPIC_API_KEY"))
+
+    for _, src, selector in sources:
+        try:
+            mode, items = collect(src, selector)
+        except Exception as e:
+            print(f"[!] {src}: {e}", file=sys.stderr)
+            failed.append((src, why(e)))
+            continue
+        if not items:
+            print(f"[!] {src}: статьи не найдены", file=sys.stderr)
+            failed.append((src, "статьи не найдены"))
+            continue
+        label = mode
+        if mode == "html":
+            label = "HTML + ИИ-фильтр" if use_ai else "HTML (без ИИ)"
+        rep = report[src] = {"mode": label, "found": len(items), "new": 0, "sample": []}
+        known = state.get(src)
+        urls = [i["url"] for i in items]
+
+        if known is None:
+            # Первый запуск для источника: запоминаем текущие статьи, ничего не выдаём.
+            if mode == "html" and use_ai:
+                picks = llm_pick(src, section_of[src], items[:60])
+                rep["sample"] = [items[i]["title"] for i in (picks or [])[:3]]
+            else:
+                rep["sample"] = [i["title"] for i in items[:3]]
+            state[src] = urls
+            baselined += 1
+            print(f"[i] {src}: первый запуск, запомнено {len(urls)} статей")
+            continue
+
+        known_set = set(known)
+        unseen = [i for i in items if i["url"] not in known_set]
+        if mode == "html":
+            unseen = unseen[:MAX_CANDIDATES]
+            if use_ai:
+                picks = llm_pick(src, section_of[src], unseen) if unseen else []
+                if picks is None:
+                    # ИИ не ответил: ничего не запоминаем, попробуем в следующий раз
+                    failed.append((src, "ИИ не ответил"))
+                    continue
+                new = [unseen[i] for i in picks]
+            else:
+                new = [i for i in unseen if i.get("in_main")]
+        else:
+            new = unseen
+        new = new[:MAX_NEW_PER_SOURCE]
+        for i in new:
+            fill_subtitle(i)
+        if new:
+            results[src] = new
+        rep["new"] = len(new)
+        rep["sample"] = [i["title"] for i in new[:2]]
+        state[src] = list(dict.fromkeys(urls + known))[:MAX_SEEN_PER_SOURCE]
+
+    if results:
+        day = history.setdefault(TODAY, {})
+        for src, items in results.items():
+            have = {i["url"] for i in day.get(src, [])}
+            day.setdefault(src, []).extend(i for i in items if i["url"] not in have)
+    history = {d: history[d] for d in sorted(history)[-HISTORY_DAYS:]}
+
+    save_json(STATE, state)
+    save_json(HISTORY, history)
+
+    note = ""
+    if baselined and not any(history.values()):
+        note = "Источники подключены, текущие статьи запомнены. Новые публикации появятся после следующего запуска."
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_page(history, section_of, note, failed, report=report))
+
+    if not results:
+        print("Новых публикаций нет.")
+        return
+    text = render_text(results, section_of)
+    print(text)
+    send_telegram(text)
+    send_email(render_page({TODAY: results}, section_of, interactive=False))
+
+
+if __name__ == "__main__":
+    main()
