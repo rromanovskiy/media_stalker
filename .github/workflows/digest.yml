@@ -1,0 +1,75 @@
+name: Daily digest
+
+on:
+  schedule:
+    # 18:00 по Праге = 16:00 UTC летом и 17:00 UTC зимой.
+    # Запускаем в оба часа, а нужный выбирает задача «gate».
+    - cron: "0 16 * * *"
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        run: |
+          H=$(TZ=Europe/Prague date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$H" != "18" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  digest:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Собрать дайджест
+        run: |
+          pip install -r requirements.txt
+          python digest.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Зашифровать страницу паролем
+        run: |
+          npx --yes staticrypt@3 site/index.html \
+            -p "$PAGE_PASSWORD" --short -d docs \
+            --template-title "Дайджест" \
+            --template-instructions "Введите пароль"
+        env:
+          PAGE_PASSWORD: ${{ secrets.PAGE_PASSWORD }}
+
+      - name: Сохранить состояние и страницу
+        run: |
+          git config user.name "digest-bot"
+          git config user.email "digest-bot@users.noreply.github.com"
+          git add seen.json history.json .staticrypt.json docs
+          git diff --cached --quiet || (git commit -m "Digest $(date -u +%F)" && git push)
