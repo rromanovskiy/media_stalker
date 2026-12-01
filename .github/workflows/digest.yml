@@ -2,14 +2,15 @@ name: Daily digest
 
 on:
   schedule:
-    # Около 18:00 по Праге (16 часов UTC летом, 17 часов UTC зимой). Нужный час выбирает задача «gate».
-    # Минуты 7 и 37, а не 00: на круглые часы у GitHub самая большая нагрузка, и запуски там теряются.
-    # Вторая минута (37) страхует на случай, если GitHub пропустит первую.
-    - cron: "7 16 * * *"
-    - cron: "7 17 * * *"
-    - cron: "37 16 * * *"
-    - cron: "37 17 * * *"
+    # GitHub запускает расписание с опозданием, иногда на несколько часов, поэтому точное время не угадываем.
+    # Событий за день несколько, а задача «gate» сама решает, пора ли собирать дайджест:
+    # собираем при первом же событии после 18:00 по Праге, если сегодня дайджест ещё не собирался.
+    - cron: "17 14-22 * * *"
   workflow_dispatch:
+    inputs:
+      recent:
+        description: "Показать последние N материалов каждого источника (0 - только новые)"
+        default: "0"
 
 permissions:
   contents: write
@@ -24,13 +25,28 @@ jobs:
     outputs:
       run: ${{ steps.check.outputs.run }}
     steps:
+      - uses: actions/checkout@v4
+
       - id: check
         run: |
-          H=$(TZ=Europe/Prague date +%H)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$H" != "18" ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
+          if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          NOW=$(date -u +%s)
+          T18=$(TZ=Europe/Prague date -d "today 18:00" +%s)
+          if [ "$NOW" -ge "$T18" ]; then
+            BOUNDARY=$T18
+          else
+            BOUNDARY=$(TZ=Europe/Prague date -d "yesterday 18:00" +%s)
+          fi
+          LAST=$(tr -dc '0-9' < last_run.txt 2>/dev/null || true)
+          LAST=${LAST:-0}
+          echo "сейчас=$NOW граница=$BOUNDARY последний_сбор=$LAST"
+          if [ "$LAST" -lt "$BOUNDARY" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
           fi
 
   digest:
@@ -50,6 +66,7 @@ jobs:
           python digest.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RECENT: ${{ github.event.inputs.recent }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -72,7 +89,8 @@ jobs:
 
       - name: Сохранить состояние и страницу
         run: |
+          date -u +%s > last_run.txt
           git config user.name "digest-bot"
           git config user.email "digest-bot@users.noreply.github.com"
-          git add seen.json history.json .staticrypt.json docs
+          git add seen.json history.json .staticrypt.json last_run.txt docs
           git diff --cached --quiet || (git commit -m "Digest $(date -u +%F)" && git push)
