@@ -154,12 +154,14 @@ def candidates(url, soup):
             continue
         if SKIP_PATH.search(p.path) or (p.path.count("/") < 2 and "-" not in p.path):
             continue
-        title = clean(a.get_text(" ", strip=True), 300)
+        full = clean(a.get_text(" ", strip=True), 400)
+        title, used_head = full, False
         hd = a.find(["h1", "h2", "h3", "h4", "h5"])
         if hd:
             ht = clean(hd.get_text(" ", strip=True), 300)
             if len(ht) >= 25:
-                title = ht
+                title, used_head = ht, True
+        blob = (not used_head) and len(full) > 90
         if len(title) > 200:
             title = title[:200].rsplit(" ", 1)[0] + "…"
         if len(title) < 25 or href in seen:
@@ -179,31 +181,43 @@ def candidates(url, soup):
             if len(sub) < 30 or sub == title:
                 sub = ""
         in_main = main is None or any(x is main for x in a.parents)
-        out.append({"title": title, "subtitle": sub, "url": href, "ctx": ctx, "head": head, "in_main": in_main})
+        out.append({"title": title, "subtitle": sub, "url": href, "ctx": ctx, "head": head, "in_main": in_main,
+                    "blob": blob, "text": full if blob else ""})
     return out
 
 
+def _norm(x):
+    return re.sub(r"\s+", " ", x or "").strip()
+
+
 def llm_pick(src, section, cands):
-    """Просит модель Claude выбрать из ссылок те, что относятся именно к основному списку раздела.
-    Возвращает список индексов или None, если ответа нет."""
+    """Просит модель Claude выбрать из ссылок те, что относятся именно к основному списку раздела,
+    а у «склеенных» карточек (рубрика+заголовок+лид+дата в одной ссылке) ещё и выделить заголовок.
+    Возвращает список (номер, заголовок или None, подзаголовок или None) либо None, если ответа нет."""
     key = os.getenv("ANTHROPIC_API_KEY")
     if not key or not cands:
         return None
-    lines = [
-        f"{n}. [{c['ctx']}] блок: {c['head'] or '-'} | {c['title']} | {urlparse(c['url']).path}"
-        for n, c in enumerate(cands)
-    ]
+    lines = []
+    for n, c in enumerate(cands):
+        shown = c["text"] if c.get("blob") else c["title"]
+        flag = " ⚑" if c.get("blob") else ""
+        lines.append(f"{n}.{flag} [{c['ctx']}] блок: {c['head'] or '-'} | {shown} | {urlparse(c['url']).path}")
     prompt = (
         f"Ты помогаешь собирать новые материалы с сайта СМИ. Страница раздела: {src} "
         f"(пользователь называет этот раздел «{section}»).\n"
         "Ниже пронумерованные ссылки, найденные на странице. В квадратных скобках цепочка HTML-контейнеров "
-        "(от ближайшего к дальнему), затем название ближайшего блока, заголовок ссылки и путь адреса.\n"
+        "(от ближайшего к дальнему), затем название ближайшего блока, текст ссылки и путь адреса.\n"
         "Выбери ссылки, которые ведут на материалы (статьи, расследования, репортажи, видео), относящиеся "
         "именно к этому разделу и входящие в его основной список. Не выбирай: баннеры, рекламу, блоки "
         "«популярное», «читайте также», «последние новости», «лента новостей», материалы других разделов, "
         "рубрики, теги, авторов, ссылки на разделы сайта, пагинацию. Если сомневаешься, выбирай только то, "
         "что уверенно относится к основному списку раздела.\n"
-        "Ответ: только JSON-массив номеров, например [0, 2, 5]. Если подходящих нет, верни [].\n\n"
+        "У ссылок с пометкой ⚑ в тексте склеены рубрика, заголовок, лид, автор и дата. Для выбранных ссылок "
+        "с этой пометкой верни ещё поля title (только сам заголовок материала, дословно, без рубрики, даты и "
+        "автора) и sub (лид или подзаголовок дословно, до 200 знаков, либо пустая строка). Ничего не "
+        "перефразируй: title и sub должны быть кусками исходного текста.\n"
+        'Ответ: только JSON-массив. Для обычных ссылок элемент это просто номер, для ссылок с ⚑ объект, '
+        'например [0, 2, {"n": 5, "title": "...", "sub": "..."}]. Если подходящих нет, верни [].\n\n'
         + "\n".join(lines)
     )
     for attempt in range(2):
@@ -211,14 +225,32 @@ def llm_pick(src, section, cands):
             r = requests.post(
                 "https://api.anthropic.com/v1/messages",
                 headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                json={"model": AI_MODEL, "max_tokens": 1000, "messages": [{"role": "user", "content": prompt}]},
+                json={"model": AI_MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}]},
                 timeout=90,
             )
             r.raise_for_status()
             text = "".join(b.get("text", "") for b in r.json().get("content", []))
-            m = re.search(r"\[[\d,\s]*\]", text)
-            if m:
-                return [i for i in json.loads(m.group(0)) if isinstance(i, int) and 0 <= i < len(cands)]
+            m = re.search(r"\[.*\]", text, re.S)
+            if not m:
+                time.sleep(3)
+                continue
+            picks = []
+            for el in json.loads(m.group(0)):
+                if isinstance(el, int):
+                    n, t, sub = el, None, None
+                elif isinstance(el, dict) and isinstance(el.get("n"), int):
+                    n, t, sub = el["n"], el.get("title"), el.get("sub")
+                else:
+                    continue
+                if not 0 <= n < len(cands):
+                    continue
+                c = cands[n]
+                if c.get("blob") and isinstance(t, str) and 10 <= len(_norm(t)) <= 250 and _norm(t) in _norm(c["text"]):
+                    sub_ok = isinstance(sub, str) and _norm(sub) and _norm(sub) in _norm(c["text"])
+                    picks.append((n, _norm(t), _norm(sub)[:200] if sub_ok else ""))
+                else:
+                    picks.append((n, None, None))
+            return picks
         except Exception as e:
             print(f"[!] ИИ ({src}): {why(e)}", file=sys.stderr)
         time.sleep(3)
@@ -290,6 +322,41 @@ def from_fbk(url, page):
     return items
 
 
+ISTORIES_STORY = re.compile(r"^/stories/\d{4}/\d{2}/\d{2}/[^/]+/?$")
+
+
+def from_istories(url, page):
+    """istories.media/stories/ — раздел «Истории». Настоящие истории имеют адрес /stories/ГГГГ/ММ/ДД/название/,
+    а новости (/news/), дела (/cases/) и прочее лежат по другим адресам и отбрасываются.
+    В карточке первая ссылка с текстом — заголовок, вторая — подзаголовок."""
+    soup = BeautifulSoup(page, "html.parser")
+    host = urlparse(url).netloc
+    order, texts = [], {}
+    for a in soup.find_all("a", href=True):
+        href = urljoin(url, a["href"]).split("#")[0].split("?")[0]
+        p = urlparse(href)
+        if p.netloc != host or not ISTORIES_STORY.match(p.path):
+            continue
+        tx = clean(a.get_text(" ", strip=True), 300)
+        if not tx:
+            continue
+        if href not in texts:
+            order.append(href)
+            texts[href] = []
+        if tx not in texts[href]:
+            texts[href].append(tx)
+    return [
+        {"title": texts[h][0], "subtitle": texts[h][1] if len(texts[h]) > 1 else "", "url": h}
+        for h in order
+    ]
+
+
+def istories_from_rss(url):
+    """Запасной путь: общая лента сайта, но только записи с адресом /stories/ГГГГ/..."""
+    feed = feedparser.parse(fetch(urljoin(url, "/rss/all.xml")).content)
+    return [i for i in from_feed(feed) if ISTORIES_STORY.match(urlparse(i["url"]).path)]
+
+
 def collect(url, selector=None):
     """Возвращает (способ, элементы). Способ «html» значит: это кандидаты, их ещё нужно отфильтровать."""
     p = urlparse(url)
@@ -302,6 +369,9 @@ def collect(url, selector=None):
     resp = fetch(url)
     if host.endswith("fbk.info") and "investigations" in p.path:
         return "данные страницы", from_fbk(url, resp.text)
+    if host.endswith("istories.media") and p.path.rstrip("/") == "/stories":
+        items = from_istories(url, resp.text)
+        return "istories", items or istories_from_rss(url)
     if resp.content[:500].lstrip().lower().startswith((b"<?xml", b"<rss", b"<feed")):
         return "RSS", from_feed(feedparser.parse(resp.content))  # сама ссылка ведёт на RSS
     soup = BeautifulSoup(resp.text, "html.parser")
@@ -607,6 +677,26 @@ def send_email(body_html):
 
 # ---------- главный запуск ----------
 
+def recent_items(mode, items, src, section, n):
+    """Последние n материалов источника (для ручного запуска «показать последние»)."""
+    if mode == "telegram":
+        pool = items[-n:][::-1]  # страница канала идёт от старых постов к новым
+    elif mode == "html":
+        if os.getenv("ANTHROPIC_API_KEY"):
+            picks = llm_pick(src, section, items[:40])
+            out = []
+            for i, t, sub in (picks or [])[:n]:
+                c = dict(items[i])
+                if t:
+                    c["title"], c["subtitle"] = t, sub or c.get("subtitle", "")
+                out.append(c)
+            return out
+        pool = [i for i in items if i.get("in_main")][:n]
+    else:
+        pool = items[:n]
+    return [dict(i) for i in pool]
+
+
 def main():
     state = load_json(STATE, {})
     history = load_json(HISTORY, {})
@@ -614,6 +704,9 @@ def main():
     sources = load_sources()
     section_of = {u: sec for sec, u, _ in sources}
     use_ai = bool(os.getenv("ANTHROPIC_API_KEY"))
+    modes = state.setdefault("__modes__", {})
+    raw_recent = (os.getenv("RECENT") or "0").strip()
+    recent_n = min(int(raw_recent), 10) if raw_recent.isdigit() else 0
 
     for _, src, selector in sources:
         try:
@@ -629,17 +722,32 @@ def main():
         label = mode
         if mode == "html":
             label = "HTML + ИИ-фильтр" if use_ai else "HTML (без ИИ)"
+        elif mode == "istories":
+            label = "отдельный разбор: только материалы /stories/"
         rep = report[src] = {"mode": label, "found": len(items), "new": 0, "sample": []}
         known = state.get(src)
+        prev_mode = modes.get(src)
+        if known is not None and prev_mode != mode and (prev_mode is not None or mode == "istories"):
+            # способ чтения источника изменился: начинаем с чистого листа, убираем старые записи из ленты
+            known = None
+            for d in history:
+                history[d].pop(src, None)
+        modes[src] = mode
         urls = [i["url"] for i in items]
+        extra = recent_items(mode, items, src, section_of[src], recent_n) if recent_n else []
 
         if known is None:
             # Первый запуск для источника: запоминаем текущие статьи, ничего не выдаём.
             if mode == "html" and use_ai:
                 picks = llm_pick(src, section_of[src], items[:60])
-                rep["sample"] = [items[i]["title"] for i in (picks or [])[:3]]
+                rep["sample"] = [t or items[i]["title"] for i, t, _ in (picks or [])[:3]]
             else:
                 rep["sample"] = [i["title"] for i in items[:3]]
+            if extra:
+                for i in extra:
+                    fill_subtitle(i)
+                results[src] = extra
+                rep["new"] = len(extra)
             state[src] = urls
             baselined += 1
             print(f"[i] {src}: первый запуск, запомнено {len(urls)} статей")
@@ -655,12 +763,20 @@ def main():
                     # ИИ не ответил: ничего не запоминаем, попробуем в следующий раз
                     failed.append((src, "ИИ не ответил"))
                     continue
-                new = [unseen[i] for i in picks]
+                new = []
+                for i, t, sub in picks:
+                    c = dict(unseen[i])
+                    if t:
+                        c["title"], c["subtitle"] = t, sub or c.get("subtitle", "")
+                    new.append(c)
             else:
                 new = [i for i in unseen if i.get("in_main")]
         else:
             new = unseen
         new = new[:MAX_NEW_PER_SOURCE]
+        if extra:
+            have = {i["url"] for i in new}
+            new += [i for i in extra if i["url"] not in have]
         for i in new:
             fill_subtitle(i)
         if new:
