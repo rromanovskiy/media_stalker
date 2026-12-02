@@ -1,1 +1,16 @@
-{}
+{
+ "2026-12-02": {
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "В Техасе банк уведомил 422 тыс. человек об утечке данных после отмены IT-предписаний",
+    "subtitle": "Техасский банк Herring Bank уведомил 422 тыс. человек об утечке данных после снятия IT-предписаний. В результате инцидента раскрыты имена, адреса, номера соцстрахования и счетов.",
+    "url": "https://techora.ru/news/v-tekhase-bank-uvedomil-422-tys-2026-12-01",
+    "ctx": "li<ol.storyline-tl.storyline-hub<main.mx-auto.lg:max-w-[44rem]<div.max-w-7xl.mx-auto<div",
+    "head": "",
+    "in_main": true,
+    "blob": false,
+    "text": ""
+   }
+  ]
+ }
+}
