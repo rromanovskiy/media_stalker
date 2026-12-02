@@ -370,7 +370,7 @@ def collect(url, selector=None):
     if host.endswith("fbk.info") and "investigations" in p.path:
         return "данные страницы", from_fbk(url, resp.text)
     if host.endswith("istories.media") and p.path.rstrip("/") == "/stories":
-        items = from_istories(url, resp.text)
+        items = from_istories(url, resp.content)
         return "istories", items or istories_from_rss(url)
     if resp.content[:500].lstrip().lower().startswith((b"<?xml", b"<rss", b"<feed")):
         return "RSS", from_feed(feedparser.parse(resp.content))  # сама ссылка ведёт на RSS
@@ -704,7 +704,6 @@ def main():
     sources = load_sources()
     section_of = {u: sec for sec, u, _ in sources}
     use_ai = bool(os.getenv("ANTHROPIC_API_KEY"))
-    modes = state.setdefault("__modes__", {})
     raw_recent = (os.getenv("RECENT") or "0").strip()
     recent_n = min(int(raw_recent), 10) if raw_recent.isdigit() else 0
 
@@ -719,6 +718,11 @@ def main():
             print(f"[!] {src}: статьи не найдены", file=sys.stderr)
             failed.append((src, "статьи не найдены"))
             continue
+        if mode == "istories":
+            # оставляем в ленте только материалы раздела /stories/ (новости, попавшие туда раньше, убираем)
+            for d in history:
+                if src in history[d]:
+                    history[d][src] = [i for i in history[d][src] if ISTORIES_STORY.match(urlparse(i["url"]).path)]
         label = mode
         if mode == "html":
             label = "HTML + ИИ-фильтр" if use_ai else "HTML (без ИИ)"
@@ -726,13 +730,6 @@ def main():
             label = "отдельный разбор: только материалы /stories/"
         rep = report[src] = {"mode": label, "found": len(items), "new": 0, "sample": []}
         known = state.get(src)
-        prev_mode = modes.get(src)
-        if known is not None and prev_mode != mode and (prev_mode is not None or mode == "istories"):
-            # способ чтения источника изменился: начинаем с чистого листа, убираем старые записи из ленты
-            known = None
-            for d in history:
-                history[d].pop(src, None)
-        modes[src] = mode
         urls = [i["url"] for i in items]
         extra = recent_items(mode, items, src, section_of[src], recent_n) if recent_n else []
 
