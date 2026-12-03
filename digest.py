@@ -793,6 +793,11 @@ def main():
         for src, items in results.items():
             have = {i["url"] for i in day.get(src, [])}
             day[src] = [i for i in items if i["url"] not in have] + day.get(src, [])  # свежие сверху
+    # порядок как на сайте-источнике: в state[src] адреса идут в порядке страницы (новые первыми)
+    for d in history:
+        for src, its in history[d].items():
+            pos = {u: n for n, u in enumerate(state.get(src, []))}
+            its.sort(key=lambda i: pos.get(i["url"], 10**9))
     history = {d: history[d] for d in sorted(history)[-HISTORY_DAYS:]}
 
     save_json(STATE, state)
