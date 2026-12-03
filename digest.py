@@ -430,7 +430,7 @@ padding:28px 16px 48px}
 main{max-width:1480px;margin:0 auto}
 h1{color:#fff;font-size:26px;margin:0 0 4px}
 .sub{color:rgba(255,255,255,.8);margin:0 0 22px;font-size:14px}
-details{background:rgba(255,255,255,.95);border-radius:16px;margin:0 0 14px;padding:4px 20px}
+details,.flat{background:rgba(255,255,255,.95);border-radius:16px;margin:0 0 14px;padding:4px 20px}
 summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;list-style-position:outside}
 .n{display:inline-block;background:#4a2fc4;color:#fff;border-radius:10px;padding:0 8px;font-size:13px;margin-left:6px}
 h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#6b6880;margin:14px 0 6px}
@@ -465,7 +465,7 @@ def esc(s):
 def day_block(day, sources, is_open, interactive=True):
     n = sum(len(v) for v in sources.values())
     label = "" if day is None else ("Сегодня" if day == TODAY else datetime.fromisoformat(day).strftime("%d.%m.%Y"))
-    parts = [] if day is None else [f"<details{' open' if is_open else ''}><summary>{label}<span class='n'>{n}</span></summary>"]
+    parts = ["<div class='flat'>"] if day is None else [f"<details{' open' if is_open else ''}><summary>{label}<span class='n'>{n}</span></summary>"]
     for src, items in sources.items():
         parts.append(f"<h3>{esc(urlparse(src).netloc)}</h3><ul>")
         for i in items:
@@ -477,8 +477,7 @@ def day_block(day, sources, is_open, interactive=True):
                 f"<a href='{esc(i['url'])}' target='_blank' rel='noopener'>{esc(i['title'])}</a>{btn}{sub}</li>"
             )
         parts.append("</ul>")
-    if day is not None:
-        parts.append("</details>")
+    parts.append("</div>" if day is None else "</details>")
     return "".join(parts)
 
 
