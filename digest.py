@@ -36,7 +36,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DailyDigest/1.0)"}
 TIMEOUT = 20
 MAX_NEW_PER_SOURCE = 30
 MAX_SEEN_PER_SOURCE = 2000
-HISTORY_DAYS = 7
+HISTORY_DAYS = 3
 AI_MODEL = "claude-haiku-5-5"
 MAX_CANDIDATES = 120
 FEED_GUESSES = ["/feed", "/rss", "/feed.xml", "/rss.xml", "/atom.xml", "/index.xml"]
@@ -464,8 +464,8 @@ def esc(s):
 
 def day_block(day, sources, is_open, interactive=True):
     n = sum(len(v) for v in sources.values())
-    label = "Сегодня" if day == TODAY else datetime.fromisoformat(day).strftime("%d.%m.%Y")
-    parts = [f"<details{' open' if is_open else ''}><summary>{label}<span class='n'>{n}</span></summary>"]
+    label = "" if day is None else ("Сегодня" if day == TODAY else datetime.fromisoformat(day).strftime("%d.%m.%Y"))
+    parts = [] if day is None else [f"<details{' open' if is_open else ''}><summary>{label}<span class='n'>{n}</span></summary>"]
     for src, items in sources.items():
         parts.append(f"<h3>{esc(urlparse(src).netloc)}</h3><ul>")
         for i in items:
@@ -477,7 +477,8 @@ def day_block(day, sources, is_open, interactive=True):
                 f"<a href='{esc(i['url'])}' target='_blank' rel='noopener'>{esc(i['title'])}</a>{btn}{sub}</li>"
             )
         parts.append("</ul>")
-    parts.append("</details>")
+    if day is not None:
+        parts.append("</details>")
     return "".join(parts)
 
 
@@ -590,8 +591,13 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
         col = [f"<section><h2>{esc(sec)}<span class='n'>сегодня: {today_n}</span></h2>"]
         if not today_n:
             col.append("<div class='empty'>Сегодня новых публикаций нет.</div>")
-        for idx, (d, srcs) in enumerate(days):
-            col.append(day_block(d, srcs, idx == 0, interactive))
+        merged = {}
+        for d, srcs in days:  # дни от новых к старым; одна общая лента без разбивки по дням
+            for u, its in srcs.items():
+                seen_u = {i["url"] for i in merged.get(u, [])}
+                merged.setdefault(u, []).extend(i for i in its if i["url"] not in seen_u)
+        if merged:
+            col.append(day_block(None, merged, True, interactive))
         col.append("</section>")
         cols.append("".join(col))
     if interactive:
