@@ -587,9 +587,10 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
             if srcs:
                 days.append((d, srcs))
         today_n = sum(len(v) for v in dict(days).get(TODAY, {}).values())
-        col = [f"<section><h2>{esc(sec)}<span class='n'>сегодня: {today_n}</span></h2>"]
-        if not today_n:
-            col.append("<div class='empty'>Сегодня новых публикаций нет.</div>")
+        last_day = max(history) if history else TODAY  # день последнего сбора
+        last_n = sum(len(v) for v in dict(days).get(last_day, {}).values())
+        badge = f"+{last_n} за " + ("сегодня" if last_day == TODAY else datetime.fromisoformat(last_day).strftime("%d.%m"))
+        col = [f"<section><h2>{esc(sec)}<span class='n'>{badge}</span></h2>"]
         merged = {}
         for d, srcs in days:  # дни от новых к старым; одна общая лента без разбивки по дням
             for u, its in srcs.items():
@@ -791,7 +792,7 @@ def main():
         day = history.setdefault(TODAY, {})
         for src, items in results.items():
             have = {i["url"] for i in day.get(src, [])}
-            day.setdefault(src, []).extend(i for i in items if i["url"] not in have)
+            day[src] = [i for i in items if i["url"] not in have] + day.get(src, [])  # свежие сверху
     history = {d: history[d] for d in sorted(history)[-HISTORY_DAYS:]}
 
     save_json(STATE, state)
