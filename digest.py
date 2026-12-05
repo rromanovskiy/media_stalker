@@ -288,10 +288,28 @@ def fill_subtitle(item):
         pass
 
 
+LABELS = {}  # адрес источника -> понятное название (для Telegram-каналов)
+DIAG = {}    # адрес источника -> что робот увидел на странице, когда статей не нашёл
+
+
+def label_of(src):
+    if src in LABELS:
+        return LABELS[src]
+    p = urlparse(src)
+    return p.netloc + p.path.rstrip("/") if p.netloc in ("t.me", "telegram.me") else p.netloc
+
+
 def from_telegram(url):
     """Публичный Telegram-канал читаем через веб-версию t.me/s/<канал>."""
     name = urlparse(url).path.strip("/").split("/")[-1]
     soup = BeautifulSoup(fetch(f"https://t.me/s/{name}").text, "html.parser")
+    title = soup.select_one(".tgme_channel_info_header_title")
+    title = title.get_text(" ", strip=True) if title else ""
+    if not title:
+        og = soup.find("meta", property="og:title")
+        title = (og.get("content") or "").strip() if og else ""
+    if title:
+        LABELS[url] = title
     items = []
     for w in soup.select(".tgme_widget_message_wrap"):
         a = w.select_one("a.tgme_widget_message_date")
@@ -323,6 +341,26 @@ def from_fbk(url, page):
 
 
 ISTORIES_STORY = re.compile(r"^/stories/\d{4}/\d{2}/\d{2}/[^/]+/?$")
+
+
+def from_vottak(url, page):
+    """«Вот Так»: список материалов раздела лежит в коде страницы как JSON (window.__directoryData)."""
+    marker = "window.__directoryData = "
+    pos = page.find(marker)
+    if pos < 0:
+        return []
+    data, _ = json.JSONDecoder().raw_decode(page[pos + len(marker):])
+    items, seen_u = [], set()
+    for it in data.get("items") or []:
+        title, href = clean(it.get("title"), 200), it.get("url")
+        if not (title and href):
+            continue
+        link = urljoin(url, href)
+        if link in seen_u:
+            continue
+        seen_u.add(link)
+        items.append({"title": title, "subtitle": clean(it.get("lead")), "url": link})
+    return items
 
 
 def from_istories(url, page):
@@ -369,6 +407,8 @@ def collect(url, selector=None):
     resp = fetch(url)
     if host.endswith("fbk.info") and "investigations" in p.path:
         return "данные страницы", from_fbk(url, resp.text)
+    if host.endswith("vot-tak.tv"):
+        return "данные страницы", from_vottak(url, resp.text)
     if host.endswith("istories.media") and p.path.rstrip("/") == "/stories":
         items = from_istories(url, resp.content)
         return "istories", items or istories_from_rss(url)
@@ -381,6 +421,36 @@ def collect(url, selector=None):
     if parsed:
         return "RSS раздела", from_feed(parsed)
     return "html", candidates(url, soup)
+
+
+def diagnose(src):
+    """Коротко описывает, что отдаёт страница, если статьи на ней найти не удалось."""
+    try:
+        r = fetch(src)
+        html = r.text
+        soup = BeautifulSoup(html, "html.parser")
+        host = urlparse(src).netloc
+        hrefs, seen_h = [], set()
+        for a in soup.find_all("a", href=True):
+            h = urljoin(src, a["href"])
+            if urlparse(h).netloc == host and h not in seen_h:
+                seen_h.add(h)
+                hrefs.append(f"{h}  «{a.get_text(' ', strip=True)[:50]}»")
+        marks = [m for m in ("__NEXT_DATA__", "__NUXT__", "application/ld+json", "window.__", 'id="root"', 'id="app"')
+                 if m in html]
+        scripts = [x["src"] for x in soup.find_all("script", src=True)][:8]
+        feeds = [x.get("href") for x in soup.find_all("link", rel="alternate") if x.get("href")][:4]
+        body = soup.body.get_text(" ", strip=True)[:200] if soup.body else ""
+        return (f"HTTP {r.status_code}, {len(r.content)} байт, тип {r.headers.get('content-type', '?')}\n"
+                f"title: {soup.title.get_text(strip=True) if soup.title else '-'}\n"
+                f"ссылок на сайте: {len(hrefs)}, тегов article: {len(soup.find_all('article'))}\n"
+                f"признаки: {', '.join(marks) or 'нет'}\n"
+                f"RSS/alternate: {', '.join(feeds) or 'нет'}\n"
+                f"скрипты: {'; '.join(scripts) or 'нет'}\n"
+                f"текст страницы: {body or '-'}\n"
+                f"первые ссылки:\n" + "\n".join(hrefs[:15]))
+    except Exception as e:
+        return f"не удалось даже скачать: {why(e)}"
 
 
 def why(e):
@@ -467,13 +537,13 @@ def day_block(day, sources, is_open, interactive=True):
     label = "" if day is None else ("Сегодня" if day == TODAY else datetime.fromisoformat(day).strftime("%d.%m.%Y"))
     parts = ["<div class='flat'>"] if day is None else [f"<details{' open' if is_open else ''}><summary>{label}<span class='n'>{n}</span></summary>"]
     for src, items in sources.items():
-        parts.append(f"<h3>{esc(urlparse(src).netloc)}</h3><ul>")
+        parts.append(f"<h3>{esc(label_of(src))}</h3><ul>")
         for i in items:
             sub = f"<p>{esc(i['subtitle'])}</p>" if i.get("subtitle") else ""
             btn = "<button class='sv add' title='Сохранить' aria-label='Сохранить'>☆</button>" if interactive else ""
             parts.append(
                 f"<li data-url='{esc(i['url'])}' data-title='{esc(i['title'])}' "
-                f"data-sub='{esc(i.get('subtitle') or '')}' data-src='{esc(urlparse(src).netloc)}'>"
+                f"data-sub='{esc(i.get('subtitle') or '')}' data-src='{esc(label_of(src))}'>"
                 f"<a href='{esc(i['url'])}' target='_blank' rel='noopener'>{esc(i['title'])}</a>{btn}{sub}</li>"
             )
         parts.append("</ul>")
@@ -621,13 +691,19 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
     if failed:
         names = ", ".join(esc(urlparse(u).netloc + urlparse(u).path) + f" ({esc(w)})" for u, w in failed)
         body.append(f"<p class='sub' style='margin-top:20px'>Не удалось прочитать: {names}</p>")
+        for u, d in DIAG.items():
+            body.append(
+                "<details class='diag' style='margin-top:10px'><summary>Что видит робот: "
+                f"{esc(urlparse(u).netloc)}</summary><pre style='white-space:pre-wrap;word-break:break-all;"
+                f"font-size:12px'>{esc(d)}</pre></details>"
+            )
     return (
         "<!doctype html><html lang='ru'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
         "<meta name='robots' content='noindex, nofollow'>"
-        "<title>Новые публикации</title>"
+        "<title>Media Stalker</title>"
         f"<style>{CSS}</style></head><body><main>"
-        "<h1>Новые публикации</h1>"
+        "<h1>Media Stalker</h1>"
         f"<p class='sub'>Обновлено {NOW:%d.%m.%Y в %H:%M} (Прага)</p>"
         + "".join(body)
         + "</main>" + (SAVED_JS if interactive else "") + "</body></html>"
@@ -642,7 +718,7 @@ def render_text(results, section_of):
             continue
         lines += [f"=== {sec} ===", ""]
         for src, items in srcs.items():
-            lines.append(urlparse(src).netloc)
+            lines.append(label_of(src))
             for i in items:
                 lines.append(f"• {i['title']}")
                 if i.get("subtitle"):
@@ -723,6 +799,8 @@ def main():
         if not items:
             print(f"[!] {src}: статьи не найдены", file=sys.stderr)
             failed.append((src, "статьи не найдены"))
+            DIAG[src] = diagnose(src)
+            print(DIAG[src], file=sys.stderr)
             continue
         if mode == "istories":
             # оставляем в ленте только материалы раздела /stories/ (новости, попавшие туда раньше, убираем)
