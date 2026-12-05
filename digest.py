@@ -6,6 +6,7 @@
 site/index.html. Если заданы переменные окружения, отправляет список
 в Telegram и/или на почту.
 """
+import calendar
 import html
 import json
 import os
@@ -108,7 +109,11 @@ def from_feed(parsed):
         link = e.get("link")
         title = clean(e.get("title"), 300)
         if link and title:
-            items.append({"title": title, "subtitle": clean(e.get("summary")), "url": link})
+            item = {"title": title, "subtitle": clean(e.get("summary")), "url": link}
+            tm = e.get("published_parsed") or e.get("updated_parsed")
+            if tm:
+                item["ts"] = calendar.timegm(tm)  # время публикации
+            items.append(item)
     return items
 
 
@@ -318,7 +323,13 @@ def from_telegram(url):
             continue
         lines = [l for l in t.get_text("\n", strip=True).split("\n") if l.strip()]
         if lines:
-            items.append({"title": clean(lines[0], 200), "subtitle": clean(" ".join(lines[1:])), "url": a["href"]})
+            item = {"title": clean(lines[0], 200), "subtitle": clean(" ".join(lines[1:])), "url": a["href"]}
+            tag = w.select_one("time[datetime]")
+            try:
+                item["ts"] = int(datetime.fromisoformat(tag["datetime"]).timestamp())
+            except Exception:
+                pass
+            items.append(item)
     return items
 
 
@@ -359,7 +370,10 @@ def from_vottak(url, page):
         if link in seen_u:
             continue
         seen_u.add(link)
-        items.append({"title": title, "subtitle": clean(it.get("lead")), "url": link})
+        item = {"title": title, "subtitle": clean(it.get("lead")), "url": link}
+        if isinstance(it.get("publication_start"), (int, float)):
+            item["ts"] = int(it["publication_start"] / 1000)
+        items.append(item)
     return items
 
 
@@ -519,6 +533,7 @@ h2 .n{background:rgba(255,255,255,.22)}
 .saved-card ul{margin:0}
 .saved-card li:first-child{border-top:0}
 .src{font-size:12px;color:#6b6880;margin:3px 0 0}
+.srcl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6b6880;margin:0 0 4px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tools button{border:0;border-radius:12px;padding:8px 14px;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;font-size:13px}
 .tools button:hover{background:rgba(255,255,255,.34)}
@@ -548,6 +563,27 @@ def day_block(day, sources, is_open, interactive=True):
             )
         parts.append("</ul>")
     parts.append("</div>" if day is None else "</details>")
+    return "".join(parts)
+
+
+def sort_key(item, day):
+    """Время для сортировки: дата публикации; если её нет, время находки; для старых записей начало дня сбора."""
+    return item.get("ts") or item.get("added") or datetime.fromisoformat(day).timestamp()
+
+
+def flat_block(entries, interactive=True):
+    """Одна общая лента колонки: (источник, публикация) в порядке от новых к старым."""
+    parts = ["<div class='flat'><ul>"]
+    for src, i in entries:
+        sub = f"<p>{esc(i['subtitle'])}</p>" if i.get("subtitle") else ""
+        btn = "<button class='sv add' title='Сохранить' aria-label='Сохранить'>☆</button>" if interactive else ""
+        parts.append(
+            f"<li data-url='{esc(i['url'])}' data-title='{esc(i['title'])}' "
+            f"data-sub='{esc(i.get('subtitle') or '')}' data-src='{esc(label_of(src))}'>"
+            f"<div class='srcl'>{esc(label_of(src))}</div>"
+            f"<a href='{esc(i['url'])}' target='_blank' rel='noopener'>{esc(i['title'])}</a>{btn}{sub}</li>"
+        )
+    parts.append("</ul></div>")
     return "".join(parts)
 
 
@@ -661,13 +697,16 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
         last_n = sum(len(v) for v in dict(days).get(last_day, {}).values())
         badge = f"+{last_n} за " + ("сегодня" if last_day == TODAY else datetime.fromisoformat(last_day).strftime("%d.%m"))
         col = [f"<section><h2>{esc(sec)}<span class='n'>{badge}</span></h2>"]
-        merged = {}
-        for d, srcs in days:  # дни от новых к старым; одна общая лента без разбивки по дням
+        entries, seen_u = [], set()
+        for d, srcs in days:  # одна общая лента колонки, дальше сортируем по времени публикации
             for u, its in srcs.items():
-                seen_u = {i["url"] for i in merged.get(u, [])}
-                merged.setdefault(u, []).extend(i for i in its if i["url"] not in seen_u)
-        if merged:
-            col.append(day_block(None, merged, True, interactive))
+                for i in its:
+                    if i["url"] not in seen_u:
+                        seen_u.add(i["url"])
+                        entries.append((sort_key(i, d), u, i))
+        entries.sort(key=lambda e: e[0], reverse=True)  # сортировка устойчивая: при равенстве порядок сохраняется
+        if entries:
+            col.append(flat_block([(u, i) for _, u, i in entries], interactive))
         col.append("</section>")
         cols.append("".join(col))
     if interactive:
@@ -870,7 +909,10 @@ def main():
         day = history.setdefault(TODAY, {})
         for src, items in results.items():
             have = {i["url"] for i in day.get(src, [])}
-            day[src] = [i for i in items if i["url"] not in have] + day.get(src, [])  # свежие сверху
+            fresh = [i for i in items if i["url"] not in have]
+            for i in fresh:
+                i["added"] = int(time.time())  # когда робот нашёл (если даты публикации нет)
+            day[src] = fresh + day.get(src, [])  # свежие сверху
     # порядок как на сайте-источнике: в state[src] адреса идут в порядке страницы (новые первыми)
     for d in history:
         for src, its in history[d].items():
