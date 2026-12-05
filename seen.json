@@ -695,8 +695,6 @@
   "https://metla.press/2024/ruchnoy-dirizher-putina/"
  ],
  "https://t.me/metlapress": [
-  "https://t.me/metlapress/2860",
-  "https://t.me/metlapress/2866",
   "https://t.me/metlapress/2867",
   "https://t.me/metlapress/2871",
   "https://t.me/metlapress/2874",
@@ -707,7 +705,11 @@
   "https://t.me/metlapress/2879",
   "https://t.me/metlapress/2880",
   "https://t.me/metlapress/2881",
-  "https://t.me/metlapress/2884"
+  "https://t.me/metlapress/2884",
+  "https://t.me/metlapress/2885",
+  "https://t.me/metlapress/2888",
+  "https://t.me/metlapress/2860",
+  "https://t.me/metlapress/2866"
  ],
  "https://astra.press/ru/articles/investigations/": [
   "https://astra.press/russian/2026/03/10/12144/",
@@ -927,5 +929,36 @@
   "https://tvrain.tv/rubrics/reportazhi/all/": "html",
   "https://www.svoboda.org/investigations": "html",
   "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": "html"
- }
+ },
+ "https://www.proekt.media/feed/": [
+  "https://www.proekt.media/investigation/ubiytsy-nemzova-na-svobode/",
+  "https://www.proekt.media/investigation/korrupciya-v-onkologii/",
+  "https://www.proekt.media/story/kniga-o-putine-vyacheslav-volodin/",
+  "https://www.proekt.media/guide/chastnye-samolety-chinovnikov/",
+  "https://www.proekt.media/film/ilya-traber-porty/",
+  "https://www.proekt.media/film/ataki-dronov-statistika/",
+  "https://www.proekt.media/film/kuda-propal-putin/",
+  "https://www.proekt.media/story/kniga-o-putine-otryvok-2/",
+  "https://www.proekt.media/investigation/platezhnye-agenty/",
+  "https://www.proekt.media/film/sergey-shoygu-aresty/"
+ ],
+ "https://vot-tak.tv/91876176/rassledovaniya": [
+  "https://vot-tak.tv/96833395/artpodgotovka-malcev-donaty-pytki",
+  "https://vot-tak.tv/96544928/prioritet-dla-svoshnikov-v-zhiliscznych-lgotach",
+  "https://vot-tak.tv/96300729/rynok-protezirovaniya-rf-biznes-na-vojne",
+  "https://vot-tak.tv/96050785/studenty-rf-proizvodstvo-oruzhiya",
+  "https://vot-tak.tv/95281451/grazhdanskaya-meditsina-dlya-voennih",
+  "https://vot-tak.tv/95060714/kto-zarabatyvajet-na-mariupolcah",
+  "https://vot-tak.tv/94855630/rossijanki-yhodyat-na-voinu-i-pogibaut",
+  "https://vot-tak.tv/94161063/verbovka-diversantov-v-tg-rassledovanie",
+  "https://vot-tak.tv/93657177/kak-alaudinov-priachet-rodnych-v-tylu",
+  "https://vot-tak.tv/93398074/nochnye-volki-v-evrope",
+  "https://vot-tak.tv/93147824/voennye-sbory-dla-shkolnikov-rassledovanie",
+  "https://vot-tak.tv/92892718/kto-takie-no-name057-16",
+  "https://vot-tak.tv/92314740/territoriya-bezzakoniya-prestupleniya-rossiyskikh-voennykh",
+  "https://vot-tak.tv/91875950/rossiya-gotovit-voennych-k-paralimpiade",
+  "https://vot-tak.tv/90337365/kak-ishchut-ispolniteley-diversiy",
+  "https://vot-tak.tv/90204710/kak-rabotayut-chernye-vdovy",
+  "https://vot-tak.tv/81883925/raketnoe-logovo-rossii"
+ ]
 }
