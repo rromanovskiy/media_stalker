@@ -1,12 +1,12 @@
 # Ссылки на страницы со списком статей, по одной в строке. Строки с # игнорируются.
 # Раздел задаётся заголовком в квадратных скобках; ссылки под ним попадают в этот раздел.
-
+ 
 [Расследования]
 https://novayagazeta.eu/investigation
 https://verstka.media/category/article/feed
 https://istories.media/stories/
 https://theins.ru/inv
-https://www.proekt.media/all-materials/
+https://www.proekt.media/feed/
 https://fbk.info/ru/investigations
 https://dossier.center/investigations/
 https://vot-tak.tv/91876176/rassledovaniya
@@ -24,6 +24,7 @@ https://t.me/metlapress
 https://astra.press/ru/articles/investigations/
 https://tvrain.tv/rubrics/reportazhi/all/
 https://www.svoboda.org/investigations
-
-[Безопасность]
+ 
+[Информационная безопасность]
 https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512
+ 
