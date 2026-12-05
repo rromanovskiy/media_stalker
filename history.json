@@ -172,6 +172,30 @@
     "subtitle": "За последний год куриные яйца подорожали в российских магазинах на 23,5%. Рост оптовых цен вообще составил 45,5%. Минсельхоз оправдывается сезонностью. Крупнейший производитель яиц в стране — Синявинская птицефабрика. Уже почти десять лет она…",
     "url": "https://t.me/metlapress/2888"
    }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Бывший IT-менеджер CBS подал иск в Нью-Йорке к Paramount из-за утечки данных",
+    "subtitle": "Коллективный иск к медиакомпании из-за кибератаки и утечки данных 99 000 сотрудников: номера соцстрахования, зарплаты, адреса. Истец требует 5 млн долларов за недостаточную защиту.",
+    "url": "https://techora.ru/news/byvshiy-it-menedzher-cbs-podal-isk-2026-12-04",
+    "ctx": "li<ol.storyline-tl.storyline-hub<main.mx-auto.lg:max-w-[44rem]<div.max-w-7xl.mx-auto<div",
+    "head": "",
+    "in_main": true,
+    "blob": false,
+    "text": "",
+    "added": 1796473391
+   },
+   {
+    "title": "Хакеры украли данные 129 тыс. датчан через оператора связи",
+    "subtitle": "В результате кибератаки хакеры взломали оператора связи и украли данные 129 тыс. датчан: номера телефонов, имена и фрагменты сообщений. Утечка длилась месяц.",
+    "url": "https://techora.ru/news/khakery-ukrali-dannye-129-tys-datchan-2026-12-04",
+    "ctx": "li<ol.storyline-tl.storyline-hub<main.mx-auto.lg:max-w-[44rem]<div.max-w-7xl.mx-auto<div",
+    "head": "",
+    "in_main": true,
+    "blob": false,
+    "text": "",
+    "added": 1796473391
+   }
   ]
  }
 }
