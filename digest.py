@@ -14,7 +14,7 @@ import re
 import smtplib
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from email.mime.text import MIMEText
 from urllib.parse import parse_qs, urljoin, urlparse
 from zoneinfo import ZoneInfo
@@ -533,6 +533,7 @@ h2 .n{background:rgba(255,255,255,.22)}
 .saved-card ul{margin:0}
 .saved-card li:first-child{border-top:0}
 .src{font-size:12px;color:#6b6880;margin:3px 0 0}
+li.new{background:#fff3c2;border-radius:10px;padding-left:12px;margin:0 -12px;border-top-color:transparent}
 .srcl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6b6880;margin:0 0 4px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tools button{border:0;border-radius:12px;padding:8px 14px;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;font-size:13px}
@@ -571,14 +572,15 @@ def sort_key(item, day):
     return item.get("ts") or item.get("added") or datetime.fromisoformat(day).timestamp()
 
 
-def flat_block(entries, interactive=True):
+def flat_block(entries, interactive=True, new_after=None):
     """Одна общая лента колонки: (источник, публикация) в порядке от новых к старым."""
     parts = ["<div class='flat'><ul>"]
     for src, i in entries:
         sub = f"<p>{esc(i['subtitle'])}</p>" if i.get("subtitle") else ""
         btn = "<button class='sv add' title='Сохранить' aria-label='Сохранить'>☆</button>" if interactive else ""
         parts.append(
-            f"<li data-url='{esc(i['url'])}' data-title='{esc(i['title'])}' "
+            f"<li{' class=\'new\'' if new_after and (i.get('added') or 0) >= new_after else ''} "
+            f"data-url='{esc(i['url'])}' data-title='{esc(i['title'])}' "
             f"data-sub='{esc(i.get('subtitle') or '')}' data-src='{esc(label_of(src))}'>"
             f"<div class='srcl'>{esc(label_of(src))}</div>"
             f"<a href='{esc(i['url'])}' target='_blank' rel='noopener'>{esc(i['title'])}</a>{btn}{sub}</li>"
@@ -692,10 +694,13 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
             srcs = {u: it for u, it in history[d].items() if it and section_of.get(u) == sec}
             if srcs:
                 days.append((d, srcs))
-        today_n = sum(len(v) for v in dict(days).get(TODAY, {}).values())
-        last_day = max(history) if history else TODAY  # день последнего сбора
-        last_n = sum(len(v) for v in dict(days).get(last_day, {}).values())
-        badge = f"+{last_n} за " + ("сегодня" if last_day == TODAY else datetime.fromisoformat(last_day).strftime("%d.%m"))
+        # счётчик: сколько публикаций робот добавил после последних 18:00 по Праге
+        cut = NOW.replace(hour=18, minute=0, second=0, microsecond=0)
+        if NOW < cut:
+            cut -= timedelta(days=1)
+        last_n = sum(1 for _, srcs in days for its in srcs.values() for i in its
+                     if (i.get("added") or 0) >= cut.timestamp())
+        badge = f"+{last_n} с 18:00" + ("" if cut.date() == NOW.date() else f" ({cut:%d.%m})")
         col = [f"<section><h2>{esc(sec)}<span class='n'>{badge}</span></h2>"]
         entries, seen_u = [], set()
         for d, srcs in days:  # одна общая лента колонки, дальше сортируем по времени публикации
@@ -706,7 +711,7 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
                         entries.append((sort_key(i, d), u, i))
         entries.sort(key=lambda e: e[0], reverse=True)  # сортировка устойчивая: при равенстве порядок сохраняется
         if entries:
-            col.append(flat_block([(u, i) for _, u, i in entries], interactive))
+            col.append(flat_block([(u, i) for _, u, i in entries], interactive, cut.timestamp()))
         col.append("</section>")
         cols.append("".join(col))
     if interactive:
