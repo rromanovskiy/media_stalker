@@ -104,12 +104,12 @@
   "https://theins.ru/inv/294328",
   "https://theins.ru/inv/290965",
   "https://theins.ru/inv/293646",
-  "https://theins.ru/opinions/andrej-ostalskij/300144",
-  "https://theins.ru/opinions/antonio-giustozzi/299808",
-  "https://theins.ru/opinions/daniel-frid/299854",
   "https://theins.ru/antifake/300152",
   "https://theins.ru/obshestvo/299931",
   "https://theins.ru/obshestvo/299770",
+  "https://theins.ru/opinions/andrej-ostalskij/300144",
+  "https://theins.ru/opinions/antonio-giustozzi/299808",
+  "https://theins.ru/opinions/daniel-frid/299854",
   "https://theins.ru/news/300142",
   "https://theins.ru/news/300150",
   "https://theins.ru/news/300127",
@@ -695,9 +695,6 @@
   "https://metla.press/2024/ruchnoy-dirizher-putina/"
  ],
  "https://t.me/metlapress": [
-  "https://t.me/metlapress/2867",
-  "https://t.me/metlapress/2871",
-  "https://t.me/metlapress/2874",
   "https://t.me/metlapress/2875",
   "https://t.me/metlapress/2876",
   "https://t.me/metlapress/2877",
@@ -708,6 +705,10 @@
   "https://t.me/metlapress/2884",
   "https://t.me/metlapress/2885",
   "https://t.me/metlapress/2888",
+  "https://t.me/metlapress/2889",
+  "https://t.me/metlapress/2867",
+  "https://t.me/metlapress/2871",
+  "https://t.me/metlapress/2874",
   "https://t.me/metlapress/2860",
   "https://t.me/metlapress/2866"
  ],
@@ -784,6 +785,7 @@
   "https://www.svoboda.org/a/operatsiya-skayfreym-kak-iranskaya-razvedka-zarabatyvaet-v-rossii-na-oruzhii-pohischennom-ukrainskom-zerne-i-detskih-muljtfiljmah/33708974.html"
  ],
  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+  "https://techora.ru/news/v-gonkonge-pokhitili-i-prodayut-dannye-2026-12-06",
   "https://techora.ru/news/byvshiy-it-menedzher-cbs-podal-isk-2026-12-04",
   "https://techora.ru/news/khakery-ukrali-dannye-129-tys-datchan-2026-12-04",
   "https://techora.ru/news/utechka-v-ukrainskom-tabletki-ua-khakery-2026-12-04",
