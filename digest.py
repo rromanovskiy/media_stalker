@@ -55,6 +55,19 @@ def fetch(url):
     return r
 
 
+def fetch_fresh(url):
+    """Страница без кэша: просим сайт и промежуточные кэши не отдавать старую копию."""
+    sep = "&" if "?" in url else "?"
+    try:
+        r = requests.get(f"{url}{sep}_={int(time.time())}",
+                         headers={**HEADERS, "Cache-Control": "no-cache, no-store, max-age=0", "Pragma": "no-cache"},
+                         timeout=TIMEOUT)
+        r.raise_for_status()
+        return r
+    except Exception:
+        return fetch(url)  # если сайт не принял параметр, берём обычным запросом
+
+
 def clean(text, limit=250):
     text = BeautifulSoup(text or "", "html.parser").get_text(" ", strip=True)
     text = re.sub(r"\s+", " ", text)
@@ -377,6 +390,24 @@ def from_vottak(url, page):
     return items
 
 
+def from_techora(url, page):
+    """Techora: список раздела это <ol class="storyline-hub"> из <li> со ссылкой-заголовком и абзацем-лидом."""
+    soup = BeautifulSoup(page, "html.parser")
+    items, seen_u = [], set()
+    for li in soup.select("ol.storyline-hub > li"):
+        a = li.select_one("a.tl-title[href]")
+        if not a:
+            continue
+        link = urljoin(url, a["href"]).split("#")[0]
+        title = clean(a.get_text(" ", strip=True), 300)
+        if not title or link in seen_u:
+            continue
+        seen_u.add(link)
+        p = li.find("p")
+        items.append({"title": title, "subtitle": clean(p.get_text(" ", strip=True)) if p else "", "url": link})
+    return items
+
+
 def from_istories(url, page):
     """istories.media/stories/ — раздел «Истории». Настоящие истории имеют адрес /stories/ГГГГ/ММ/ДД/название/,
     а новости (/news/), дела (/cases/) и прочее лежат по другим адресам и отбрасываются.
@@ -418,11 +449,13 @@ def collect(url, selector=None):
     if "youtube.com" in host and "list" in parse_qs(p.query):
         feed = "https://www.youtube.com/feeds/videos.xml?playlist_id=" + parse_qs(p.query)["list"][0]
         return "RSS", from_feed(feedparser.parse(fetch(feed).content))
-    resp = fetch(url)
+    resp = fetch_fresh(url) if host.endswith("techora.ru") else fetch(url)
     if host.endswith("fbk.info") and "investigations" in p.path:
         return "данные страницы", from_fbk(url, resp.text)
     if host.endswith("vot-tak.tv"):
         return "данные страницы", from_vottak(url, resp.text)
+    if host.endswith("techora.ru"):
+        return "отдельный разбор techora", from_techora(url, resp.text)  # без ИИ; если список не найден, будет ошибка
     if host.endswith("istories.media") and p.path.rstrip("/") == "/stories":
         items = from_istories(url, resp.content)
         return "istories", items or istories_from_rss(url)
