@@ -408,6 +408,21 @@ def from_techora(url, page):
     return items
 
 
+def techora_items(url):
+    """Сайт может отдать устаревшую копию списка и обновить её только после этого запроса.
+    Поэтому запрашиваем страницу минимум 3 раза с паузами и дальше, пока список не перестанет меняться (не больше 5 раз)."""
+    prev, items = None, []
+    for n in range(1, 6):
+        items = from_techora(url, fetch_fresh(url).text)
+        urls = [i["url"] for i in items]
+        print(f"[i] techora, запрос {n}: найдено {len(urls)}, первая: {urls[0] if urls else '-'}", file=sys.stderr)
+        if n >= 3 and urls == prev:
+            break
+        prev = urls
+        time.sleep(8)
+    return items
+
+
 def from_istories(url, page):
     """istories.media/stories/ — раздел «Истории». Настоящие истории имеют адрес /stories/ГГГГ/ММ/ДД/название/,
     а новости (/news/), дела (/cases/) и прочее лежат по другим адресам и отбрасываются.
@@ -449,13 +464,13 @@ def collect(url, selector=None):
     if "youtube.com" in host and "list" in parse_qs(p.query):
         feed = "https://www.youtube.com/feeds/videos.xml?playlist_id=" + parse_qs(p.query)["list"][0]
         return "RSS", from_feed(feedparser.parse(fetch(feed).content))
-    resp = fetch_fresh(url) if host.endswith("techora.ru") else fetch(url)
+    if host.endswith("techora.ru"):
+        return "отдельный разбор techora", techora_items(url)  # без ИИ
+    resp = fetch(url)
     if host.endswith("fbk.info") and "investigations" in p.path:
         return "данные страницы", from_fbk(url, resp.text)
     if host.endswith("vot-tak.tv"):
         return "данные страницы", from_vottak(url, resp.text)
-    if host.endswith("techora.ru"):
-        return "отдельный разбор techora", from_techora(url, resp.text)  # без ИИ; если список не найден, будет ошибка
     if host.endswith("istories.media") and p.path.rstrip("/") == "/stories":
         items = from_istories(url, resp.content)
         return "istories", items or istories_from_rss(url)
