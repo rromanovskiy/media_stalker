@@ -50,7 +50,14 @@ SKIP_PATH = re.compile(
 # ---------- сбор статей ----------
 
 def fetch(url):
-    r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+    for attempt in range(3):
+        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+        if r.status_code in (429, 503) and attempt < 2:
+            # сайт просит подождать: ждём указанное время (не больше 30 с) и пробуем ещё раз
+            ra = (r.headers.get("Retry-After") or "").strip()
+            time.sleep(min(int(ra), 30) if ra.isdigit() else 10 * (attempt + 1))
+            continue
+        break
     r.raise_for_status()
     return r
 
