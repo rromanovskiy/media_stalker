@@ -1,68 +1,4 @@
 {
- "2026-12-04": {
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "Утечка в украинском Tabletki.ua: хакеры могли получить телефоны, переписки",
-    "subtitle": "Утечка в Tabletki.ua: хакеры получили номера телефонов, никнеймы и переписки. Компания устранила уязвимость, предупреждает о возможных мошеннических звонках.",
-    "url": "https://techora.ru/news/utechka-v-ukrainskom-tabletki-ua-khakery-2026-12-04",
-    "ctx": "li<ol.storyline-tl.storyline-hub<main.mx-auto.lg:max-w-[44rem]<div.max-w-7xl.mx-auto<div",
-    "head": "",
-    "in_main": true,
-    "blob": false,
-    "text": ""
-   },
-   {
-    "title": "Хакеры украли данные 225 тысяч пациентов больниц Мюнхена",
-    "subtitle": "Хакеры украли данные 225 тысяч пациентов больниц Мюнхена в результате кибератаки с использованием программ-вымогателей. Подробности утечки и расследования.",
-    "url": "https://techora.ru/news/khakery-ukrali-dannye-225-tysyach-patsientov-2026-12-04",
-    "ctx": "li<ol.storyline-tl.storyline-hub<main.mx-auto.lg:max-w-[44rem]<div.max-w-7xl.mx-auto<div",
-    "head": "",
-    "in_main": true,
-    "blob": false,
-    "text": ""
-   },
-   {
-    "title": "Woolworths в Австралии приостановил программу лояльности:утечка данных 14 млн",
-    "subtitle": "Woolworths приостановил программу лояльности Everyday Rewards из-за утечки данных 14 миллионов участников. Узнайте, какие данные скомпрометированы и какие меры приняты.",
-    "url": "https://techora.ru/news/woolworths-v-avstralii-priostanovil-programmu-loyalnosti-2026-12-04",
-    "ctx": "li<ol.storyline-tl.storyline-hub<main.mx-auto.lg:max-w-[44rem]<div.max-w-7xl.mx-auto<div",
-    "head": "",
-    "in_main": true,
-    "blob": false,
-    "text": ""
-   },
-   {
-    "title": "Roche в Швейцарии начала реагировать на взлом с угрозой утечки данных",
-    "subtitle": "Швейцарская фармацевтическая компания Roche начала реагировать на взлом данных с угрозой утечки данных пациентов, сотрудников и медработников в даркнете.",
-    "url": "https://techora.ru/news/roche-v-shveytsarii-nachala-reagirovat-na-2026-12-04",
-    "ctx": "li<ol.storyline-tl.storyline-hub<main.mx-auto.lg:max-w-[44rem]<div.max-w-7xl.mx-auto<div",
-    "head": "",
-    "in_main": true,
-    "blob": false,
-    "text": ""
-   },
-   {
-    "title": "Банки США в реальном времени передают SSN клиентов Reddit и X",
-    "subtitle": "Американские банки в реальном времени передают номера социального страхования (SSN) клиентов рекламным гигантам Reddit и X. Узнайте, какие банки замешаны и как защитить свои данные.",
-    "url": "https://techora.ru/news/banki-ssha-v-realnom-vremeni-peredayut-2026-12-03",
-    "ctx": "li<ol.storyline-tl.storyline-hub<main.mx-auto.lg:max-w-[44rem]<div.max-w-7xl.mx-auto<div",
-    "head": "",
-    "in_main": true,
-    "blob": false,
-    "text": ""
-   },
-   {
-    "title": "Inc Ransomware: руководство Nvidia не проявило интереса к утечке 650 ГБ",
-    "subtitle": "Группировка Inc Ransomware утверждает, что похитила 650 ГБ данных Nvidia, включая файлы о чипах и проекты с Oracle и Meta. Руководители компании не проявили интереса к утечке.",
-    "url": "https://techora.ru/news/inc-ransomware-rukovodstvo-nvidia-ne-proyavilo-2026-12-03",
-    "ctx": "li<ol.storyline-tl.storyline-hub<main.mx-auto.lg:max-w-[44rem]<div.max-w-7xl.mx-auto<div",
-    "head": "",
-    "in_main": true,
-    "blob": false,
-    "text": ""
-   }
-  ]
- },
  "2026-12-05": {
   "https://t.me/metlapress": [
    {
@@ -133,6 +69,34 @@
     "blob": false,
     "text": "",
     "added": 1796576501
+   }
+  ]
+ },
+ "2026-12-07": {
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Отчет AOD выявил: 89,7% экспертов назвали утечки данных главным риском",
+    "subtitle": "89,7% экспертов назвали утечки данных главным риском. Недостаточный контроль и ответственность за утечки персональных данных подтверждаются на практике.",
+    "url": "https://techora.ru/news/otchet-aod-vyyavil-89-7-ekspertov-2026-12-07",
+    "added": 1796662905
+   },
+   {
+    "title": "Данные миллионов жителей Гонконга слили в даркнет",
+    "subtitle": "Утечка данных миллионов жителей Гонконга в даркнет: рост кибератак с ИИ. Правительство приняло 18 мер для укрепления кибербезопасности и защиты данных компаний.",
+    "url": "https://techora.ru/news/dannye-millionov-zhiteley-gonkonga-slili-v-2026-12-07",
+    "added": 1796662905
+   },
+   {
+    "title": "Почти каждая вторая утечка в промышленности РФ содержит логины и пароли",
+    "subtitle": "В промышленности РФ 48% утечек содержат пароли в открытом виде. Мониторинг угроз и интеграция IdM помогают реагировать на компрометацию учетных записей.",
+    "url": "https://techora.ru/news/pochti-kazhdaya-vtoraya-utechka-v-promyshlennosti-2026-12-07",
+    "added": 1796662905
+   },
+   {
+    "title": "Хакер продает данные 10,3 млн клиентов Woolworths в Австралии до $200 тыс.",
+    "subtitle": "Хакер продает в даркнете данные 10,3 млн клиентов Woolworths: email, телефоны, адреса. Компания подтвердила утечку. Масштабная кибератака на ритейлера.",
+    "url": "https://techora.ru/news/khaker-prodaet-dannye-10-3-mln-2026-12-07",
+    "added": 1796662905
    }
   ]
  }
