@@ -35,6 +35,7 @@
   "https://verstka.media/kak-ustroeny-speczklassy-gde-shkolnicz-uchat-byt-blagorodnymi-deviczami"
  ],
  "https://istories.media/stories/": [
+  "https://istories.media/stories/2026/12/09/pyat-mifov-o-dmitrii-donskom-i-kulikovskoi-bitve/",
   "https://istories.media/stories/2026/12/08/sdaete-kvartiru-v-novom-godu-zhdite-nalogovuyu-s-proverkoi/",
   "https://istories.media/stories/2026/12/02/vlasti-serbii-vidali-pasporta-neftetreideram-kotorie-pomogayut-sechinu-obkhodit-sanktsii-i-sami-popali-pod-ogranicheniya-yes/",
   "https://istories.media/stories/2026/12/02/rossiiskie-vlasti-pugayut-chto-nato-mozhet-vzyat-v-blokadu-kaliningrad-eto-realnaya-ugroza/",
@@ -107,8 +108,9 @@
   "https://theins.ru/inv/290965",
   "https://theins.ru/inv/293646",
   "https://theins.ru/antifake/300152",
-  "https://theins.ru/obshestvo/299931",
   "https://theins.ru/obshestvo/299770",
+  "https://theins.ru/ekonomika/299932",
+  "https://theins.ru/obshestvo/299931",
   "https://theins.ru/news/300268",
   "https://theins.ru/news/300322",
   "https://theins.ru/news/300150",
@@ -132,6 +134,7 @@
   "https://theins.ru/ekonomika/299528"
  ],
  "https://fbk.info/ru/investigations": [
+  "https://fbk.info/ru/investigations/klan-fradkova",
   "https://fbk.info/ru/investigations/chibis-ot-murmanska-do-italii",
   "https://fbk.info/ru/investigations/tainy-pasport-syna-kadyrova",
   "https://fbk.info/ru/investigations/sviridenko-i-ego-milliardy",
@@ -580,6 +583,7 @@
   "https://www.youtube.com/watch?v=aZVhTG-8sjs"
  ],
  "https://arctida.io/ru/projects": [
+  "https://arctida.io/ru/projects/board",
   "https://arctida.io/ru/projects/arctic-of-the-future",
   "https://arctida.io/ru/projects/arctic-cost-of-war",
   "https://arctida.io/ru/projects/reassembling-the-arctic",
@@ -701,8 +705,6 @@
   "https://metla.press/2024/ruchnoy-dirizher-putina/"
  ],
  "https://t.me/metlapress": [
-  "https://t.me/metlapress/2875",
-  "https://t.me/metlapress/2876",
   "https://t.me/metlapress/2877",
   "https://t.me/metlapress/2878",
   "https://t.me/metlapress/2879",
@@ -712,6 +714,10 @@
   "https://t.me/metlapress/2885",
   "https://t.me/metlapress/2888",
   "https://t.me/metlapress/2889",
+  "https://t.me/metlapress/2895",
+  "https://t.me/metlapress/2896",
+  "https://t.me/metlapress/2875",
+  "https://t.me/metlapress/2876",
   "https://t.me/metlapress/2867",
   "https://t.me/metlapress/2871",
   "https://t.me/metlapress/2874",
@@ -759,6 +765,7 @@
   "https://tvrain.tv/website_acceptable_use_policy/"
  ],
  "https://www.svoboda.org/investigations": [
+  "https://www.svoboda.org/a/uvelichenie-daljnosti-kak-rossiya-pomogala-iranskoy-raketnoy-programme/33915620.html",
   "https://www.svoboda.org/a/komu-voyna-komu-matj-rodna-kak-kontsern-doverennogo-litsa-putina-delaet-bashni-dlya-sistem-pvo/33895314.html",
   "https://www.svoboda.org/a/stanki-dlya-oboronki-kak-serbskoe-oborudovanie-popadaet-v-rosteh/33893898.html",
   "https://www.svoboda.org/a/rossiya-uchit-kitay-upravlyatj-dronami-doklad-o-svyazyah-pekina-i-moskvy/33881666.html",
@@ -791,7 +798,13 @@
   "https://www.svoboda.org/a/operatsiya-skayfreym-kak-iranskaya-razvedka-zarabatyvaet-v-rossii-na-oruzhii-pohischennom-ukrainskom-zerne-i-detskih-muljtfiljmah/33708974.html"
  ],
  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-  "https://techora.ru/news/khakery-pokhitili-dannye-5-tysyach-pokupateley-2026-12-08",
+  "https://techora.ru/news/khakery-opublikovali-dannye-sotrudnikov-nestle-i-2026-12-09",
+  "https://techora.ru/news/krupneyshaya-investplatforma-britanii-soobshchila-ob-utechke-2026-12-09",
+  "https://techora.ru/news/krasnoyarskiy-orion-ne-podtverdil-zayavlenie-neizvestnogo-2026-12-09",
+  "https://techora.ru/news/538-mln-strok-dannykh-rossiyskikh-kompaniy-2026-12-09",
+  "https://techora.ru/news/zloumyshlennik-vykachal-280-mln-zapisey-meksikanskikh-2026-12-09",
+  "https://techora.ru/news/vzlom-nhn-payco-v-yuzhnoy-koree-2026-12-09",
+  "https://techora.ru/news/khaker-vystavil-na-prodazhu-bazu-jpmorgan-2026-12-08",
   "https://techora.ru/news/kupibilet-v-moskve-oproverg-utechku-dannykh-2026-12-08",
   "https://techora.ru/news/pochtovaya-sluzhba-avstralii-soobshchila-ob-utechke-2026-12-08",
   "https://techora.ru/news/avant-utechka-dannykh-zatronuty-nomera-sotsstrakhovaniya-2026-12-08",
@@ -885,6 +898,7 @@
   "https://techora.ru/news/gmc-britanii-po-oshibke-raskryl-dannye-2026-11-18",
   "https://techora.ru/news/stubhub-international-predupredil-o-vozmozhnoy-utechke-2026-11-18",
   "https://techora.ru/news/khakery-pyat-let-shpionili-za-gossistemami-2026-11-18",
+  "https://techora.ru/news/khakery-pokhitili-dannye-5-tysyach-pokupateley-2026-12-08",
   "https://techora.ru/news/kanadskuyu-tim-hortons-obvinili-v-peredache-2026-11-18",
   "https://techora.ru/news/khaker-palachpro-vzlomal-delta-i-poluchil-2026-11-18",
   "https://techora.ru/news/volodin-prigrozil-kallas-20-godami-za-2026-11-18",
