@@ -430,6 +430,59 @@ def techora_items(url):
     return items
 
 
+OCCRP_SKIP = {"regions", "topics", "tags", "page", "search", "about-us", "about", "support", "donate",
+              "rss-listing", "newsletter", "contact", "events", "people", "careers"}
+
+
+def from_occrp(url, page):
+    """OCCRP, страница региона: материалы это ссылки вида /en/<тип>/<длинный-адрес>
+    (scoop, investigation, news и т.п.) с заголовком в тексте ссылки. Категории и меню отсекаем."""
+    soup = BeautifulSoup(page, "html.parser")
+    for t in soup.find_all(["nav", "footer", "header"]):
+        t.extract()
+    host = urlparse(url).netloc
+    items, seen_u = [], set()
+    for a in soup.find_all("a", href=True):
+        link = urljoin(url, a["href"]).split("#")[0].split("?")[0]
+        p = urlparse(link)
+        parts = [x for x in p.path.split("/") if x]
+        if p.netloc != host or len(parts) != 3 or parts[0] != "en" or parts[1] in OCCRP_SKIP:
+            continue
+        if parts[2].count("-") < 3:  # адреса материалов длинные, у рубрик и тегов короткие
+            continue
+        title = clean(a.get_text(" ", strip=True), 300)
+        if len(title) < 20 or link in seen_u:  # ссылка-картинка без текста пропускается, заголовок берём из следующей
+            continue
+        seen_u.add(link)
+        items.append({"title": title, "subtitle": "", "url": link})
+    return items
+
+
+def from_tvrain(url, page):
+    """Дождь, страница программы (/teleshow/...): список это блоки chrono_list__item--teleshow.
+    Заголовок, ссылка и время публикации берутся прямо из блока."""
+    soup = BeautifulSoup(page, "html.parser")
+    items, seen_u = [], set()
+    for card in soup.select("div.chrono_list__item--teleshow"):
+        a = card.select_one("a.chrono_list__item__info__name[href]")
+        if not a:
+            continue
+        link = urljoin(url, a["href"]).split("#")[0]
+        title = clean(" ".join(a.find_all(string=True, recursive=False)), 300)
+        if not title or link in seen_u:
+            continue
+        seen_u.add(link)
+        sub = a.select_one(".chrono_list__item__info__name__sub")
+        item = {"title": title, "subtitle": clean(sub.get_text(" ", strip=True)) if sub else "", "url": link}
+        stamp = card.select_one("[data-short-timestamp]")
+        try:
+            item["ts"] = int(stamp["data-short-timestamp"]) // 1000
+        except Exception:
+            pass
+        items.append(item)
+    return items
+
+
 def from_istories(url, page):
     """istories.media/stories/ — раздел «Истории». Настоящие истории имеют адрес /stories/ГГГГ/ММ/ДД/название/,
     а новости (/news/), дела (/cases/) и прочее лежат по другим адресам и отбрасываются.
@@ -470,7 +523,10 @@ def collect(url, selector=None):
         return "telegram", from_telegram(url)
     if "youtube.com" in host and "list" in parse_qs(p.query):
         feed = "https://www.youtube.com/feeds/videos.xml?playlist_id=" + parse_qs(p.query)["list"][0]
-        return "RSS", from_feed(feedparser.parse(fetch(feed).content))
+        parsed = feedparser.parse(fetch(feed).content)
+        if parsed.feed.get("title"):
+            LABELS[url] = clean(parsed.feed.get("title"), 60)  # подпись: название плейлиста
+        return "RSS", from_feed(parsed)
     if host.endswith("techora.ru"):
         return "отдельный разбор techora", techora_items(url)  # без ИИ
     resp = fetch(url)
@@ -478,6 +534,10 @@ def collect(url, selector=None):
         return "данные страницы", from_fbk(url, resp.text)
     if host.endswith("vot-tak.tv"):
         return "данные страницы", from_vottak(url, resp.text)
+    if host.endswith("tvrain.tv") and p.path.startswith("/teleshow/"):
+        return "отдельный разбор Дождя", from_tvrain(url, resp.content)
+    if host.endswith("occrp.org"):
+        return "отдельный разбор OCCRP", from_occrp(url, resp.text)
     if host.endswith("istories.media") and p.path.rstrip("/") == "/stories":
         items = from_istories(url, resp.content)
         return "istories", items or istories_from_rss(url)
@@ -488,6 +548,8 @@ def collect(url, selector=None):
         return "селектор", from_html(url, soup, selector)
     parsed = find_feed(url, soup)
     if parsed:
+        if "youtube.com" in host and parsed.feed.get("title"):
+            LABELS[url] = clean(parsed.feed.get("title"), 60)  # подпись: название канала
         return "RSS раздела", from_feed(parsed)
     return "html", candidates(url, soup)
 
