@@ -483,6 +483,30 @@ def from_tvrain(url, page):
     return items
 
 
+GITHUB_NEW_DAYS = 14  # берём репозитории, созданные не раньше чем столько дней назад
+
+
+def from_github_search(url):
+    """Поиск по GitHub. Запрос берётся из адреса в sources.txt (параметр q), к нему добавляется
+    «создан не раньше N дней назад»: в ленте оказываются новые репозитории, прошедшие условия запроса."""
+    q = parse_qs(urlparse(url).query).get("q", [""])[0]
+    since = (NOW - timedelta(days=GITHUB_NEW_DAYS)).date().isoformat()
+    headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+               "User-Agent": "media-stalker"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    r = requests.get("https://api.github.com/search/repositories", headers=headers, timeout=TIMEOUT,
+                     params={"q": f"{q} created:>={since}", "sort": "created", "order": "desc", "per_page": 30})
+    r.raise_for_status()
+    LABELS[url] = "GitHub"
+    items = []
+    for repo in r.json().get("items", []):
+        if repo.get("html_url") and repo.get("full_name"):
+            items.append({"title": repo["full_name"], "subtitle": clean(repo.get("description")),
+                          "url": repo["html_url"]})
+    return items
+
+
 def from_istories(url, page):
     """istories.media/stories/ — раздел «Истории». Настоящие истории имеют адрес /stories/ГГГГ/ММ/ДД/название/,
     а новости (/news/), дела (/cases/) и прочее лежат по другим адресам и отбрасываются.
@@ -527,6 +551,8 @@ def collect(url, selector=None):
         if parsed.feed.get("title"):
             LABELS[url] = clean(parsed.feed.get("title"), 60)  # подпись: название плейлиста
         return "RSS", from_feed(parsed)
+    if host == "api.github.com" and p.path == "/search/repositories":
+        return "поиск GitHub", from_github_search(url)
     if host.endswith("techora.ru"):
         return "отдельный разбор techora", techora_items(url)  # без ИИ
     resp = fetch(url)
@@ -640,7 +666,7 @@ li{position:relative;padding:10px 40px 10px 0;border-top:1px solid #ecebf3}
 li a{color:#3a22b0;font-weight:600;text-decoration:none;font-size:16px;line-height:1.35}
 li a:hover{text-decoration:underline}
 li p{margin:4px 0 0;color:#4b4960;font-size:14px;line-height:1.45}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:start}
 h2{color:#fff;font-size:21px;margin:0 0 12px}
 h2 .n{background:rgba(255,255,255,.22)}
 .sv{position:absolute;right:0;top:8px;border:0;background:none;font-size:21px;line-height:1;cursor:pointer;color:#8a86a3;padding:4px}
