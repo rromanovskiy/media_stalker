@@ -666,7 +666,8 @@ li{position:relative;padding:10px 40px 10px 0;border-top:1px solid #ecebf3}
 li a{color:#3a22b0;font-weight:600;text-decoration:none;font-size:16px;line-height:1.35}
 li a:hover{text-decoration:underline}
 li p{margin:4px 0 0;color:#4b4960;font-size:14px;line-height:1.45}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
 h2{color:#fff;font-size:21px;margin:0 0 12px}
 h2 .n{background:rgba(255,255,255,.22)}
 .sv{position:absolute;right:0;top:8px;border:0;background:none;font-size:21px;line-height:1;cursor:pointer;color:#8a86a3;padding:4px}
@@ -829,8 +830,11 @@ SAVED_JS = r"""
 """
 
 
+UNDER_SAVED = {"OSINT-инструменты"}  # разделы, которые показываются не отдельной колонкой, а под «Сохраненным»
+
+
 def render_page(history, section_of, note="", failed=(), interactive=True, report=None):
-    cols = []
+    cols, under = [], []
     for sec in dict.fromkeys(section_of.values()):
         days = []
         for d in sorted(history, reverse=True):
@@ -856,9 +860,9 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
         if entries:
             col.append(flat_block([(u, i) for _, u, i in entries], interactive, cut.timestamp()))
         col.append("</section>")
-        cols.append("".join(col))
+        (under if interactive and sec in UNDER_SAVED else cols).append("".join(col))
     if interactive:
-        cols.append(SAVED_HTML)
+        cols.append("<div class='stack'>" + SAVED_HTML + "".join(under) + "</div>")
     body = []
     if note:
         body.append(f"<div class='empty'>{esc(note)}</div>")
