@@ -34,3 +34,8 @@ https://t.me/dossiercenter
 [Информационная безопасность]
 https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512
  
+[OSINT-инструменты]
+# Новые репозитории GitHub по теме osint (не форки, от 5 звёзд, созданные за последние 14 дней).
+# Условия меняются прямо в адресе, в параметре q.
+https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false
+ 
