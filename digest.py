@@ -546,10 +546,12 @@ def youtube_videos_only(page, parsed):
         try:
             alt = feedparser.parse(fetch("https://www.youtube.com/feeds/videos.xml?playlist_id=UULF" + m.group(1)[2:]).content)
             if alt.entries:
-                return alt
+                parsed = alt
         except Exception:
             pass
-    parsed.entries = [e for e in parsed.entries if "/shorts/" not in (e.get("link") or "")]
+    old = time.time() - HISTORY_DAYS * 86400  # старые видео, которых раньше не было в ленте (их вытесняли Shorts), не нужны
+    parsed.entries = [e for e in parsed.entries if "/shorts/" not in (e.get("link") or "")
+                      and not (e.get("published_parsed") and calendar.timegm(e["published_parsed"]) < old)]
     return parsed
 
 
@@ -871,6 +873,8 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
                 for i in its:
                     if "/shorts/" in i["url"]:
                         continue  # Shorts не показываем
+                    if "youtube.com" in u and i.get("ts") and i["ts"] < NOW.timestamp() - HISTORY_DAYS * 86400:
+                        continue  # старые видео YouTube, попавшие в ленту при смене источника
                     if i["url"] not in seen_u:
                         seen_u.add(i["url"])
                         entries.append((sort_key(i, d), u, i))
