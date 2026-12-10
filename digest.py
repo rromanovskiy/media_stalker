@@ -539,6 +539,20 @@ def istories_from_rss(url):
     return [i for i in from_feed(feed) if ISTORIES_STORY.match(urlparse(i["url"]).path)]
 
 
+def youtube_videos_only(page, parsed):
+    """Лента канала YouTube содержит Shorts; берём ленту «только видео» (UULF…), иначе фильтруем /shorts/."""
+    m = re.search(r"channel_id=(UC[\w-]{22})", page)
+    if m:
+        try:
+            alt = feedparser.parse(fetch("https://www.youtube.com/feeds/videos.xml?playlist_id=UULF" + m.group(1)[2:]).content)
+            if alt.entries:
+                return alt
+        except Exception:
+            pass
+    parsed.entries = [e for e in parsed.entries if "/shorts/" not in (e.get("link") or "")]
+    return parsed
+
+
 def collect(url, selector=None):
     """Возвращает (способ, элементы). Способ «html» значит: это кандидаты, их ещё нужно отфильтровать."""
     p = urlparse(url)
@@ -576,6 +590,8 @@ def collect(url, selector=None):
     if parsed:
         if "youtube.com" in host and parsed.feed.get("title"):
             LABELS[url] = clean(parsed.feed.get("title"), 60)  # подпись: название канала
+        if "youtube.com" in host:
+            parsed = youtube_videos_only(resp.text, parsed)
         return "RSS раздела", from_feed(parsed)
     return "html", candidates(url, soup)
 
@@ -853,6 +869,8 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
         for d, srcs in days:  # одна общая лента колонки, дальше сортируем по времени публикации
             for u, its in srcs.items():
                 for i in its:
+                    if "/shorts/" in i["url"]:
+                        continue  # Shorts не показываем
                     if i["url"] not in seen_u:
                         seen_u.add(i["url"])
                         entries.append((sort_key(i, d), u, i))
