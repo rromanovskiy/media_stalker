@@ -157,10 +157,98 @@
  "2026-12-10": {
   "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
    {
+    "title": "Кибератака на власти Квинсленда и утечка 70 тыс. данных клиентов Bunnings",
+    "subtitle": "Кибератака на Квинсленд: утечка данных 70 тыс. клиентов и атака на Департамент юстиции. Австралийские власти созывают экстренное совещание. Расследование начато.",
+    "url": "https://techora.ru/news/kiberataka-na-vlasti-kvinslenda-i-utechka-2026-12-10",
+    "added": 1796922138
+   },
+   {
+    "title": "Хакер выставил на продажу данные 11 млн жителей Португалии",
+    "subtitle": "Хакер выставил на продажу персональные данные 11 млн жителей Португалии: имена, телефоны, налоговые номера, адреса. Власти проверяют достоверность, Центр кибербезопасности проводит оценку.",
+    "url": "https://techora.ru/news/khaker-vystavil-na-prodazhu-dannye-11-2026-12-10",
+    "added": 1796922138
+   },
+   {
+    "title": "Утечка данных в Австралии: 14 млн клиентов Woolworths и 5 млн Australia Post",
+    "subtitle": "Утечка данных в Австралии затронула 14 млн клиентов Woolworths и 5 млн Australia Post. Рассматриваются коллективные иски к компаниям, допустившим утечку персональных данных.",
+    "url": "https://techora.ru/news/utechka-dannykh-v-avstralii-14-mln-2026-12-10",
+    "added": 1796922138
+   },
+   {
+    "title": "Хакеры похитили паспортные данные 1,7 млн пассажиров Чанги",
+    "subtitle": "Хакеры похитили паспортные данные 1,7 млн пассажиров аэропорта Чанги. Утечка произошла через облачную инфраструктуру. Данные карт не пострадали. Полёты выполняются в обычном режиме.",
+    "url": "https://techora.ru/news/khakery-pokhitili-pasportnye-dannye-1-7-2026-12-10",
+    "added": 1796922138
+   },
+   {
+    "title": "Уязвимости в системах шести стран раскрыли паспортные данные мировых лидеров",
+    "subtitle": "Уязвимости в паспортных и визовых системах Эфиопии, Фиджи, Ганы и других стран позволили злоумышленникам получить доступ к данным мировых лидеров. Подробности на сайте.",
+    "url": "https://techora.ru/news/uyazvimosti-v-sistemakh-shesti-stran-raskryli-2026-12-10",
+    "added": 1796922138
+   },
+   {
+    "title": "Власти Австралии призвали снять двухнедельный запас наличных из-за кибератак",
+    "subtitle": "Власти Австралии призвали снять двухнедельный запас наличных из-за кибератак на Woolworths и Australia Post, утечка данных затронула миллионы. Приняты меры.",
+    "url": "https://techora.ru/news/vlasti-avstralii-prizvali-snyat-dvukhnedelnyy-zapas-2026-12-10",
+    "added": 1796922138
+   },
+   {
     "title": "Nvidia: хакеры опубликовали данные стороннего поставщика, а не клиентов",
     "subtitle": "Nvidia опровергает утечку данных клиентов: хакеры опубликовали техническую информацию стороннего поставщика Jentech. Подробности инцидента и анализ файлов.",
     "url": "https://techora.ru/news/nvidia-khakery-opublikovali-dannye-storonnego-postavshchika-2026-12-09",
     "added": 1796858841
+   }
+  ],
+  "https://arctida.io/ru/projects": [
+   {
+    "title": "Свои люди главы Коми",
+    "subtitle": "Как семейный бизнес и многолетние знакомства Гольдштейна переплетаются с его политической карьерой",
+    "url": "https://arctida.io/ru/projects/komi-inner-circle",
+    "ctx": "div.grid.w-full<div.flex.flex-col<div.flex.flex-col<main<section.min-h-screen",
+    "head": "Материалы",
+    "in_main": true,
+    "blob": true,
+    "text": "10.12.2026 Добывающие компании Власть и влияние Расследование Свои люди главы Коми Совместно с Хроники.Медиа Как семейный бизнес и многолетние знакомства Гольдштейна переплетаются с его политической карьерой",
+    "added": 1796922138
+   }
+  ],
+  "https://t.me/metlapress": [
+   {
+    "title": "5 лет 10 месяцев колонии назначили журналисту-расследователю «Новой газеты» Олегу Ролдугину",
+    "subtitle": "Дело о незаконном использовании персональных данных, которое связывают с выходом расследования Олега Ролдугина об окружении Кадырова, рассмотрели за один день. Прокурор запрашивал в качестве наказания 4 года заключения и штраф в 900 тысяч рублей, но…",
+    "url": "https://t.me/metlapress/2897",
+    "ts": 1796910068,
+    "added": 1796922138
+   }
+  ],
+  "https://www.youtube.com/@TheInsiderVideo": [
+   {
+    "title": "Ядерные угрозы, скифы и забытый гимн. Итоги года с Путиным",
+    "subtitle": "Владимир Путин на ежегодной прямой линии отчитался об успехах российской армии, объявил о захвате городов, которые по-прежнему контролируют ВСУ, и пообещал усилить оборону Калининграда на фоне распространения фальшивой стенограммы разговора лидеров…",
+    "url": "https://www.youtube.com/watch?v=vmm_D8TN0FQ",
+    "ts": 1796919174,
+    "added": 1796922138
+   },
+   {
+    "title": "Путин не смог вспомнить строчку из гимна",
+    "subtitle": "Присылайте свои истории, фото и видео в Черный ящик The Insider в Telegram - https://t.me/TheinsiderBox_bot Смотреть видео The Insider без замедлений с VPN: https://t.me/theinsvpnbot?start=theins-yt_head_2026 Поддержите команду The Insider:…",
+    "url": "https://www.youtube.com/shorts/OmNINwZr3QU",
+    "ts": 1796909109,
+    "added": 1796922138
+   },
+   {
+    "title": "Журналист «Новой газеты» Ролдугин приговорен к 5 годам и 10 месяцам колонии #shorts",
+    "subtitle": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+    "url": "https://www.youtube.com/shorts/E11AzkK-csk",
+    "ts": 1796897677,
+    "added": 1796922138
+   },
+   {
+    "title": "Путин снова пугает Европу ядерным оружием #shorts",
+    "subtitle": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+    "url": "https://www.youtube.com/shorts/hbfh05_WySg",
+    "ts": 1796896018,
+    "added": 1796922138
    }
   ]
  }
