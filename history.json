@@ -301,6 +301,18 @@
   ],
   "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
    {
+    "title": "Утечка данных в НАБУ Украины: адреса и телефоны сотрудников и родственников",
+    "subtitle": "Утечка персональных данных в НАБУ: адреса и телефоны сотрудников и их родственников оказались в открытом доступе. Ведомство обратится в компетентные органы.",
+    "url": "https://techora.ru/news/utechka-dannykh-v-nabu-ukrainy-adresa-2026-12-11",
+    "added": 1797008527
+   },
+   {
+    "title": "Китайская Gaotu раскрыла инцидент кибербезопасности с данными клиентов",
+    "subtitle": "Китайская образовательная платформа раскрыла инцидент кибербезопасности: утечка данных клиентов, включая номера телефонов и информацию о курсах. Компания приняла меры и сотрудничает с властями.",
+    "url": "https://techora.ru/news/kitayskaya-gaotu-raskryla-intsident-kiberbezopasnosti-s-2026-12-11",
+    "added": 1797008527
+   },
+   {
     "title": "Британия расследует утечку паспортных данных экс-премьеров и принца Гарри",
     "subtitle": "Британия расследует утечку паспортных данных экс-премьеров и королевской семьи из-за уязвимости в иммиграционной системе Нигерии, раскрывшей данные политиков.",
     "url": "https://techora.ru/news/britaniya-rassleduet-utechku-pasportnykh-dannykh-eks-2026-12-10",
@@ -317,6 +329,27 @@
     "subtitle": "Tesco предупредила клиентов Whoosh об утечке данных через стороннего поставщика Stuart. Имена, адреса, телефоны и даты рождения могли быть раскрыты. Платежные данные и пароли в безопасности.",
     "url": "https://techora.ru/news/tesco-predupredila-klientov-whoosh-ob-utechke-2026-12-10",
     "added": 1796984978
+   }
+  ],
+  "https://theins.ru/inv": [
+   {
+    "title": "Пособники отравителей. Как НЦ «Сигнал», создававший яды для политических убийств, закупает для своей работы реагенты на миллионы долларов",
+    "subtitle": "The Insider выяснил, как устроено ежедневное снабжение расходными реактивами центра отравляющих веществ «Сигнал» (разработавшего и яд, убивший Алексея…",
+    "url": "https://theins.ru/inv/298370",
+    "ctx": "article.articleCard_card__t_f6Q<div.articleList_cardWrapper__Tnyiy<div.articleList_card__ouZR9.articleList_<div.categoryPage_mainBlock__tzIVp<div.categoryPage_inner__Oi_ke",
+    "head": "Расследования",
+    "in_main": true,
+    "blob": false,
+    "text": "",
+    "added": 1797008527
+   }
+  ],
+  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
+   {
+    "title": "StasonJatham/crt.sh",
+    "subtitle": "Fast Certificate Transparency (CT) search and passive subdomain discovery CLI in Rust. Query five sources in parallel, export JSON, and diff hostname inventories.",
+    "url": "https://github.com/StasonJatham/crt.sh",
+    "added": 1797008527
    }
   ]
  }
