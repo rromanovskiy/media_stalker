@@ -1,49 +1,4 @@
 {
- "2026-12-08": {
-  "https://verstka.media/category/article/feed": [
-   {
-    "title": "Удружила. Как теща главы Верховного суда Игоря Краснова раскрыла связи семьи с полковником ФСБ",
-    "subtitle": "После ухода Ирины Комлевой из бизнеса её компании оказались под контролем людей, связанных с силовиками The post Удружила. Как теща главы Верховного суда Игоря Краснова раскрыла связи семьи с полковником ФСБ first appeared on Вёрстка .",
-    "url": "https://verstka.media/kak-teshha-glavy-verhovnogo-suda-igorya-krasnova-raskryla-svyazi-semi-s-polkovnikom-fsb",
-    "ts": 1796717269,
-    "added": 1796749314
-   }
-  ],
-  "https://istories.media/stories/": [
-   {
-    "title": "Сдаете квартиру? В новом году ждите налоговую с проверкой",
-    "subtitle": "И что делать? «Важные истории» спросили совета у риэлторов",
-    "url": "https://istories.media/stories/2026/12/08/sdaete-kvartiru-v-novom-godu-zhdite-nalogovuyu-s-proverkoi/",
-    "added": 1796749314
-   }
-  ],
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "Купибилет в Москве опроверг утечку данных карт клиентов",
-    "subtitle": "По итогам внутренней проверки Купибилет заявил, что данные банковских карт клиентов не были скомпрометированы. Проверка утечки персональных данных продолжается.",
-    "url": "https://techora.ru/news/kupibilet-v-moskve-oproverg-utechku-dannykh-2026-12-08",
-    "added": 1796749314
-   },
-   {
-    "title": "Почтовая служба Австралии сообщила об утечке данных 5 млн клиентов",
-    "subtitle": "Утечка данных почтовой службы Австралии: похищены данные 5 млн клиентов и 335 тыс. сотрудников. Злоумышленники получили доступ к именам, адресам и зарплатам.",
-    "url": "https://techora.ru/news/pochtovaya-sluzhba-avstralii-soobshchila-ob-utechke-2026-12-08",
-    "added": 1796749314
-   },
-   {
-    "title": "Avant: утечка данных — затронуты номера соцстрахования и банковских счетов",
-    "subtitle": "Утечка данных Avant в 2026 году затронула номера соцстрахования и банковских счетов. Узнайте о мерах защиты и бесплатном кредитном мониторинге для пострадавших.",
-    "url": "https://techora.ru/news/avant-utechka-dannykh-zatronuty-nomera-sotsstrakhovaniya-2026-12-08",
-    "added": 1796749314
-   },
-   {
-    "title": "Хакеры похитили данные 5 тысяч покупателей красноярского «Покрова»",
-    "subtitle": "Хакеры похитили личные данные 5 тысяч покупателей красноярской сети «Покров»: в открытый доступ попали ФИО, телефоны и email. Магазин пока не комментирует.",
-    "url": "https://techora.ru/news/khakery-pokhitili-dannye-5-tysyach-pokupateley-2026-12-08",
-    "added": 1796749314
-   }
-  ]
- },
  "2026-12-09": {
   "https://istories.media/stories/": [
    {
@@ -332,6 +287,36 @@
     "url": "https://www.youtube.com/shorts/hbfh05_WySg",
     "ts": 1796896018,
     "added": 1796922138
+   }
+  ]
+ },
+ "2026-12-11": {
+  "https://istories.media/stories/": [
+   {
+    "title": "Большой путинский стиль",
+    "subtitle": "Как сталинская эстетика прорастает в архитектуре позднего путинизма",
+    "url": "https://istories.media/stories/2026/12/11/bolshoi-putinskii-stil/",
+    "added": 1796984978
+   }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Британия расследует утечку паспортных данных экс-премьеров и принца Гарри",
+    "subtitle": "Британия расследует утечку паспортных данных экс-премьеров и королевской семьи из-за уязвимости в иммиграционной системе Нигерии, раскрывшей данные политиков.",
+    "url": "https://techora.ru/news/britaniya-rassleduet-utechku-pasportnykh-dannykh-eks-2026-12-10",
+    "added": 1796984978
+   },
+   {
+    "title": "Pyramid Global Hospitality сообщила об утечке медицинских данных",
+    "subtitle": "Утечка медицинских данных в гостиничной компании: скомпрометированы имена, адреса, номера соцстрахования, диагнозы. Компания завершила расследование и уведомляет пострадавших.",
+    "url": "https://techora.ru/news/pyramid-global-hospitality-soobshchila-ob-utechke-2026-12-10",
+    "added": 1796984978
+   },
+   {
+    "title": "Tesco предупредила клиентов Whoosh об утечке данных в Великобритании",
+    "subtitle": "Tesco предупредила клиентов Whoosh об утечке данных через стороннего поставщика Stuart. Имена, адреса, телефоны и даты рождения могли быть раскрыты. Платежные данные и пароли в безопасности.",
+    "url": "https://techora.ru/news/tesco-predupredila-klientov-whoosh-ob-utechke-2026-12-10",
+    "added": 1796984978
    }
   ]
  }
