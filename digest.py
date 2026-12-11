@@ -549,9 +549,7 @@ def youtube_videos_only(page, parsed):
                 parsed = alt
         except Exception:
             pass
-    old = time.time() - HISTORY_DAYS * 86400  # старые видео, которых раньше не было в ленте (их вытесняли Shorts), не нужны
-    parsed.entries = [e for e in parsed.entries if "/shorts/" not in (e.get("link") or "")
-                      and not (e.get("published_parsed") and calendar.timegm(e["published_parsed"]) < old)]
+    parsed.entries = [e for e in parsed.entries if "/shorts/" not in (e.get("link") or "")]
     return parsed
 
 
@@ -851,6 +849,13 @@ SAVED_JS = r"""
 UNDER_SAVED = {"OSINT-инструменты"}  # разделы, которые показываются не отдельной колонкой, а под «Сохраненным»
 
 
+def hidden(src, item):
+    """Не показываем Shorts и старые видео YouTube (попали в ленту при смене источника)."""
+    if "/shorts/" in item["url"]:
+        return True
+    return "youtube.com" in src and bool(item.get("ts")) and item["ts"] < NOW.timestamp() - HISTORY_DAYS * 86400
+
+
 def render_page(history, section_of, note="", failed=(), interactive=True, report=None):
     cols, under = [], []
     for sec in dict.fromkeys(section_of.values()):
@@ -863,18 +868,16 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
         cut = NOW.replace(hour=18, minute=0, second=0, microsecond=0)
         if NOW < cut:
             cut -= timedelta(days=1)
-        last_n = sum(1 for _, srcs in days for its in srcs.values() for i in its
-                     if (i.get("added") or 0) >= cut.timestamp())
+        last_n = sum(1 for _, srcs in days for u, its in srcs.items() for i in its
+                     if not hidden(u, i) and (i.get("added") or 0) >= cut.timestamp())
         badge = f"+{last_n} с 18:00" + ("" if cut.date() == NOW.date() else f" ({cut:%d.%m})")
         col = [f"<section><h2>{esc(sec)}<span class='n'>{badge}</span></h2>"]
         entries, seen_u = [], set()
         for d, srcs in days:  # одна общая лента колонки, дальше сортируем по времени публикации
             for u, its in srcs.items():
                 for i in its:
-                    if "/shorts/" in i["url"]:
-                        continue  # Shorts не показываем
-                    if "youtube.com" in u and i.get("ts") and i["ts"] < NOW.timestamp() - HISTORY_DAYS * 86400:
-                        continue  # старые видео YouTube, попавшие в ленту при смене источника
+                    if hidden(u, i):
+                        continue
                     if i["url"] not in seen_u:
                         seen_u.add(i["url"])
                         entries.append((sort_key(i, d), u, i))
