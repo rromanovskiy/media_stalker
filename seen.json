@@ -111,11 +111,12 @@
   "https://theins.ru/news/300322",
   "https://theins.ru/news/300409",
   "https://theins.ru/news/300448",
-  "https://theins.ru/news/300300",
+  "https://theins.ru/news/300573",
   "https://theins.ru/news/300362",
   "https://theins.ru/antifake/300152",
   "https://theins.ru/obshestvo/299793",
   "https://theins.ru/ekonomika/299932",
+  "https://theins.ru/news/300300",
   "https://theins.ru/inv/293646",
   "https://theins.ru/opinions/andrej-ostalskij/300144",
   "https://theins.ru/opinions/antonio-giustozzi/299808",
@@ -476,6 +477,7 @@
   "https://fbk.info/ru/investigations/innovacionnye-tehnologii-kak-eto-rabotaet-na-samom-dele"
  ],
  "https://dossier.center/investigations/": [
+  "https://dossier.center/kenya-uk/",
   "https://dossier.center/hackers/",
   "https://dossier.center/shariy/",
   "https://dossier.center/car/",
@@ -806,6 +808,12 @@
   "https://www.svoboda.org/a/operatsiya-skayfreym-kak-iranskaya-razvedka-zarabatyvaet-v-rossii-na-oruzhii-pohischennom-ukrainskom-zerne-i-detskih-muljtfiljmah/33708974.html"
  ],
  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+  "https://techora.ru/news/utechka-dannykh-u-ryanair-i-virgin-2026-12-12",
+  "https://techora.ru/news/rossiyskie-khakery-poluchili-dostup-k-dannym-2026-12-12",
+  "https://techora.ru/news/deloitte-podtverdila-utechku-zarplat-sotrudnikov-v-2026-12-12",
+  "https://techora.ru/news/wizz-air-soobshchila-o-kiberatake-s-2026-12-12",
+  "https://techora.ru/news/britanskoy-hargreaves-lansdown-grozyat-iski-iz-2026-12-11",
+  "https://techora.ru/news/britanskiy-gumtree-podtverdil-utechku-paroley-i-2026-12-11",
   "https://techora.ru/news/utechka-dannykh-v-nabu-ukrainy-adresa-2026-12-11",
   "https://techora.ru/news/kitayskaya-gaotu-raskryla-intsident-kiberbezopasnosti-s-2026-12-11",
   "https://techora.ru/news/britaniya-rassleduet-utechku-pasportnykh-dannykh-eks-2026-12-10",
@@ -1115,7 +1123,6 @@
   "https://www.youtube.com/watch?v=JxWRZL2s6q8"
  ],
  "https://t.me/dossiercenter": [
-  "https://t.me/dossiercenter/437",
   "https://t.me/dossiercenter/438",
   "https://t.me/dossiercenter/439",
   "https://t.me/dossiercenter/440",
@@ -1132,7 +1139,9 @@
   "https://t.me/dossiercenter/453",
   "https://t.me/dossiercenter/454",
   "https://t.me/dossiercenter/455",
-  "https://t.me/dossiercenter/456"
+  "https://t.me/dossiercenter/456",
+  "https://t.me/dossiercenter/457",
+  "https://t.me/dossiercenter/437"
  ],
  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
   "https://github.com/shegongkuAPI/sgk-api-docs",
@@ -1141,11 +1150,11 @@
   "https://github.com/amex-32/noctule",
   "https://github.com/mh9692714-ctrl/Janassan",
   "https://github.com/basriakkaya/kagefinder",
-  "https://github.com/sudosheggs/recon-x",
-  "https://github.com/Dutchosintguy/osint-black-friday-2026",
-  "https://github.com/gravemyprade/osint-handbook",
   "https://github.com/StasonJatham/crt.sh",
+  "https://github.com/sudosheggs/recon-x",
+  "https://github.com/gravemyprade/osint-handbook",
   "https://github.com/walnutou/GRASINT",
+  "https://github.com/Dutchosintguy/osint-black-friday-2026",
   "https://github.com/CabreraDTM/repdix-telegram-database-bot",
   "https://github.com/Raven-Gt/ai-agent-attack-signatures",
   "https://github.com/Kaspler/wavescribe"

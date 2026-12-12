@@ -1,114 +1,4 @@
 {
- "2026-12-09": {
-  "https://istories.media/stories/": [
-   {
-    "title": "Пять мифов о Дмитрии Донском и Куликовской битве",
-    "subtitle": "Конец монгольского ига, богатырь-монах Пересвет, Мамай на службе Запада и другие выдумки",
-    "url": "https://istories.media/stories/2026/12/09/pyat-mifov-o-dmitrii-donskom-i-kulikovskoi-bitve/",
-    "added": 1796835727
-   }
-  ],
-  "https://fbk.info/ru/investigations": [
-   {
-    "title": "Самая успешная семья России",
-    "subtitle": "",
-    "url": "https://fbk.info/ru/investigations/klan-fradkova",
-    "added": 1796835727
-   }
-  ],
-  "https://arctida.io/ru/projects": [
-   {
-    "title": "08.12.2026 Комментарий Новый этап работы «Арктиды» Появление Совета",
-    "subtitle": "Появление Совета",
-    "url": "https://arctida.io/ru/projects/board",
-    "ctx": "div.grid.w-full<div.flex.flex-col<div.flex.flex-col<main<section.min-h-screen",
-    "head": "Материалы",
-    "in_main": true,
-    "blob": false,
-    "text": "",
-    "added": 1796835727
-   }
-  ],
-  "https://t.me/metlapress": [
-   {
-    "title": "У Фрадковых нашелся еще миллиард",
-    "subtitle": "Новое расследование ФБК посвящено семье бывшего премьер-министра Михаила Фрадкова, которая сумела занять ключевые позиции в российской государственной системе и значительно разбогатеть во время войны. Старший сын Петр руководит государственным…",
-    "url": "https://t.me/metlapress/2895",
-    "ts": 1796811335,
-    "added": 1796835727
-   },
-   {
-    "title": "Подрядчики РЖД зарабатывают больше самой госкомпании",
-    "subtitle": "Это обнаружил журналист-расследователь Сергей Ежов. РЖД в последнее время испытывает финансовые проблемы: по итогам прошлого года чистая прибыль госкомпании рухнула в 22 раза и составила всего 2,2 миллиарда рублей. Зато прибыль оседает у частных…",
-    "url": "https://t.me/metlapress/2896",
-    "ts": 1796812867,
-    "added": 1796835727
-   }
-  ],
-  "https://www.svoboda.org/investigations": [
-   {
-    "title": "Увеличение дальности. Как Россия помогала иранской ракетной программе",
-    "subtitle": "Российские эксперты помогают Ирану создавать ключевые компоненты межконтинентальных баллистических ракет. Об этом со ссылкой на официальных лиц стран Запада, не названных по именам, говорится в публикации газеты The Wall Street Journal. Российские…",
-    "url": "https://www.svoboda.org/a/uvelichenie-daljnosti-kak-rossiya-pomogala-iranskoy-raketnoy-programme/33915620.html",
-    "ctx": "div.media-block__content.media-block__co<div.media-block.media-block--t-spac<li.mb-grid.archive-list__item<ul#loadMoreAfter.archive-list<div.col-xs-12.col-md-9",
-    "head": "Расследования",
-    "in_main": true,
-    "blob": false,
-    "text": "",
-    "added": 1796835727
-   }
-  ],
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "Атака на цепочку поставок: 8 плагинов WordPress создали админ-аккаунты",
-    "subtitle": "Атака на цепочку поставок WordPress: 8 плагинов ExtendThemes создают админ-аккаунты через вредоносный JavaScript. Узнайте подробности уязвимости и список затронутых плагинов.",
-    "url": "https://techora.ru/news/ataka-na-tsepochku-postavok-8-plaginov-2026-12-09",
-    "added": 1796846498
-   },
-   {
-    "title": "Хакеры опубликовали данные сотрудников Nestle и требуют выкуп",
-    "subtitle": "Хакеры опубликовали данные сотрудников Nestle и требуют выкуп в 80 млн долларов. Компания расследует киберинцидент, привлечены внешние эксперты. Производство работает в штатном режиме.",
-    "url": "https://techora.ru/news/khakery-opublikovali-dannye-sotrudnikov-nestle-i-2026-12-09",
-    "added": 1796835727
-   },
-   {
-    "title": "Крупнейшая инвестплатформа Британии сообщила об утечке данных 2,2 млн клиентов",
-    "subtitle": "Крупнейшая инвестплатформа Британии сообщила об утечке данных 2,2 млн клиентов. Похищены личные данные: суммы инвестиций, даты рождения и страховые номера. Деньги в безопасности. Масштабная кибератака.",
-    "url": "https://techora.ru/news/krupneyshaya-investplatforma-britanii-soobshchila-ob-utechke-2026-12-09",
-    "added": 1796835727
-   },
-   {
-    "title": "Красноярский «Орион» не подтвердил заявление неизвестного об утечке данных",
-    "subtitle": "Утечка данных абонентов красноярского провайдера: анонимный CSV-файл с базой клиентов, компания не подтвердила, но проводит проверку. Опасность CSV-инъекции и меры безопасности.",
-    "url": "https://techora.ru/news/krasnoyarskiy-orion-ne-podtverdil-zayavlenie-neizvestnogo-2026-12-09",
-    "added": 1796835727
-   },
-   {
-    "title": "538 млн строк данных российских компаний утекли в сеть с начала года",
-    "subtitle": "Утечка данных российских компаний: 538 млн строк. Мошенники используют данные для социальной инженерии и взломов. Рекомендации: двухфакторная аутентификация, самозапрет на кредиты.",
-    "url": "https://techora.ru/news/538-mln-strok-dannykh-rossiyskikh-kompaniy-2026-12-09",
-    "added": 1796835727
-   },
-   {
-    "title": "Злоумышленник выкачал 280 млн записей мексиканских госорганов и подделал подпись",
-    "subtitle": "Злоумышленник выкачал 280 млн записей мексиканских госорганов, включая данные ЗАГС и налогоплательщиков, и попытался подделать цифровую подпись. Методы атаки: эксплуатация уязвимостей Oracle WebLogic и ForgeRock.",
-    "url": "https://techora.ru/news/zloumyshlennik-vykachal-280-mln-zapisey-meksikanskikh-2026-12-09",
-    "added": 1796835727
-   },
-   {
-    "title": "Взлом NHN Payco в Южной Корее: утечка затронула 5,7 млн клиентов",
-    "subtitle": "Утечка данных NHN Payco затронула 5,7 млн: скомпрометированы имена, телефоны, счета и номера жителей. Атака через облако NHN Cloud и драйверы Nvidia.",
-    "url": "https://techora.ru/news/vzlom-nhn-payco-v-yuzhnoy-koree-2026-12-09",
-    "added": 1796835727
-   },
-   {
-    "title": "Хакер выставил на продажу 2,7 млрд записей JPMorgan, банк опроверг утечку",
-    "subtitle": "Хакер выставил на продажу 2,7 млрд записей JPMorgan в даркнете, но банк опровергает утечку данных клиентов. Узнайте детали о заявлении и влиянии на акции банка.",
-    "url": "https://techora.ru/news/khaker-vystavil-na-prodazhu-bazu-jpmorgan-2026-12-08",
-    "added": 1796835727
-   }
-  ]
- },
  "2026-12-10": {
   "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
    {
@@ -350,6 +240,68 @@
     "subtitle": "Fast Certificate Transparency (CT) search and passive subdomain discovery CLI in Rust. Query five sources in parallel, export JSON, and diff hostname inventories.",
     "url": "https://github.com/StasonJatham/crt.sh",
     "added": 1797008527
+   }
+  ]
+ },
+ "2026-12-12": {
+  "https://dossier.center/investigations/": [
+   {
+    "title": "От секс-туризма до парламента",
+    "subtitle": "Как российские «политологи 2.0» пытались расстроить отношения Великобритании и Кении",
+    "url": "https://dossier.center/kenya-uk/",
+    "ctx": "h3.elementor-post__title<div.elementor-post__text<div.elementor-post__card<article.elementor-post.elementor-grid-it<div.elementor-posts-container.elementor-",
+    "head": "Маленькие войны",
+    "in_main": true,
+    "blob": false,
+    "text": "",
+    "added": 1797094922
+   }
+  ],
+  "https://t.me/dossiercenter": [
+   {
+    "title": "Как российские «политологи» пытались рассорить Великобританию и Кению",
+    "subtitle": "Центр «Досье» совместно с проектом All Eyes on Wagner (INPACT) и изданием The Sunday Times изучили российские кампанияи по дезинформации в Кении. В основу расследования легли более 400 внутренних документов «Политологии 2.0» — проекта под…",
+    "url": "https://t.me/dossiercenter/457",
+    "ts": 1797092051,
+    "added": 1797094922
+   }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Утечка данных у Ryanair и Virgin Atlantic из-за взлома Apexx",
+    "subtitle": "Взлом платежного провайдера Apexx привел к утечке данных пассажиров Ryanair (500 тыс.) и Virgin Atlantic (100). Раскрыты имена, email, телефоны, номера бронирований. Платёжная информация не скомпрометирована.",
+    "url": "https://techora.ru/news/utechka-dannykh-u-ryanair-i-virgin-2026-12-12",
+    "added": 1797094922
+   },
+   {
+    "title": "Российские хакеры получили доступ к данным 750 тыс. молдаван, включая президента",
+    "subtitle": "Российские хакеры взломали электронное правительство Молдавии и получили доступ к личным данным 750 тыс. жителей, включая президента и чиновников.",
+    "url": "https://techora.ru/news/rossiyskie-khakery-poluchili-dostup-k-dannym-2026-12-12",
+    "added": 1797094922
+   },
+   {
+    "title": "Deloitte подтвердила утечку зарплат сотрудников в США:клиенты не пострадали",
+    "subtitle": "Deloitte подтвердила утечку зарплат в США. Узнайте о скомпрометированных данных, сроках уведомления и мониторинге личности. Клиенты не пострадали.",
+    "url": "https://techora.ru/news/deloitte-podtverdila-utechku-zarplat-sotrudnikov-v-2026-12-12",
+    "added": 1797094922
+   },
+   {
+    "title": "Wizz Air сообщила о кибератаке с утечкой email клиентов",
+    "subtitle": "Утечка данных Wizz Air в декабре 2024: авиакомпания сообщила о кибератаке с доступом к email и хешам паролей клиентов. Подробности и рекомендации.",
+    "url": "https://techora.ru/news/wizz-air-soobshchila-o-kiberatake-s-2026-12-12",
+    "added": 1797094922
+   },
+   {
+    "title": "Британской Hargreaves Lansdown грозят иски из-за кибератаки",
+    "subtitle": "Британской инвестиционной компании грозят коллективные иски после масштабной кибератаки, приведшей к утечке конфиденциальных данных миллионов клиентов.",
+    "url": "https://techora.ru/news/britanskoy-hargreaves-lansdown-grozyat-iski-iz-2026-12-11",
+    "added": 1797094922
+   },
+   {
+    "title": "Британский Gumtree подтвердил утечку паролей и email пользователей",
+    "subtitle": "Британский Gumtree подтвердил утечку паролей и email пользователей в результате инцидента безопасности. Пострадавшим рекомендовано сменить пароли. Финансовые данные не пострадали.",
+    "url": "https://techora.ru/news/britanskiy-gumtree-podtverdil-utechku-paroley-i-2026-12-11",
+    "added": 1797094922
    }
   ]
  }
