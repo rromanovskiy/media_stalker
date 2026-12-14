@@ -1,67 +1,4 @@
 {
- "2026-12-11": {
-  "https://istories.media/stories/": [
-   {
-    "title": "Большой путинский стиль",
-    "subtitle": "Как сталинская эстетика прорастает в архитектуре позднего путинизма",
-    "url": "https://istories.media/stories/2026/12/11/bolshoi-putinskii-stil/",
-    "added": 1796984978
-   }
-  ],
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "Утечка данных в НАБУ Украины: адреса и телефоны сотрудников и родственников",
-    "subtitle": "Утечка персональных данных в НАБУ: адреса и телефоны сотрудников и их родственников оказались в открытом доступе. Ведомство обратится в компетентные органы.",
-    "url": "https://techora.ru/news/utechka-dannykh-v-nabu-ukrainy-adresa-2026-12-11",
-    "added": 1797008527
-   },
-   {
-    "title": "Китайская Gaotu раскрыла инцидент кибербезопасности с данными клиентов",
-    "subtitle": "Китайская образовательная платформа раскрыла инцидент кибербезопасности: утечка данных клиентов, включая номера телефонов и информацию о курсах. Компания приняла меры и сотрудничает с властями.",
-    "url": "https://techora.ru/news/kitayskaya-gaotu-raskryla-intsident-kiberbezopasnosti-s-2026-12-11",
-    "added": 1797008527
-   },
-   {
-    "title": "Британия расследует утечку паспортных данных экс-премьеров и принца Гарри",
-    "subtitle": "Британия расследует утечку паспортных данных экс-премьеров и королевской семьи из-за уязвимости в иммиграционной системе Нигерии, раскрывшей данные политиков.",
-    "url": "https://techora.ru/news/britaniya-rassleduet-utechku-pasportnykh-dannykh-eks-2026-12-10",
-    "added": 1796984978
-   },
-   {
-    "title": "Pyramid Global Hospitality сообщила об утечке медицинских данных",
-    "subtitle": "Утечка медицинских данных в гостиничной компании: скомпрометированы имена, адреса, номера соцстрахования, диагнозы. Компания завершила расследование и уведомляет пострадавших.",
-    "url": "https://techora.ru/news/pyramid-global-hospitality-soobshchila-ob-utechke-2026-12-10",
-    "added": 1796984978
-   },
-   {
-    "title": "Tesco предупредила клиентов Whoosh об утечке данных в Великобритании",
-    "subtitle": "Tesco предупредила клиентов Whoosh об утечке данных через стороннего поставщика Stuart. Имена, адреса, телефоны и даты рождения могли быть раскрыты. Платежные данные и пароли в безопасности.",
-    "url": "https://techora.ru/news/tesco-predupredila-klientov-whoosh-ob-utechke-2026-12-10",
-    "added": 1796984978
-   }
-  ],
-  "https://theins.ru/inv": [
-   {
-    "title": "Пособники отравителей. Как НЦ «Сигнал», создававший яды для политических убийств, закупает для своей работы реагенты на миллионы долларов",
-    "subtitle": "The Insider выяснил, как устроено ежедневное снабжение расходными реактивами центра отравляющих веществ «Сигнал» (разработавшего и яд, убивший Алексея…",
-    "url": "https://theins.ru/inv/298370",
-    "ctx": "article.articleCard_card__t_f6Q<div.articleList_cardWrapper__Tnyiy<div.articleList_card__ouZR9.articleList_<div.categoryPage_mainBlock__tzIVp<div.categoryPage_inner__Oi_ke",
-    "head": "Расследования",
-    "in_main": true,
-    "blob": false,
-    "text": "",
-    "added": 1797008527
-   }
-  ],
-  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
-   {
-    "title": "StasonJatham/crt.sh",
-    "subtitle": "Fast Certificate Transparency (CT) search and passive subdomain discovery CLI in Rust. Query five sources in parallel, export JSON, and diff hostname inventories.",
-    "url": "https://github.com/StasonJatham/crt.sh",
-    "added": 1797008527
-   }
-  ]
- },
  "2026-12-12": {
   "https://dossier.center/investigations/": [
    {
@@ -154,6 +91,63 @@
     "subtitle": "GitHub's Eye View: an open-source intelligence (OSINT) globe built daily from hundreds of git-scraping repositories (airspace, GPS jamming, shipping, conflicts, outages… and bears). Not affiliated with GitHub.",
     "url": "https://github.com/JohnnyTheTank/githubs-eye-view",
     "added": 1797181347
+   }
+  ]
+ },
+ "2026-12-14": {
+  "https://istories.media/stories/": [
+   {
+    "title": "Дочь Игоря Сечина обогатилась медью",
+    "subtitle": "Она получила долю «Русской медной компании» стоимостью более 450 млн долларов буквально из воздуха, выяснили «Важные истории»",
+    "url": "https://istories.media/stories/2026/12/14/doch-igorya-sechina-obogatilas-medyu/",
+    "added": 1797267752
+   }
+  ],
+  "https://t.me/metlapress": [
+   {
+    "title": "Дочь Сечина получила 15% «Русской медной компании»",
+    "subtitle": "Еще шесть лет назад «Метла» предполагала, что дочь Игоря Сечина Инга Каримова может владеть предприятиями «Русской медной компании»: тогда мы обнаружили, что Каримова получает 50 млн рублей в год от входящего в группу компаний «РМК» АО «Ормет». Ее…",
+    "url": "https://t.me/metlapress/2898",
+    "ts": 1797242570,
+    "added": 1797267752
+   }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Хакеры похитили данные 12 тыс. иностранцев с сайта Минюста Южной Кореи",
+    "subtitle": "Хакеры похитили персональные данные 12 тысяч иностранцев с портала Минюста Южной Кореи, подавших заявления на электронное разрешение на въезд. Ведомство проводит расследование.",
+    "url": "https://techora.ru/news/khakery-pokhitili-dannye-12-tys-inostrantsev-2026-12-14",
+    "added": 1797267752
+   },
+   {
+    "title": "Злоумышленник выставил на продажу базу данных 11 млн португальцев",
+    "subtitle": "Неизвестный продает базу данных 11 млн португальцев с ID-номерами, телефонами и адресами на хакерском форуме. Власти Португалии проверяют достоверность утечки.",
+    "url": "https://techora.ru/news/zloumyshlennik-vystavil-na-prodazhu-bazu-dannykh-2026-12-14",
+    "added": 1797267752
+   },
+   {
+    "title": "Британский Travelodge сообщил о возможной утечке данных клиентов",
+    "subtitle": "Сеть отелей Travelodge сообщила об утечке данных клиентов: скомпрометированы имена, телефоны, адреса, даты проживания. Финансовая информация не затронута. Временные меры безопасности.",
+    "url": "https://techora.ru/news/britanskiy-travelodge-soobshchil-o-vozmozhnoy-utechke-2026-12-14",
+    "added": 1797267752
+   },
+   {
+    "title": "Разработчик EVE Online предупредил об утечке, раскрывающей личности игроков",
+    "subtitle": "Разработчик EVE Online предупредил об утечке, раскрывающей личности игроков: похищены email, имена и даты рождения. Рекомендуется включить двухфакторную аутентификацию.",
+    "url": "https://techora.ru/news/razrabotchik-eve-online-predupredil-ob-utechke-2026-12-14",
+    "added": 1797267752
+   },
+   {
+    "title": "Эксперт: паспорта Гарри и Гейтса утекли через подрядчиков Нигерии",
+    "subtitle": "Утечка паспортных данных через подрядчиков Нигерии: административные панели пограничных систем были доступны без аутентификации, что привело к утечке тысяч записей.",
+    "url": "https://techora.ru/news/ekspert-pasporta-garri-i-geytsa-utekli-2026-12-14",
+    "added": 1797267752
+   },
+   {
+    "title": "Данные миллионов австралийцев продают в даркнете за $115 тыс",
+    "subtitle": "В даркнете продают данные миллионов австралийцев, похищенные при кибератаках на Australia Post и Woolworths, за $115 тыс. Утечка затронула более 5 млн клиентов и сотрудников.",
+    "url": "https://techora.ru/news/dannye-millionov-avstraliytsev-prodayut-v-darknete-2026-12-14",
+    "added": 1797267752
    }
   ]
  }
