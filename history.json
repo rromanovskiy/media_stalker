@@ -1,61 +1,4 @@
 {
- "2026-12-14": {
-  "https://istories.media/stories/": [
-   {
-    "title": "Дочь Игоря Сечина обогатилась медью",
-    "subtitle": "Она получила долю «Русской медной компании» стоимостью более 450 млн долларов буквально из воздуха, выяснили «Важные истории»",
-    "url": "https://istories.media/stories/2026/12/14/doch-igorya-sechina-obogatilas-medyu/",
-    "added": 1797267752
-   }
-  ],
-  "https://t.me/metlapress": [
-   {
-    "title": "Дочь Сечина получила 15% «Русской медной компании»",
-    "subtitle": "Еще шесть лет назад «Метла» предполагала, что дочь Игоря Сечина Инга Каримова может владеть предприятиями «Русской медной компании»: тогда мы обнаружили, что Каримова получает 50 млн рублей в год от входящего в группу компаний «РМК» АО «Ормет». Ее…",
-    "url": "https://t.me/metlapress/2898",
-    "ts": 1797242570,
-    "added": 1797267752
-   }
-  ],
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "Хакеры похитили данные 12 тыс. иностранцев с сайта Минюста Южной Кореи",
-    "subtitle": "Хакеры похитили персональные данные 12 тысяч иностранцев с портала Минюста Южной Кореи, подавших заявления на электронное разрешение на въезд. Ведомство проводит расследование.",
-    "url": "https://techora.ru/news/khakery-pokhitili-dannye-12-tys-inostrantsev-2026-12-14",
-    "added": 1797267752
-   },
-   {
-    "title": "Злоумышленник выставил на продажу базу данных 11 млн португальцев",
-    "subtitle": "Неизвестный продает базу данных 11 млн португальцев с ID-номерами, телефонами и адресами на хакерском форуме. Власти Португалии проверяют достоверность утечки.",
-    "url": "https://techora.ru/news/zloumyshlennik-vystavil-na-prodazhu-bazu-dannykh-2026-12-14",
-    "added": 1797267752
-   },
-   {
-    "title": "Британский Travelodge сообщил о возможной утечке данных клиентов",
-    "subtitle": "Сеть отелей Travelodge сообщила об утечке данных клиентов: скомпрометированы имена, телефоны, адреса, даты проживания. Финансовая информация не затронута. Временные меры безопасности.",
-    "url": "https://techora.ru/news/britanskiy-travelodge-soobshchil-o-vozmozhnoy-utechke-2026-12-14",
-    "added": 1797267752
-   },
-   {
-    "title": "Разработчик EVE Online предупредил об утечке, раскрывающей личности игроков",
-    "subtitle": "Разработчик EVE Online предупредил об утечке, раскрывающей личности игроков: похищены email, имена и даты рождения. Рекомендуется включить двухфакторную аутентификацию.",
-    "url": "https://techora.ru/news/razrabotchik-eve-online-predupredil-ob-utechke-2026-12-14",
-    "added": 1797267752
-   },
-   {
-    "title": "Эксперт: паспорта Гарри и Гейтса утекли через подрядчиков Нигерии",
-    "subtitle": "Утечка паспортных данных через подрядчиков Нигерии: административные панели пограничных систем были доступны без аутентификации, что привело к утечке тысяч записей.",
-    "url": "https://techora.ru/news/ekspert-pasporta-garri-i-geytsa-utekli-2026-12-14",
-    "added": 1797267752
-   },
-   {
-    "title": "Данные миллионов австралийцев продают в даркнете за $115 тыс",
-    "subtitle": "В даркнете продают данные миллионов австралийцев, похищенные при кибератаках на Australia Post и Woolworths, за $115 тыс. Утечка затронула более 5 млн клиентов и сотрудников.",
-    "url": "https://techora.ru/news/dannye-millionov-avstraliytsev-prodayut-v-darknete-2026-12-14",
-    "added": 1797267752
-   }
-  ]
- },
  "2026-12-15": {
   "https://fbk.info/ru/investigations": [
    {
@@ -213,6 +156,112 @@
     "subtitle": "Итальянский мебельный ритейлер сообщил об утечке данных клиентов после хакерской атаки. Украдены контактные данные, компания предупреждает о фишинге.",
     "url": "https://techora.ru/news/khakery-pokhitili-dannye-klientov-italyanskogo-riteylera-2026-12-15",
     "added": 1797440520
+   }
+  ]
+ },
+ "2026-12-17": {
+  "https://istories.media/stories/": [
+   {
+    "title": "Пропаганда в школах усиливается. Как она влияет на детей и учителей?",
+    "subtitle": "«Важные истории» спросили педагогов и экспертов",
+    "url": "https://istories.media/stories/2026/12/17/propaganda-v-shkolakh-usilivaetsya-kak-ona-vliyaet-na-detei-i-uchitelei/",
+    "added": 1797526933
+   }
+  ],
+  "https://vot-tak.tv/91876176/rassledovaniya": [
+   {
+    "title": "«Всё чисто — у нас же госзаказ». Российские вербовщики начали заманивать на войну жителей постсоветских стран",
+    "subtitle": "Жителям Узбекистана, Казахстана, Грузии и других постсоветских стран предлагают работу охранниками и разнорабочими в России, оформляют проездные документы и покупают билеты. А по прибытии вынуждают подписать контракт с Минобороны и отправляют на…",
+    "url": "https://vot-tak.tv/97072154/inostrancy-na-vojne-vmesto-raboty",
+    "ts": 1797483600,
+    "added": 1797526933
+   }
+  ],
+  "https://t.me/metlapress": [
+   {
+    "title": "Абрамович может пользоваться самолетом Шора",
+    "subtitle": "«Система» и Радио Свобода нашли бизнес-джет Gulfstream G650ER, многие рейсы которого за два года совпадают с публичными появлениями Романа Абрамовича. Самолет числится за турецкой Zafer Air, но входит в неофициальный авиапарк Илана Шора, создателя…",
+    "url": "https://t.me/metlapress/2900",
+    "ts": 1797512988,
+    "added": 1797526933
+   },
+   {
+    "title": "Россия обманом вербует жителей постсоветских стран, обещая работу охранниками и разнорабочими",
+    "subtitle": "Вербовщики предлагают жителям Узбекистана, Казахстана, Грузии и других стран работу в России с зарплатой 180-210 тысяч рублей в месяц, оформляют им документы и покупают билеты, а по прибытии вынуждают подписать контракт с Минобороны, чтобы вопреки…",
+    "url": "https://t.me/metlapress/2901",
+    "ts": 1797516211,
+    "added": 1797526933
+   }
+  ],
+  "https://www.svoboda.org/investigations": [
+   {
+    "title": "Роман с крыльями. Куда летает тайный джет Романа Абрамовича",
+    "subtitle": "Расследовательский проект \"Система\", Грузинская служба RFE/RL и Радио Свобода обнаружили бизнес-джет, многие полеты которого в последние два года совпадают с публичными появлениями Романа Абрамовича. Этот самолет является частью неофициального…",
+    "url": "https://www.svoboda.org/a/roman-s-kryljyami-kuda-letaet-taynyy-dzhet-romana-abramovicha/33921985.html",
+    "ctx": "div.media-block__content.media-block__co<div.media-block.media-block--t-spac<li.mb-grid.archive-list__item<ul#loadMoreAfter.archive-list<div.col-xs-12.col-md-9",
+    "head": "Расследования",
+    "in_main": true,
+    "blob": false,
+    "text": "",
+    "added": 1797526933
+   }
+  ],
+  "https://www.occrp.org/en/regions/asia/russia/page/1": [
+   {
+    "title": "Report: Russia Recruited ‘Fake’ Election Observers",
+    "subtitle": "",
+    "url": "https://www.occrp.org/en/news/report-russia-recruited-fake-election-observers",
+    "added": 1797526933
+   },
+   {
+    "title": "How A 'Shadow Fleet' Of Tankers Faked Their Location — and Moved Sanctioned Oil Products for Iran, Russia and Venezuela",
+    "subtitle": "A groundbreaking new analysis of satellite and ship tracking data by the nonprofit environmental watchdog SkyTruth identified 245 commercial tankers that have been “spoofing” location data, obscuring what appear to be sanctioned cargoes.",
+    "url": "https://www.occrp.org/en/investigation/how-a-shadow-fleet-of-tankers-faked-their-location-and-moved-sanctioned-oil-for-iran-russia-and-venezuela",
+    "added": 1797526933
+   }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Утечка данных: MySQL-дамп 4,2 ГБ нашли в открытом доступе",
+    "subtitle": "Исследователь кибербезопасности обнаружил MySQL-дамп 4,2 ГБ в открытом доступе на сервере клиента. В файле содержались адреса, телефоны и хэши паролей. Утечка произошла из-за ошибки младшего разработчика при создании резервной копии.",
+    "url": "https://techora.ru/news/utechka-dannykh-mysql-damp-4-2-2026-12-17",
+    "added": 1797526933
+   },
+   {
+    "title": "Клиенты Hostelworld потеряли деньги после утечки данных",
+    "subtitle": "Утечка данных Hostelworld привела к фишинговым атакам и потерям денег у клиентов. Узнайте, как мошенники используют украденную информацию о бронировании.",
+    "url": "https://techora.ru/news/klienty-hostelworld-poteryali-dengi-posle-utechki-2026-12-17",
+    "added": 1797526933
+   },
+   {
+    "title": "Британский ритейлер Ann Summers сообщил об утечке данных через Yotpo",
+    "subtitle": "Утечка данных британского ритейлера Ann Summers через Yotpo: скомпрометированы имена, email и история покупок. Пароли не затронуты. Компания уведомила ICO.",
+    "url": "https://techora.ru/news/britanskiy-riteyler-ann-summers-soobshchil-ob-2026-12-17",
+    "added": 1797526933
+   },
+   {
+    "title": "Утечка данных карт детей в HyperJar из-за взлома процессинга",
+    "subtitle": "Утечка данных карт детей и родителей в HyperJar из-за взлома стороннего процессинга. Узнайте, какие персональные данные и данные карт были раскрыты, и как обезопасить свои финансы.",
+    "url": "https://techora.ru/news/utechka-dannykh-kart-detey-v-hyperjar-2026-12-17",
+    "added": 1797526933
+   },
+   {
+    "title": "ICE США подвергает риску утечки данные налогоплательщиков",
+    "subtitle": "ICE США не обеспечивает защиту налоговых данных налогоплательщиков, полученных от IRS. Риски утечки, кражи и неправомерного использования информации раскрыты в докладе GAO. Судебные иски против обмена данными.",
+    "url": "https://techora.ru/news/ice-ssha-podvergaet-risku-utechki-dannye-2026-12-17",
+    "added": 1797526933
+   },
+   {
+    "title": "Хакеры украли данные 400 тыс. пользователей приложения Linxo (Франция)",
+    "subtitle": "Хакеры украли данные 400 тыс. пользователей Linxo: скомпрометированы IBAN, остатки и история транзакций. Подробности утечки данных и меры безопасности.",
+    "url": "https://techora.ru/news/khakery-ukrali-dannye-400-tys-polzovateley-2026-12-17",
+    "added": 1797526933
+   },
+   {
+    "title": "Хакеры опубликовали 84 тыс. записей клиентов «Мое дело» и грозят новыми",
+    "subtitle": "Хакеры опубликовали 84 тыс. записей клиентов сервиса «Мое дело»: email, ИНН, данные компаний и сотрудников. Злоумышленники грозят новыми публикациями.",
+    "url": "https://techora.ru/news/khakery-opublikovali-84-tys-zapisey-klientov-2026-12-16",
+    "added": 1797526933
    }
   ]
  }
