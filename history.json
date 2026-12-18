@@ -1,88 +1,4 @@
 {
- "2026-12-15": {
-  "https://fbk.info/ru/investigations": [
-   {
-    "title": "Золотой однокурсник Медведева. Как живет министр юстиции",
-    "subtitle": "",
-    "url": "https://fbk.info/ru/investigations/zolotoj-odnokursnik",
-    "added": 1797354151
-   }
-  ],
-  "https://t.me/metlapress": [
-   {
-    "title": "Встречайте сборник моих расследований военного времени: «Война, коррупция и санкции».",
-    "subtitle": "PDF можно найти тут . В EPUB будет следующим постом. Поддержать мою работу через патреон . Буду очень рад и полон сил продолжать. А если вам тоже нужно сверстать что-то классное, то можно обратиться к @yulia_tarkovskaia",
-    "url": "https://t.me/metlapress/2899",
-    "ts": 1797349610,
-    "added": 1797354151
-   }
-  ],
-  "https://www.youtube.com/@TheInsiderVideo": [
-   {
-    "title": "«За пьянку отрубали палец». Истории российских наемников из ЧВК Вагнера и Африканского корпуса",
-    "subtitle": "После мятежа, а затем гибели Евгения Пригожина летом 2023 года вместо ЧВК Вагнера был создан Африканский корпус — структура в составе Министерства обороны РФ. Она координирует российское военное присутствие и продвигает интересы Кремля в Африке.…",
-    "url": "https://www.youtube.com/watch?v=vzIq9PzoeBo",
-    "ts": 1797330056,
-    "added": 1797354151
-   }
-  ],
-  "https://www.youtube.com/@dossiercenter/videos": [
-   {
-    "title": "Борис НЕМЦОВ. Кто виновен в его смерти? | «Черное дело»",
-    "subtitle": "Это перезалив видео от 31 августа 2026 года. Поздно вечером 27 февраля 2015 года на Большом Москворецком мосту, в нескольких сотнях метров от кремлёвских стен, был застрелен Борис Немцов, один из самых ярких реформаторов России после распада СССР.…",
-    "url": "https://www.youtube.com/watch?v=u5vyLlNJAoc",
-    "ts": 1797325772,
-    "added": 1797354151
-   }
-  ],
-  "https://t.me/dossiercenter": [
-   {
-    "title": "Проба на санкции. Как американцы помогают перевозить российскую нефть",
-    "subtitle": "Танкер «Кирилл Лавров» с 2014 года возит нефть с платформы «Приразломная» на арктическом шельфе — и перевез углеводородов в общей сложности на 8 млрд долларов. С января прошлого года он под санкциями. Это, впрочем, не помешало вероятным сотрудникам…",
-    "url": "https://t.me/dossiercenter/458",
-    "ts": 1797310879,
-    "added": 1797354151
-   }
-  ],
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "MetLife подтвердила утечку данных клиентов из США после кибератаки",
-    "subtitle": "Утечка данных клиентов страховой компании из США после кибератаки на портал групповых льгот. Хакеры похитили личную информацию, компания уведомляет пострадавших.",
-    "url": "https://techora.ru/news/metlife-podtverdila-utechku-dannykh-klientov-iz-2026-12-15",
-    "added": 1797354151
-   },
-   {
-    "title": "Американский Barnes & Noble подтвердил утечку данных клиентов через подрядчика",
-    "subtitle": "Американский книжный ритейлер Barnes & Noble подтвердил утечку данных клиентов через Yotpo. Украдены имена, email, номера телефонов; платежи не затронуты.",
-    "url": "https://techora.ru/news/amerikanskiy-barnes-noble-podtverdil-utechku-dannykh-2026-12-15",
-    "added": 1797354151
-   },
-   {
-    "title": "Sainsbury's в Британии сообщила об утечке данных на сайте предзаказов",
-    "subtitle": "Сеть супермаркетов Sainsbury's сообщила об утечке данных на сайте предзаказов. Злоумышленники получили имена, адреса и телефоны. Пароли и карты в безопасности.",
-    "url": "https://techora.ru/news/sainsbury-s-v-britanii-soobshchila-ob-2026-12-15",
-    "added": 1797354151
-   },
-   {
-    "title": "Испанский Redsys: атака скомпрометировала данные до 3 млн карт",
-    "subtitle": "Кибератака на испанский платежный оператор Redsys привела к утечке данных до 3 млн карт. Узнайте, какие данные скомпрометированы и как защититься от фишинга.",
-    "url": "https://techora.ru/news/ispanskiy-redsys-ataka-skomprometirovala-dannye-do-2026-12-15",
-    "added": 1797354151
-   },
-   {
-    "title": "Американец подал коллективный иск к DoorDash из-за утечки данных 273 млн клиентов с ИИ",
-    "subtitle": "Коллективный иск к DoorDash из-за утечки данных 273 млн клиентов с помощью ИИ. Хакеры похитили адреса, имена и телефоны. Компанию обвиняют в халатности.",
-    "url": "https://techora.ru/news/amerikanets-podal-kollektivnyy-isk-k-doordash-2026-12-14",
-    "added": 1797354151
-   },
-   {
-    "title": "ФБР признало утечку данных 100 тыс. человек при атаке ShinyHunters",
-    "subtitle": "ФБР признало утечку данных 100 тыс. человек при атаке ShinyHunters.Использована уязвимость PeopleSoft.Утечка затронула личные данные.Конгресс требует отчета.",
-    "url": "https://techora.ru/news/fbr-priznalo-utechku-dannykh-100-tys-2026-12-14",
-    "added": 1797354151
-   }
-  ]
- },
  "2026-12-16": {
   "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
    {
@@ -262,6 +178,89 @@
     "subtitle": "Хакеры опубликовали 84 тыс. записей клиентов сервиса «Мое дело»: email, ИНН, данные компаний и сотрудников. Злоумышленники грозят новыми публикациями.",
     "url": "https://techora.ru/news/khakery-opublikovali-84-tys-zapisey-klientov-2026-12-16",
     "added": 1797526933
+   }
+  ]
+ },
+ "2026-12-18": {
+  "https://t.me/metlapress": [
+   {
+    "title": "ЕС ввел санкции против «Северстали», «Росхима», Умара Кремлева и генеральского зятя Дениса Избрехта. И не включил Мантурова",
+    "subtitle": "Олигарх Алексей Мордашов входит в санкционный список ЕС уже давно, но сейчас его ПАО «Северсталь» и ее управляющую компанию «Северсталь Менеджмент» внесли в список отдельно. Теперь продажа акций не поможет избежать ограничений для предприятий. Дошли…",
+    "url": "https://t.me/metlapress/2902",
+    "ts": 1797541131,
+    "added": 1797613330
+   }
+  ],
+  "https://www.occrp.org/en/regions/asia/russia/page/1": [
+   {
+    "title": "These Russian Pilots Bomb Ukraine — and Post Selfies From the Cockpit",
+    "subtitle": "Two Russian bomber pilots have become popular online influencers, posting videos from their bombing runs and even selling merchandise. But despite taking care to hide their real identities, they left some clues — including a cat video from the…",
+    "url": "https://www.occrp.org/en/investigation/these-russian-pilots-bomb-ukraine-and-post-selfies-from-the-cockpit",
+    "added": 1797613330
+   },
+   {
+    "title": "Brussels Bans Kyrgyzstan’s Entire Crypto Sector in Major Crackdown on Russian Sanctions Evasion",
+    "subtitle": "For the first time, the EU has blacklisted an entire country’s crypto sector as well as major banks, Russian oil tankers and a Kazakh payment firm linked to a Russian businessman.",
+    "url": "https://www.occrp.org/en/news/brussels-bans-kyrgyzstans-entire-crypto-sector-in-major-crackdown-on-russian-sanctions-evasion",
+    "added": 1797613330
+   }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "ig4 заявила о взломе форума «Дубликат» и утечке базы пользователей",
+    "subtitle": "Хакеры взломали теневой форум Дубликат и украли базу данных пользователей. Администрация отрицает утечку, но эксперты советуют чистить пересечения.",
+    "url": "https://techora.ru/news/ig4-zayavila-o-vzlome-foruma-dublikat-2026-12-18",
+    "added": 1797613330
+   },
+   {
+    "title": "«Моё дело» признало инцидент и отрицает доступ к бухгалтерским данным",
+    "subtitle": "Инцидент информационной безопасности в «Моё дело»: компания признала взлом, но отрицает доступ к бухгалтерским данным. Хакеры заявили о хищении 84 тыс. записей.",
+    "url": "https://techora.ru/news/moyo-delo-priznalo-intsident-i-otritsaet-2026-12-18",
+    "added": 1797613330
+   },
+   {
+    "title": "1Password исправил утечку номеров карт, но email под угрозой",
+    "subtitle": "Уязвимость браузерного расширения 1Password позволяла сайтам получать email и часть номера карты без взаимодействия с пользователем. Исправление неполное: email под угрозой. Узнайте подробности.",
+    "url": "https://techora.ru/news/1password-ispravil-utechku-nomerov-kart-no-2026-12-18",
+    "added": 1797613330
+   },
+   {
+    "title": "1Password: через фейковое собеседование похищен токен GitHub и данные в США",
+    "subtitle": "Злоумышленник через фейковое собеседование похитил токен GitHub и выгрузил данные учетных записей клиентов 1Password в США. Подробности взлома инфраструктуры.",
+    "url": "https://techora.ru/news/1password-cherez-feykovoe-sobesedovanie-pokhishchen-token-2026-12-18",
+    "added": 1797613330
+   },
+   {
+    "title": "Кибератака могла скомпрометировать данные клиентов молдавского Energbank",
+    "subtitle": "Кибератака на молдавский Energbank могла привести к утечке контактных и идентификационных данных клиентов. Банк заблокировал доступ к системам и усилил защиту, списаний со счетов не выявлено.",
+    "url": "https://techora.ru/news/kiberataka-mogla-skomprometirovat-dannye-klientov-moldavskog-2026-12-18",
+    "added": 1797613330
+   },
+   {
+    "title": "Хакеры взломали ИИ-платформу Qanda в Корее: утекли данные 9,5 тыс.",
+    "subtitle": "Хакеры взломали ИИ-платформу Qanda в Корее, утекли данные 9,5 тыс. пользователей. Взлом затронул личные данные и переписки школьников. Устранение уязвимостей.",
+    "url": "https://techora.ru/news/khakery-vzlomali-ii-platformu-qanda-v-2026-12-18",
+    "added": 1797613330
+   },
+   {
+    "title": "Хакеры взломали южнокорейскую Mobirix и похитили данные сотрудников и игроков",
+    "subtitle": "Утечка данных в южнокорейской игровой компании Mobirix: хакеры похитили данные сотрудников и игроков, компания отключила системы и начала расследование.",
+    "url": "https://techora.ru/news/khakery-vzlomali-yuzhnokoreyskuyu-mobirix-i-pokhitili-2026-12-18",
+    "added": 1797613330
+   }
+  ],
+  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
+   {
+    "title": "xunmint/FofaGraph",
+    "subtitle": "Interactive FOFA asset correlation graph & autonomous multi-hop pivoting workbench | 基于 FOFA API 的交互式资产关联图谱与自动化基础设施溯源工作台",
+    "url": "https://github.com/xunmint/FofaGraph",
+    "added": 1797613330
+   },
+   {
+    "title": "latentrace/financial-osint",
+    "subtitle": "AI agent skills, a 200+ public-records source catalogue, and FollowTheMoney tools for investigative journalism, OSINT, and accountability research.",
+    "url": "https://github.com/latentrace/financial-osint",
+    "added": 1797613330
    }
   ]
  }
