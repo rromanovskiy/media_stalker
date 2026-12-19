@@ -1,80 +1,4 @@
 {
- "2026-12-16": {
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "В Великобритании утекли данные болельщиков «Ливерпуля» и клиентов Уимблдона",
-    "subtitle": "Утечка данных болельщиков Ливерпуля и клиентов Уимблдона через платформу Yotpo: скомпрометированы имена, адреса, телефоны. Клубы предупреждают о рисках и призывают к бдительности.",
-    "url": "https://techora.ru/news/v-velikobritanii-utekli-dannye-bolelshchikov-liverpulya-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "Экс-глава STISC Татару: уязвимости подписи Молдовы грозят подделкой",
-    "subtitle": "Экс-глава кибербезопасности заявил об уязвимостях электронной подписи Молдовы, позволяющих подписывать документы от имени граждан без ведома.",
-    "url": "https://techora.ru/news/eks-glava-stisc-tataru-uyazvimosti-podpisi-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "CJ Logistics подтвердила утечку данных клиентов через чат-бот O-NE в Корее",
-    "subtitle": "CJ Logistics подтвердила утечку персональных данных клиентов через чат-бот O-NE в Корее. Атака 16 ноября, скомпрометированы имена, адреса и телефоны.",
-    "url": "https://techora.ru/news/cj-logistics-podtverdila-utechku-dannykh-klientov-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "Данные клиентов финских компаний Lumene и Reima утекли через Yotpo",
-    "subtitle": "Утечка данных клиентов финских брендов Lumene, Reima и других через сервис Yotpo. Украдены имена, телефоны и email. Как защититься от фишинга и мошенничества после утечки.",
-    "url": "https://techora.ru/news/dannye-klientov-finskikh-kompaniy-lumene-i-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "SM Entertainment подтвердила утечку данных сотрудников после хакерской атаки",
-    "subtitle": "SM Entertainment подтвердила утечку персональных данных сотрудников после хакерской атаки. Компания принимает меры безопасности и сотрудничает с властями. Инцидент затронул также дочерние компании.",
-    "url": "https://techora.ru/news/sm-entertainment-podtverdila-utechku-dannykh-sotrudnikov-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "Взлом платформы Garna: похищены данные пользователей и история выплат",
-    "subtitle": "Взлом платформы выплат привел к утечке имен, email, дат рождения и истории выплат пользователей. Узнайте, почему такие сервисы становятся целью хакеров и как защитить данные.",
-    "url": "https://techora.ru/news/vzlom-platformy-garna-pokhishcheny-dannye-polzovateley-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "Кибератака скомпрометировала данные клиентов The Range, Wilko и Homebase",
-    "subtitle": "Утечка данных клиентов The Range, Wilko и Homebase: скомпрометированы имена, адреса, данные карт. Узнайте о рисках фишинга и мерах предосторожности.",
-    "url": "https://techora.ru/news/kiberataka-skomprometirovala-dannye-klientov-the-range-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "Сайт сети «Супер-Фарм» взломали: раскрыты имена и email клиентов",
-    "subtitle": "Взлом сайта сети аптек «Супер-Фарм»: раскрыты имена и email клиентов. Утечка через сервис отзывов. Платежные данные не пострадали. Читайте подробности утечки.",
-    "url": "https://techora.ru/news/sayt-seti-super-farm-vzlomali-raskryty-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "В Великобритании волна кибератак: украдены данные клиентов крупных компаний",
-    "subtitle": "Волна кибератак в Великобритании: утечка персональных данных клиентов крупных компаний. Узнайте, какие данные похищены и как защититься от мошенников.",
-    "url": "https://techora.ru/news/v-velikobritanii-volna-kiberatak-ukradeny-dannye-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "Данные World Class и SMSTRETCHING слили в Сеть: в списке российские звезды",
-    "subtitle": "Утечка данных фитнес-сетей: в сеть слили персональные данные клиентов, включая российских звезд. Подробности: ФИО, даты рождения, телефоны, данные о тренировках и покупках. Узнайте подробности.",
-    "url": "https://techora.ru/news/dannye-world-class-i-smstretching-slili-2026-12-16",
-    "added": 1797440520
-   },
-   {
-    "title": "Evolve заплатит $1,1 млн за утечку данных 900 тыс. жителей Нью-Йорка",
-    "subtitle": "Финансовая организация выплатит $1,1 млн штрафа за утечку данных 900 тыс. жителей Нью-Йорка после атаки вымогателей LockBit и бездействия ИТ-отдела.",
-    "url": "https://techora.ru/news/evolve-zaplatit-1-1-mln-za-2026-12-15",
-    "added": 1797440520
-   },
-   {
-    "title": "Хакеры похитили данные клиентов итальянского ритейлера Mondo Convenienza",
-    "subtitle": "Итальянский мебельный ритейлер сообщил об утечке данных клиентов после хакерской атаки. Украдены контактные данные, компания предупреждает о фишинге.",
-    "url": "https://techora.ru/news/khakery-pokhitili-dannye-klientov-italyanskogo-riteylera-2026-12-15",
-    "added": 1797440520
-   }
-  ]
- },
  "2026-12-17": {
   "https://istories.media/stories/": [
    {
@@ -261,6 +185,36 @@
     "subtitle": "AI agent skills, a 200+ public-records source catalogue, and FollowTheMoney tools for investigative journalism, OSINT, and accountability research.",
     "url": "https://github.com/latentrace/financial-osint",
     "added": 1797613330
+   }
+  ]
+ },
+ "2026-12-19": {
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Утечка DoorDash: 274 млн клиентов и рекордный всплеск атак",
+    "subtitle": "Утечка DoorDash: 274 млн клиентов, имена и адреса скомпрометированы. На фоне рекордного всплеска кибератак с ИИ-инструментами. Узнайте о мерах защиты.",
+    "url": "https://techora.ru/news/utechka-doordash-274-mln-klientov-i-2026-12-19",
+    "added": 1797699735
+   },
+   {
+    "title": "Утечка данных в Quest Diagnostics затронула 2,45 млн человек",
+    "subtitle": "Утечка данных Quest Diagnostics: 2,45 млн пациентов. Скомпрометированы имена, номера соцстрахования, результаты анализов. Предлагается мониторинг личности.",
+    "url": "https://techora.ru/news/utechka-dannykh-v-quest-diagnostics-zatronula-2026-12-18",
+    "added": 1797699735
+   },
+   {
+    "title": "Хакеры похитили данные 600 тыс. бельгийцев при атаке на Минфин Бельгии",
+    "subtitle": "Кибератака на Минфин Бельгии: хакеры похитили персональные данные 600 тыс. граждан. Узнайте, какие данные украдены, как защититься от мошенничества и меры властей.",
+    "url": "https://techora.ru/news/khakery-pokhitili-dannye-600-tys-belgiytsev-2026-12-18",
+    "added": 1797699735
+   }
+  ],
+  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
+   {
+    "title": "Isonimus/doxed-as-a-service",
+    "subtitle": "Enterprise-grade personal exposure. Shift-left your data breach.",
+    "url": "https://github.com/Isonimus/doxed-as-a-service",
+    "added": 1797699735
    }
   ]
  }
