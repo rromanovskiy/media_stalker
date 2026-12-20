@@ -110,14 +110,14 @@
   "https://theins.ru/inv/294245",
   "https://theins.ru/inv/294328",
   "https://theins.ru/inv/290965",
-  "https://theins.ru/opinions/biebricher/300515",
-  "https://theins.ru/opinions/andrej-ostalskij/300144",
-  "https://theins.ru/opinions/antonio-giustozzi/299808",
   "https://theins.ru/confession/300185",
   "https://theins.ru/politika/300531",
   "https://theins.ru/politika/299633",
   "https://theins.ru/podkasty/300317",
   "https://theins.ru/obshestvo/300201",
+  "https://theins.ru/opinions/biebricher/300515",
+  "https://theins.ru/opinions/andrej-ostalskij/300144",
+  "https://theins.ru/opinions/antonio-giustozzi/299808",
   "https://theins.ru/news/300573",
   "https://theins.ru/news/300609",
   "https://theins.ru/news/300587",
@@ -827,6 +827,7 @@
   "https://www.svoboda.org/a/operatsiya-skayfreym-kak-iranskaya-razvedka-zarabatyvaet-v-rossii-na-oruzhii-pohischennom-ukrainskom-zerne-i-detskih-muljtfiljmah/33708974.html"
  ],
  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+  "https://techora.ru/news/v-yuzhnoy-koree-podtverdili-utechku-dannykh-2026-12-20",
   "https://techora.ru/news/utechka-doordash-274-mln-klientov-i-2026-12-19",
   "https://techora.ru/news/utechka-dannykh-v-quest-diagnostics-zatronula-2026-12-18",
   "https://techora.ru/news/khakery-pokhitili-dannye-600-tys-belgiytsev-2026-12-18",
@@ -1176,6 +1177,7 @@
   "https://www.youtube.com/watch?v=c58mTz8ZDcM"
  ],
  "https://www.youtube.com/playlist?list=PLNJFUkCCIG7xovl9sCclp7w423KKD-PTb": [
+  "https://www.youtube.com/watch?v=HEGxe7mwumk",
   "https://www.youtube.com/watch?v=cfR3knWiyF0",
   "https://www.youtube.com/watch?v=5MAPF_r-l8Y",
   "https://www.youtube.com/watch?v=WUNrb4HJRN8",
@@ -1193,7 +1195,6 @@
   "https://www.youtube.com/watch?v=JxWRZL2s6q8"
  ],
  "https://t.me/dossiercenter": [
-  "https://t.me/dossiercenter/439",
   "https://t.me/dossiercenter/440",
   "https://t.me/dossiercenter/441",
   "https://t.me/dossiercenter/442",
@@ -1211,15 +1212,19 @@
   "https://t.me/dossiercenter/456",
   "https://t.me/dossiercenter/457",
   "https://t.me/dossiercenter/458",
+  "https://t.me/dossiercenter/459",
+  "https://t.me/dossiercenter/439",
   "https://t.me/dossiercenter/438",
   "https://t.me/dossiercenter/437"
  ],
  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
   "https://github.com/shegongkuAPI/sgk-api-docs",
   "https://github.com/xunmint/FofaGraph",
+  "https://github.com/ferlosec/haveibeenartexed",
+  "https://github.com/Isonimus/doxed-as-a-service",
   "https://github.com/StasonJatham/crt.sh",
   "https://github.com/JohnnyTheTank/githubs-eye-view",
-  "https://github.com/Isonimus/doxed-as-a-service",
+  "https://github.com/condusing/Lattice",
   "https://github.com/PeterPotter1980/FindMe",
   "https://github.com/basriakkaya/kagefinder",
   "https://github.com/latentrace/financial-osint",

@@ -1,110 +1,4 @@
 {
- "2026-12-17": {
-  "https://istories.media/stories/": [
-   {
-    "title": "Пропаганда в школах усиливается. Как она влияет на детей и учителей?",
-    "subtitle": "«Важные истории» спросили педагогов и экспертов",
-    "url": "https://istories.media/stories/2026/12/17/propaganda-v-shkolakh-usilivaetsya-kak-ona-vliyaet-na-detei-i-uchitelei/",
-    "added": 1797526933
-   }
-  ],
-  "https://vot-tak.tv/91876176/rassledovaniya": [
-   {
-    "title": "«Всё чисто — у нас же госзаказ». Российские вербовщики начали заманивать на войну жителей постсоветских стран",
-    "subtitle": "Жителям Узбекистана, Казахстана, Грузии и других постсоветских стран предлагают работу охранниками и разнорабочими в России, оформляют проездные документы и покупают билеты. А по прибытии вынуждают подписать контракт с Минобороны и отправляют на…",
-    "url": "https://vot-tak.tv/97072154/inostrancy-na-vojne-vmesto-raboty",
-    "ts": 1797483600,
-    "added": 1797526933
-   }
-  ],
-  "https://t.me/metlapress": [
-   {
-    "title": "Абрамович может пользоваться самолетом Шора",
-    "subtitle": "«Система» и Радио Свобода нашли бизнес-джет Gulfstream G650ER, многие рейсы которого за два года совпадают с публичными появлениями Романа Абрамовича. Самолет числится за турецкой Zafer Air, но входит в неофициальный авиапарк Илана Шора, создателя…",
-    "url": "https://t.me/metlapress/2900",
-    "ts": 1797512988,
-    "added": 1797526933
-   },
-   {
-    "title": "Россия обманом вербует жителей постсоветских стран, обещая работу охранниками и разнорабочими",
-    "subtitle": "Вербовщики предлагают жителям Узбекистана, Казахстана, Грузии и других стран работу в России с зарплатой 180-210 тысяч рублей в месяц, оформляют им документы и покупают билеты, а по прибытии вынуждают подписать контракт с Минобороны, чтобы вопреки…",
-    "url": "https://t.me/metlapress/2901",
-    "ts": 1797516211,
-    "added": 1797526933
-   }
-  ],
-  "https://www.svoboda.org/investigations": [
-   {
-    "title": "Роман с крыльями. Куда летает тайный джет Романа Абрамовича",
-    "subtitle": "Расследовательский проект \"Система\", Грузинская служба RFE/RL и Радио Свобода обнаружили бизнес-джет, многие полеты которого в последние два года совпадают с публичными появлениями Романа Абрамовича. Этот самолет является частью неофициального…",
-    "url": "https://www.svoboda.org/a/roman-s-kryljyami-kuda-letaet-taynyy-dzhet-romana-abramovicha/33921985.html",
-    "ctx": "div.media-block__content.media-block__co<div.media-block.media-block--t-spac<li.mb-grid.archive-list__item<ul#loadMoreAfter.archive-list<div.col-xs-12.col-md-9",
-    "head": "Расследования",
-    "in_main": true,
-    "blob": false,
-    "text": "",
-    "added": 1797526933
-   }
-  ],
-  "https://www.occrp.org/en/regions/asia/russia/page/1": [
-   {
-    "title": "Report: Russia Recruited ‘Fake’ Election Observers",
-    "subtitle": "",
-    "url": "https://www.occrp.org/en/news/report-russia-recruited-fake-election-observers",
-    "added": 1797526933
-   },
-   {
-    "title": "How A 'Shadow Fleet' Of Tankers Faked Their Location — and Moved Sanctioned Oil Products for Iran, Russia and Venezuela",
-    "subtitle": "A groundbreaking new analysis of satellite and ship tracking data by the nonprofit environmental watchdog SkyTruth identified 245 commercial tankers that have been “spoofing” location data, obscuring what appear to be sanctioned cargoes.",
-    "url": "https://www.occrp.org/en/investigation/how-a-shadow-fleet-of-tankers-faked-their-location-and-moved-sanctioned-oil-for-iran-russia-and-venezuela",
-    "added": 1797526933
-   }
-  ],
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "Утечка данных: MySQL-дамп 4,2 ГБ нашли в открытом доступе",
-    "subtitle": "Исследователь кибербезопасности обнаружил MySQL-дамп 4,2 ГБ в открытом доступе на сервере клиента. В файле содержались адреса, телефоны и хэши паролей. Утечка произошла из-за ошибки младшего разработчика при создании резервной копии.",
-    "url": "https://techora.ru/news/utechka-dannykh-mysql-damp-4-2-2026-12-17",
-    "added": 1797526933
-   },
-   {
-    "title": "Клиенты Hostelworld потеряли деньги после утечки данных",
-    "subtitle": "Утечка данных Hostelworld привела к фишинговым атакам и потерям денег у клиентов. Узнайте, как мошенники используют украденную информацию о бронировании.",
-    "url": "https://techora.ru/news/klienty-hostelworld-poteryali-dengi-posle-utechki-2026-12-17",
-    "added": 1797526933
-   },
-   {
-    "title": "Британский ритейлер Ann Summers сообщил об утечке данных через Yotpo",
-    "subtitle": "Утечка данных британского ритейлера Ann Summers через Yotpo: скомпрометированы имена, email и история покупок. Пароли не затронуты. Компания уведомила ICO.",
-    "url": "https://techora.ru/news/britanskiy-riteyler-ann-summers-soobshchil-ob-2026-12-17",
-    "added": 1797526933
-   },
-   {
-    "title": "Утечка данных карт детей в HyperJar из-за взлома процессинга",
-    "subtitle": "Утечка данных карт детей и родителей в HyperJar из-за взлома стороннего процессинга. Узнайте, какие персональные данные и данные карт были раскрыты, и как обезопасить свои финансы.",
-    "url": "https://techora.ru/news/utechka-dannykh-kart-detey-v-hyperjar-2026-12-17",
-    "added": 1797526933
-   },
-   {
-    "title": "ICE США подвергает риску утечки данные налогоплательщиков",
-    "subtitle": "ICE США не обеспечивает защиту налоговых данных налогоплательщиков, полученных от IRS. Риски утечки, кражи и неправомерного использования информации раскрыты в докладе GAO. Судебные иски против обмена данными.",
-    "url": "https://techora.ru/news/ice-ssha-podvergaet-risku-utechki-dannye-2026-12-17",
-    "added": 1797526933
-   },
-   {
-    "title": "Хакеры украли данные 400 тыс. пользователей приложения Linxo (Франция)",
-    "subtitle": "Хакеры украли данные 400 тыс. пользователей Linxo: скомпрометированы IBAN, остатки и история транзакций. Подробности утечки данных и меры безопасности.",
-    "url": "https://techora.ru/news/khakery-ukrali-dannye-400-tys-polzovateley-2026-12-17",
-    "added": 1797526933
-   },
-   {
-    "title": "Хакеры опубликовали 84 тыс. записей клиентов «Мое дело» и грозят новыми",
-    "subtitle": "Хакеры опубликовали 84 тыс. записей клиентов сервиса «Мое дело»: email, ИНН, данные компаний и сотрудников. Злоумышленники грозят новыми публикациями.",
-    "url": "https://techora.ru/news/khakery-opublikovali-84-tys-zapisey-klientov-2026-12-16",
-    "added": 1797526933
-   }
-  ]
- },
  "2026-12-18": {
   "https://t.me/metlapress": [
    {
@@ -215,6 +109,48 @@
     "subtitle": "Enterprise-grade personal exposure. Shift-left your data breach.",
     "url": "https://github.com/Isonimus/doxed-as-a-service",
     "added": 1797699735
+   }
+  ]
+ },
+ "2026-12-20": {
+  "https://www.youtube.com/playlist?list=PLNJFUkCCIG7xovl9sCclp7w423KKD-PTb": [
+   {
+    "title": "Как свергнуть Путина. Откровения офицера ФСБ. Часть вторая: как вербует Лубянка | Центр «Досье»",
+    "subtitle": "Бывший подполковник ФСБ Александр Федотов служил во «Второй службе» и сам вербовал агентов. О работе с агентурой в открытых источниках почти ничего нет: ее регулируют секретные приказы, а на практике все устроено совсем иначе. Федотов рассказывает,…",
+    "url": "https://www.youtube.com/watch?v=HEGxe7mwumk",
+    "ts": 1797739234,
+    "added": 1797786137
+   }
+  ],
+  "https://t.me/dossiercenter": [
+   {
+    "title": "Агентура ФСБ: как устроена система изнутри?",
+    "subtitle": "В новом выпуске наш собеседник, бывший подполковник ФСБ Александр Федотов, расскажет о механике работы спецслужбы с агентурой. — Как и кого вербует ФСБ? — Сколько платят за сотрудничество со спецслужбой? — Может ли агент уйти на пенсию? — Как…",
+    "url": "https://t.me/dossiercenter/459",
+    "ts": 1797739801,
+    "added": 1797786137
+   }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "В Южной Корее подтвердили утечку данных 17 тыс. сотрудников оператора АЭС",
+    "subtitle": "Масштабная утечка данных сотрудников АЭС: похищены данные 17 тыс. работников оператора АЭС. Безопасность АЭС не нарушена, риски персонала сохраняются.",
+    "url": "https://techora.ru/news/v-yuzhnoy-koree-podtverdili-utechku-dannykh-2026-12-20",
+    "added": 1797786137
+   }
+  ],
+  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
+   {
+    "title": "ferlosec/haveibeenartexed",
+    "subtitle": "Scanner for ARTEX indicators and agentic intrusion traces in web server logs and on hosts",
+    "url": "https://github.com/ferlosec/haveibeenartexed",
+    "added": 1797786137
+   },
+   {
+    "title": "condusing/Lattice",
+    "subtitle": "Self-hosted OSINT workbench: username, email, phone, IP/domain and crypto lookups merged into one entity graph.",
+    "url": "https://github.com/condusing/Lattice",
+    "added": 1797786137
    }
   ]
  }
