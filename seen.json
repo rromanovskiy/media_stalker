@@ -22,6 +22,7 @@
   "https://novayagazeta.eu/articles/2025/09/14/fabrika-trollei-dlia-kishineva"
  ],
  "https://verstka.media/category/article/feed": [
+  "https://verstka.media/kak-ustroeno-elitnoe-podrazdelenie-bespilotnyh-voisk-rubikon",
   "https://verstka.media/kak-teshha-glavy-verhovnogo-suda-igorya-krasnova-raskryla-svyazi-semi-s-polkovnikom-fsb",
   "https://verstka.media/kak-siloviki-obyasnyayut-rejdy-na-kitaj-gorode-i-pochemu-sobirayutsya-prodolzhat-oblavy",
   "https://verstka.media/kak-rossiiskaya-vlast-stiraet-pamyat-o-stalinskih-repressiyah",
@@ -35,6 +36,9 @@
   "https://verstka.media/kak-ustroeny-speczklassy-gde-shkolnicz-uchat-byt-blagorodnymi-deviczami"
  ],
  "https://istories.media/stories/": [
+  "https://istories.media/stories/2026/12/21/vsu-vserez-vzyalis-za-zheleznodorozhnii-krimskii-most-on-obrechen/",
+  "https://istories.media/stories/2026/12/21/realnoe-chislo-ubiistv-i-samoubiistv/",
+  "https://istories.media/stories/2026/12/21/kholodno-temno-vse-besit/",
   "https://istories.media/stories/2026/12/17/propaganda-v-shkolakh-usilivaetsya-kak-ona-vliyaet-na-detei-i-uchitelei/",
   "https://istories.media/stories/2026/12/14/doch-igorya-sechina-obogatilas-medyu/",
   "https://istories.media/stories/2026/12/11/bolshoi-putinskii-stil/",
@@ -110,13 +114,15 @@
   "https://theins.ru/inv/294245",
   "https://theins.ru/inv/294328",
   "https://theins.ru/inv/290965",
-  "https://theins.ru/confession/300185",
-  "https://theins.ru/politika/300531",
-  "https://theins.ru/politika/299633",
-  "https://theins.ru/podkasty/300317",
-  "https://theins.ru/obshestvo/300201",
+  "https://theins.ru/opinions/bilunov/300620",
   "https://theins.ru/opinions/biebricher/300515",
   "https://theins.ru/opinions/andrej-ostalskij/300144",
+  "https://theins.ru/confession/300185",
+  "https://theins.ru/politika/300531",
+  "https://theins.ru/obshestvo/300201",
+  "https://theins.ru/ekonomika/300578",
+  "https://theins.ru/politika/299633",
+  "https://theins.ru/podkasty/300317",
   "https://theins.ru/opinions/antonio-giustozzi/299808",
   "https://theins.ru/news/300573",
   "https://theins.ru/news/300609",
@@ -715,6 +721,7 @@
   "https://www.bbc.com/russian/features-57411158"
  ],
  "https://metla.press/": [
+  "https://metla.press/2026/partiya-s-kgb/",
   "https://metla.press/2026/glava-novosibirskoy-politsii-gotovitsya-k-otstupleniyu-v-moskvu/",
   "https://metla.press/2026/super-vygodnaya-rabota/",
   "https://metla.press/2025/imperatory-propagandy-kak-zhivet-nachalstvo-gazprom-media/",
@@ -727,8 +734,6 @@
   "https://metla.press/2024/ruchnoy-dirizher-putina/"
  ],
  "https://t.me/metlapress": [
-  "https://t.me/metlapress/2881",
-  "https://t.me/metlapress/2884",
   "https://t.me/metlapress/2885",
   "https://t.me/metlapress/2888",
   "https://t.me/metlapress/2889",
@@ -740,6 +745,11 @@
   "https://t.me/metlapress/2900",
   "https://t.me/metlapress/2901",
   "https://t.me/metlapress/2902",
+  "https://t.me/metlapress/2903",
+  "https://t.me/metlapress/2904",
+  "https://t.me/metlapress/2905",
+  "https://t.me/metlapress/2881",
+  "https://t.me/metlapress/2884",
   "https://t.me/metlapress/2880",
   "https://t.me/metlapress/2879",
   "https://t.me/metlapress/2878",
@@ -827,6 +837,10 @@
   "https://www.svoboda.org/a/operatsiya-skayfreym-kak-iranskaya-razvedka-zarabatyvaet-v-rossii-na-oruzhii-pohischennom-ukrainskom-zerne-i-detskih-muljtfiljmah/33708974.html"
  ],
  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+  "https://techora.ru/news/uyazvimost-v-1password-pozvolyala-saytam-krast-2026-12-21",
+  "https://techora.ru/news/khaker-pokhitil-bazu-dannykh-itch-io-2026-12-21",
+  "https://techora.ru/news/schetchik-kaloriy-yazio-podtverdil-utechku-dannykh-2026-12-21",
+  "https://techora.ru/news/eurostar-soobshchil-o-kiberatake-s-utechkoy-2026-12-20",
   "https://techora.ru/news/v-yuzhnoy-koree-podtverdili-utechku-dannykh-2026-12-20",
   "https://techora.ru/news/utechka-doordash-274-mln-klientov-i-2026-12-19",
   "https://techora.ru/news/utechka-dannykh-v-quest-diagnostics-zatronula-2026-12-18",
@@ -1219,12 +1233,13 @@
  ],
  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
   "https://github.com/shegongkuAPI/sgk-api-docs",
+  "https://github.com/Toolbloxindex/ROUTEKEY",
   "https://github.com/xunmint/FofaGraph",
   "https://github.com/ferlosec/haveibeenartexed",
   "https://github.com/Isonimus/doxed-as-a-service",
-  "https://github.com/StasonJatham/crt.sh",
   "https://github.com/JohnnyTheTank/githubs-eye-view",
   "https://github.com/condusing/Lattice",
+  "https://github.com/StasonJatham/crt.sh",
   "https://github.com/PeterPotter1980/FindMe",
   "https://github.com/basriakkaya/kagefinder",
   "https://github.com/latentrace/financial-osint",

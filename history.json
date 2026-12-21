@@ -1,87 +1,4 @@
 {
- "2026-12-18": {
-  "https://t.me/metlapress": [
-   {
-    "title": "ЕС ввел санкции против «Северстали», «Росхима», Умара Кремлева и генеральского зятя Дениса Избрехта. И не включил Мантурова",
-    "subtitle": "Олигарх Алексей Мордашов входит в санкционный список ЕС уже давно, но сейчас его ПАО «Северсталь» и ее управляющую компанию «Северсталь Менеджмент» внесли в список отдельно. Теперь продажа акций не поможет избежать ограничений для предприятий. Дошли…",
-    "url": "https://t.me/metlapress/2902",
-    "ts": 1797541131,
-    "added": 1797613330
-   }
-  ],
-  "https://www.occrp.org/en/regions/asia/russia/page/1": [
-   {
-    "title": "These Russian Pilots Bomb Ukraine — and Post Selfies From the Cockpit",
-    "subtitle": "Two Russian bomber pilots have become popular online influencers, posting videos from their bombing runs and even selling merchandise. But despite taking care to hide their real identities, they left some clues — including a cat video from the…",
-    "url": "https://www.occrp.org/en/investigation/these-russian-pilots-bomb-ukraine-and-post-selfies-from-the-cockpit",
-    "added": 1797613330
-   },
-   {
-    "title": "Brussels Bans Kyrgyzstan’s Entire Crypto Sector in Major Crackdown on Russian Sanctions Evasion",
-    "subtitle": "For the first time, the EU has blacklisted an entire country’s crypto sector as well as major banks, Russian oil tankers and a Kazakh payment firm linked to a Russian businessman.",
-    "url": "https://www.occrp.org/en/news/brussels-bans-kyrgyzstans-entire-crypto-sector-in-major-crackdown-on-russian-sanctions-evasion",
-    "added": 1797613330
-   }
-  ],
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "ig4 заявила о взломе форума «Дубликат» и утечке базы пользователей",
-    "subtitle": "Хакеры взломали теневой форум Дубликат и украли базу данных пользователей. Администрация отрицает утечку, но эксперты советуют чистить пересечения.",
-    "url": "https://techora.ru/news/ig4-zayavila-o-vzlome-foruma-dublikat-2026-12-18",
-    "added": 1797613330
-   },
-   {
-    "title": "«Моё дело» признало инцидент и отрицает доступ к бухгалтерским данным",
-    "subtitle": "Инцидент информационной безопасности в «Моё дело»: компания признала взлом, но отрицает доступ к бухгалтерским данным. Хакеры заявили о хищении 84 тыс. записей.",
-    "url": "https://techora.ru/news/moyo-delo-priznalo-intsident-i-otritsaet-2026-12-18",
-    "added": 1797613330
-   },
-   {
-    "title": "1Password исправил утечку номеров карт, но email под угрозой",
-    "subtitle": "Уязвимость браузерного расширения 1Password позволяла сайтам получать email и часть номера карты без взаимодействия с пользователем. Исправление неполное: email под угрозой. Узнайте подробности.",
-    "url": "https://techora.ru/news/1password-ispravil-utechku-nomerov-kart-no-2026-12-18",
-    "added": 1797613330
-   },
-   {
-    "title": "1Password: через фейковое собеседование похищен токен GitHub и данные в США",
-    "subtitle": "Злоумышленник через фейковое собеседование похитил токен GitHub и выгрузил данные учетных записей клиентов 1Password в США. Подробности взлома инфраструктуры.",
-    "url": "https://techora.ru/news/1password-cherez-feykovoe-sobesedovanie-pokhishchen-token-2026-12-18",
-    "added": 1797613330
-   },
-   {
-    "title": "Кибератака могла скомпрометировать данные клиентов молдавского Energbank",
-    "subtitle": "Кибератака на молдавский Energbank могла привести к утечке контактных и идентификационных данных клиентов. Банк заблокировал доступ к системам и усилил защиту, списаний со счетов не выявлено.",
-    "url": "https://techora.ru/news/kiberataka-mogla-skomprometirovat-dannye-klientov-moldavskog-2026-12-18",
-    "added": 1797613330
-   },
-   {
-    "title": "Хакеры взломали ИИ-платформу Qanda в Корее: утекли данные 9,5 тыс.",
-    "subtitle": "Хакеры взломали ИИ-платформу Qanda в Корее, утекли данные 9,5 тыс. пользователей. Взлом затронул личные данные и переписки школьников. Устранение уязвимостей.",
-    "url": "https://techora.ru/news/khakery-vzlomali-ii-platformu-qanda-v-2026-12-18",
-    "added": 1797613330
-   },
-   {
-    "title": "Хакеры взломали южнокорейскую Mobirix и похитили данные сотрудников и игроков",
-    "subtitle": "Утечка данных в южнокорейской игровой компании Mobirix: хакеры похитили данные сотрудников и игроков, компания отключила системы и начала расследование.",
-    "url": "https://techora.ru/news/khakery-vzlomali-yuzhnokoreyskuyu-mobirix-i-pokhitili-2026-12-18",
-    "added": 1797613330
-   }
-  ],
-  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
-   {
-    "title": "xunmint/FofaGraph",
-    "subtitle": "Interactive FOFA asset correlation graph & autonomous multi-hop pivoting workbench | 基于 FOFA API 的交互式资产关联图谱与自动化基础设施溯源工作台",
-    "url": "https://github.com/xunmint/FofaGraph",
-    "added": 1797613330
-   },
-   {
-    "title": "latentrace/financial-osint",
-    "subtitle": "AI agent skills, a 200+ public-records source catalogue, and FollowTheMoney tools for investigative journalism, OSINT, and accountability research.",
-    "url": "https://github.com/latentrace/financial-osint",
-    "added": 1797613330
-   }
-  ]
- },
  "2026-12-19": {
   "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
    {
@@ -151,6 +68,103 @@
     "subtitle": "Self-hosted OSINT workbench: username, email, phone, IP/domain and crypto lookups merged into one entity graph.",
     "url": "https://github.com/condusing/Lattice",
     "added": 1797786137
+   }
+  ]
+ },
+ "2026-12-21": {
+  "https://verstka.media/category/article/feed": [
+   {
+    "title": "Поборы, подвалы и «бабломойка». Как устроено элитное подразделение беспилотных войск «Рубикон»",
+    "subtitle": "Бойцов секретного отряда хорошо снабжают, но избивают, отбирают деньги и не разрешают уйти после годового спецконтракта The post Поборы, подвалы и «бабломойка». Как устроено элитное подразделение беспилотных войск «Рубикон» first appeared on Вёрстка…",
+    "url": "https://verstka.media/kak-ustroeno-elitnoe-podrazdelenie-bespilotnyh-voisk-rubikon",
+    "ts": 1797843113,
+    "added": 1797872550
+   }
+  ],
+  "https://istories.media/stories/": [
+   {
+    "title": "ВСУ всерьез взялись за железнодорожный Крымский мост. Он обречен?",
+    "subtitle": "Разбираемся, устоит ли мост в случае новых атак",
+    "url": "https://istories.media/stories/2026/12/21/vsu-vserez-vzyalis-za-zheleznodorozhnii-krimskii-most-on-obrechen/",
+    "added": 1797872550
+   },
+   {
+    "title": "Реальное число убийств в России может быть в пять раз выше официального, самоубийств — в два раза",
+    "subtitle": "В 2025 году от домашнего насилия могли погибнуть порядка 2,3 тыс. женщин и девочек. Это одно убийство каждые четыре часа",
+    "url": "https://istories.media/stories/2026/12/21/realnoe-chislo-ubiistv-i-samoubiistv/",
+    "added": 1797872550
+   },
+   {
+    "title": "«Холодно, темно, все бесит»",
+    "subtitle": "В декабре в домах Киева тепла не бывает сутками. Как выживает город под ударами России",
+    "url": "https://istories.media/stories/2026/12/21/kholodno-temno-vse-besit/",
+    "added": 1797872550
+   }
+  ],
+  "https://metla.press/": [
+   {
+    "title": "Партия с КГБ",
+    "subtitle": "Как обогащаются депутаты Госдумы, связанные в прошлом с КГБ.",
+    "url": "https://metla.press/2026/partiya-s-kgb/",
+    "ts": 1797789857,
+    "added": 1797872550
+   }
+  ],
+  "https://t.me/metlapress": [
+   {
+    "title": "Как обогащаются депутаты Госдумы, связанные в прошлом с КГБ",
+    "subtitle": "https://metla.press/2026/partiya-s-kgb/",
+    "url": "https://t.me/metlapress/2903",
+    "ts": 1797790063,
+    "added": 1797872550
+   },
+   {
+    "title": "Большое голосование «Метлы»! Ваши любимые эксперты, СМИ и расследователи:",
+    "subtitle": "https://forms.gle/DkGDxgY5ov7ebeVD9 Кому доверяете? Кто авторитетнее? Чьи материалы самые важные и интересные? Чтобы проголосовать, нужно войти в форму, используя свой аккаунт Google. Так мы защищаем опрос от накруток. Но голосование анонимное, мы…",
+    "url": "https://t.me/metlapress/2904",
+    "ts": 1797844817,
+    "added": 1797872550
+   },
+   {
+    "title": "Илан Шор — протеже главного раввина и главы Федерации еврейских общин России",
+    "subtitle": "Беглый молдавский олигарх Илан Шор помогает российским властям обходить санкции с помощью его платежной системы А7. Шор при этом находится под протекцией Романа Абрамовича. Два источника Financial Times утверждают, что первыми порекомендовали Шора…",
+    "url": "https://t.me/metlapress/2905",
+    "ts": 1797854849,
+    "added": 1797872550
+   }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Уязвимость в 1Password позволяла сайтам красть данные карт и email",
+    "subtitle": "Уязвимость 1Password позволяла красть данные карт и email через побочный канал. Разработчики выпустили исправления. Рекомендуется обновить расширение и отключить автозаполнение.",
+    "url": "https://techora.ru/news/uyazvimost-v-1password-pozvolyala-saytam-krast-2026-12-21",
+    "added": 1797872550
+   },
+   {
+    "title": "Хакер похитил базу данных itch.io за 2015 год с паролями и ключами",
+    "subtitle": "Хакер похитил базу данных itch.io за 2015 год с хэшами паролей и ключами разработчиков. Пользователям с аккаунтами до апреля 2015 года рекомендуют сменить пароли.",
+    "url": "https://techora.ru/news/khaker-pokhitil-bazu-dannykh-itch-io-2026-12-21",
+    "added": 1797872550
+   },
+   {
+    "title": "Счетчик калорий Yazio подтвердил утечку данных",
+    "subtitle": "Счетчик калорий Yazio подтвердил утечку данных: скомпрометированы почта, имя, дата рождения, вес. Пострадали более 4,2 тыс. жителей Техаса. Узнайте подробности.",
+    "url": "https://techora.ru/news/schetchik-kaloriy-yazio-podtverdil-utechku-dannykh-2026-12-21",
+    "added": 1797872550
+   },
+   {
+    "title": "Eurostar сообщил о кибератаке с утечкой данных пассажиров",
+    "subtitle": "Кибератака на Eurostar: утечка персональных данных пассажиров. Платежная информация не пострадала. Компания рекомендует быть бдительными.",
+    "url": "https://techora.ru/news/eurostar-soobshchil-o-kiberatake-s-utechkoy-2026-12-20",
+    "added": 1797872550
+   }
+  ],
+  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
+   {
+    "title": "Toolbloxindex/ROUTEKEY",
+    "subtitle": "Global GPS-free driving video geolocation from OpenStreetMap road geometry.",
+    "url": "https://github.com/Toolbloxindex/ROUTEKEY",
+    "added": 1797872550
    }
   ]
  }
