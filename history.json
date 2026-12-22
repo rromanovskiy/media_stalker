@@ -18,14 +18,6 @@
     "added": 1797786137
    }
   ],
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "В Южной Корее подтвердили утечку данных 17 тыс. сотрудников оператора АЭС",
-    "subtitle": "Масштабная утечка данных сотрудников АЭС: похищены данные 17 тыс. работников оператора АЭС. Безопасность АЭС не нарушена, риски персонала сохраняются.",
-    "url": "https://techora.ru/news/v-yuzhnoy-koree-podtverdili-utechku-dannykh-2026-12-20",
-    "added": 1797786137
-   }
-  ],
   "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
    {
     "title": "ferlosec/haveibeenartexed",
