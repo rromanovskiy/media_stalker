@@ -1,34 +1,4 @@
 {
- "2026-12-19": {
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "Утечка DoorDash: 274 млн клиентов и рекордный всплеск атак",
-    "subtitle": "Утечка DoorDash: 274 млн клиентов, имена и адреса скомпрометированы. На фоне рекордного всплеска кибератак с ИИ-инструментами. Узнайте о мерах защиты.",
-    "url": "https://techora.ru/news/utechka-doordash-274-mln-klientov-i-2026-12-19",
-    "added": 1797699735
-   },
-   {
-    "title": "Утечка данных в Quest Diagnostics затронула 2,45 млн человек",
-    "subtitle": "Утечка данных Quest Diagnostics: 2,45 млн пациентов. Скомпрометированы имена, номера соцстрахования, результаты анализов. Предлагается мониторинг личности.",
-    "url": "https://techora.ru/news/utechka-dannykh-v-quest-diagnostics-zatronula-2026-12-18",
-    "added": 1797699735
-   },
-   {
-    "title": "Хакеры похитили данные 600 тыс. бельгийцев при атаке на Минфин Бельгии",
-    "subtitle": "Кибератака на Минфин Бельгии: хакеры похитили персональные данные 600 тыс. граждан. Узнайте, какие данные украдены, как защититься от мошенничества и меры властей.",
-    "url": "https://techora.ru/news/khakery-pokhitili-dannye-600-tys-belgiytsev-2026-12-18",
-    "added": 1797699735
-   }
-  ],
-  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
-   {
-    "title": "Isonimus/doxed-as-a-service",
-    "subtitle": "Enterprise-grade personal exposure. Shift-left your data breach.",
-    "url": "https://github.com/Isonimus/doxed-as-a-service",
-    "added": 1797699735
-   }
-  ]
- },
  "2026-12-20": {
   "https://www.youtube.com/playlist?list=PLNJFUkCCIG7xovl9sCclp7w423KKD-PTb": [
    {
@@ -165,6 +135,57 @@
     "subtitle": "Global GPS-free driving video geolocation from OpenStreetMap road geometry.",
     "url": "https://github.com/Toolbloxindex/ROUTEKEY",
     "added": 1797872550
+   }
+  ]
+ },
+ "2026-12-22": {
+  "https://t.me/metlapress": [
+   {
+    "title": "Метла",
+    "subtitle": "pinned « Большое голосование «Метлы»! Ваши любимые эксперты, СМИ и расследователи: https://forms.gle/DkGDxgY5ov7ebeVD9 Кому доверяете? Кто авторитетнее? Чьи материалы самые важные и интересные? Чтобы проголосовать, нужно войти в форму, используя…",
+    "url": "https://t.me/metlapress/2906",
+    "ts": 1797939748,
+    "added": 1797958964
+   }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Кибератака на Quest в США: возможна утечка данных 2,45 млн человек",
+    "subtitle": "Кибератака на медицинскую лабораторию: утечка данных 2,45 млн человек. Скомпрометированы номера социального страхования, диагнозы. Компания рассылает уведомления и предлагает мониторинг кредитной истории.",
+    "url": "https://techora.ru/news/kiberataka-na-quest-v-ssha-vozmozhna-2026-12-22",
+    "added": 1797958964
+   },
+   {
+    "title": "Утекли 2,2 млн файлов сайта знакомств SugarBabies с фото и удостоверениями",
+    "subtitle": "Утечка данных сайта знакомств: 2,2 млн файлов с фото и удостоверениями в открытом доступе. Риски безопасности и конфиденциальности.",
+    "url": "https://techora.ru/news/utekli-2-2-mln-faylov-sayta-2026-12-22",
+    "added": 1797958964
+   },
+   {
+    "title": "Point32Health уведомила о возможной утечке данных заявителей",
+    "subtitle": "Point32Health сообщила о возможной утечке данных заявителей через уязвимость Salesforce. Скомпрометированы личные и медицинские данные, включая номера соцстрахования. Предлагается бесплатная защита личности.",
+    "url": "https://techora.ru/news/point32health-uvedomila-o-vozmozhnoy-utechke-dannykh-2026-12-22",
+    "added": 1797958964
+   },
+   {
+    "title": "Почтовая служба США не подтвердила утечку данных после кибератаки",
+    "subtitle": "Почтовая служба США не подтвердила утечку данных после кибератаки. Расследование не выявило признаков широкомасштабной атаки, системы остаются работоспособными. Подробности.",
+    "url": "https://techora.ru/news/pochtovaya-sluzhba-ssha-ne-podtverdila-utechku-2026-12-22",
+    "added": 1797958964
+   },
+   {
+    "title": "Швейцарская Rolex подтвердила утечку данных после кибератаки",
+    "subtitle": "Rolex подтвердила утечку данных клиентов после кибератаки в декабре. Узнайте детали инцидента, масштаб ущерба и рекомендации по защите от фишинга.",
+    "url": "https://techora.ru/news/shveytsarskaya-rolex-podtverdila-utechku-dannykh-posle-2026-12-22",
+    "added": 1797958964
+   }
+  ],
+  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
+   {
+    "title": "ferlosec/geosint",
+    "subtitle": "Geolocation OSINT and image verification. Locate, date and check photos.",
+    "url": "https://github.com/ferlosec/geosint",
+    "added": 1797958964
    }
   ]
  }
