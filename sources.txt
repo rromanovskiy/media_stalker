@@ -30,9 +30,15 @@ https://tvrain.tv/teleshow/reportazh/
 https://www.youtube.com/@dossiercenter/videos
 https://www.youtube.com/playlist?list=PLNJFUkCCIG7xovl9sCclp7w423KKD-PTb
 https://t.me/dossiercenter
+https://t.me/investigations
+https://t.me/zakharovchannel
+https://dept.one/category/story/
  
 [Информационная безопасность]
 https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512
+ 
+[Авиация]
+https://www.ixbt.com/news/categories/166
  
 [OSINT-инструменты]
 # Новые репозитории GitHub по теме osint (не форки, от 5 звёзд, созданные за последние 14 дней).
