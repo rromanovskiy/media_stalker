@@ -38,6 +38,7 @@ TIMEOUT = 20
 MAX_NEW_PER_SOURCE = 30
 MAX_SEEN_PER_SOURCE = 2000
 HISTORY_DAYS = 3
+SECTION_DAYS = {"Информационная безопасность": 2}  # у этих разделов срок хранения свой, у остальных HISTORY_DAYS
 AI_MODEL = "claude-haiku-5-5"
 MAX_CANDIDATES = 120
 FEED_GUESSES = ["/feed", "/rss", "/feed.xml", "/rss.xml", "/atom.xml", "/index.xml"]
@@ -324,6 +325,12 @@ def label_of(src):
     return p.netloc + p.path.rstrip("/") if p.netloc in ("t.me", "telegram.me") else p.netloc
 
 
+# посты, которые не нужны в ленте канала: слово может стоять в тексте, подписи, хэштеге, ссылке или превью ссылки
+TG_EXCLUDE = {
+    "zakharovchannel": re.compile(r"прослушк|новостн\w*\s+похмел|шепелин", re.I),
+}
+
+
 def from_telegram(url):
     """Публичный Telegram-канал читаем через веб-версию t.me/s/<канал>."""
     name = urlparse(url).path.strip("/").split("/")[-1]
@@ -336,7 +343,10 @@ def from_telegram(url):
     if title:
         LABELS[url] = title
     items = []
+    exclude = TG_EXCLUDE.get(name.lower())
     for w in soup.select(".tgme_widget_message_wrap"):
+        if exclude and exclude.search(w.get_text(" ", strip=True) + " " + " ".join(x.get("href", "") for x in w.find_all("a", href=True))):
+            continue
         a = w.select_one("a.tgme_widget_message_date")
         t = w.select_one(".tgme_widget_message_text")
         if not (a and t and a.get("href")):
@@ -553,6 +563,60 @@ def youtube_videos_only(page, parsed):
     return parsed
 
 
+def from_dept(url, page):
+    """dept.one, рубрика «Рассказываем»: карточки li.tile; ссылка a.absolute-link,
+    заголовок .tile__title, аннотация .tile__description, дата .tile__date (только день)."""
+    soup = BeautifulSoup(page, "html.parser")
+    items, seen_u = [], set()
+    for li in soup.select("li.tile"):
+        a = li.select_one("a.absolute-link[href]")
+        t = li.select_one(".tile__title")
+        if not (a and t):
+            continue
+        link = urljoin(url, a["href"]).split("#")[0]
+        title = clean(t.get_text(" ", strip=True), 300)
+        if not title or link in seen_u:
+            continue
+        seen_u.add(link)
+        d = li.select_one(".tile__description")
+        sub = clean(d.get_text(" ", strip=True).replace("[...]", "")) if d else ""
+        items.append({"title": title, "subtitle": sub, "url": link})
+    return items
+
+
+def from_ixbt(url, page):
+    """iXBT, рубрика новостей: в карточке ссылка a.stretched-link (пустая), сразу за ней заголовок и лид (div),
+    время публикации в time[datetime] (с часовым поясом)."""
+    soup = BeautifulSoup(page, "html.parser")
+    items, seen_u = [], set()
+    for a in soup.select("a.stretched-link[href]"):
+        link = urljoin(url, a["href"]).split("#")[0]
+        if "/news/20" not in link or link in seen_u:
+            continue
+        box = a.parent
+        divs = [d for d in box.find_all("div", recursive=False)]
+        title = clean(divs[0].get_text(" ", strip=True), 300) if divs else clean(a.get("aria-label"), 300)
+        if not title:
+            continue
+        lead = clean(divs[1].get_text(" ", strip=True)) if len(divs) > 1 else ""
+        item = {"title": title, "subtitle": lead, "url": link}
+        card = box
+        for _ in range(6):  # поднимаемся до карточки, где есть время публикации
+            card = card.parent
+            if card is None:
+                break
+            tm = card.find("time", attrs={"datetime": True})
+            if tm:
+                try:
+                    item["ts"] = int(datetime.fromisoformat(tm["datetime"]).timestamp())
+                except Exception:
+                    pass
+                break
+        seen_u.add(link)
+        items.append(item)
+    return items
+
+
 def collect(url, selector=None):
     """Возвращает (способ, элементы). Способ «html» значит: это кандидаты, их ещё нужно отфильтровать."""
     p = urlparse(url)
@@ -578,6 +642,10 @@ def collect(url, selector=None):
         return "отдельный разбор Дождя", from_tvrain(url, resp.content)
     if host.endswith("occrp.org"):
         return "отдельный разбор OCCRP", from_occrp(url, resp.text)
+    if host.endswith("dept.one") and p.path.startswith("/category/story"):
+        return "отдельный разбор Dept", from_dept(url, resp.content)
+    if host.endswith("ixbt.com") and "/news/categories/" in p.path:
+        return "отдельный разбор iXBT", from_ixbt(url, resp.content)
     if host.endswith("istories.media") and p.path.rstrip("/") == "/stories":
         items = from_istories(url, resp.content)
         return "istories", items or istories_from_rss(url)
@@ -846,6 +914,7 @@ SAVED_JS = r"""
 """
 
 
+UNDER_SECTION = {"Авиация": "Информационная безопасность"}  # раздел показывается в той же колонке, под указанным
 UNDER_SAVED = {"OSINT-инструменты"}  # разделы, которые показываются не отдельной колонкой, а под «Сохраненным»
 
 
@@ -857,7 +926,7 @@ def hidden(src, item):
 
 
 def render_page(history, section_of, note="", failed=(), interactive=True, report=None):
-    cols, under = [], []
+    cols, under, html_of = [], [], {}
     for sec in dict.fromkeys(section_of.values()):
         days = []
         for d in sorted(history, reverse=True):
@@ -885,7 +954,15 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
         if entries:
             col.append(flat_block([(u, i) for _, u, i in entries], interactive, cut.timestamp()))
         col.append("</section>")
-        (under if interactive and sec in UNDER_SAVED else cols).append("".join(col))
+        html_of[sec] = "".join(col)
+    for sec, h in html_of.items():
+        if interactive and sec in UNDER_SAVED:
+            under.append(h)
+        elif sec in UNDER_SECTION and UNDER_SECTION[sec] in html_of:
+            continue  # выводится вместе с разделом-хозяином колонки
+        else:
+            below = [html_of[k] for k, host in UNDER_SECTION.items() if host == sec and k in html_of]
+            cols.append("<div class='stack'>" + h + "".join(below) + "</div>" if below else h)
     if interactive:
         cols.append("<div class='stack'>" + SAVED_HTML + "".join(under) + "</div>")
     body = []
@@ -1096,6 +1173,13 @@ def main():
             pos = {u: n for n, u in enumerate(state.get(src, []))}
             its.sort(key=lambda i: pos.get(i["url"], 10**9))
     history = {d: history[d] for d in sorted(history)[-HISTORY_DAYS:]}
+    for n in set(SECTION_DAYS.values()):  # короткий срок для отдельных разделов
+        keep = set(sorted(history)[-n:])
+        for d in history:
+            if d not in keep:
+                for src in list(history[d]):
+                    if SECTION_DAYS.get(section_of.get(src)) == n:
+                        del history[d][src]
 
     save_json(STATE, state)
     save_json(HISTORY, history)
