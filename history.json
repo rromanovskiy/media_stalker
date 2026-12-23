@@ -1,38 +1,4 @@
 {
- "2026-12-20": {
-  "https://www.youtube.com/playlist?list=PLNJFUkCCIG7xovl9sCclp7w423KKD-PTb": [
-   {
-    "title": "Как свергнуть Путина. Откровения офицера ФСБ. Часть вторая: как вербует Лубянка | Центр «Досье»",
-    "subtitle": "Бывший подполковник ФСБ Александр Федотов служил во «Второй службе» и сам вербовал агентов. О работе с агентурой в открытых источниках почти ничего нет: ее регулируют секретные приказы, а на практике все устроено совсем иначе. Федотов рассказывает,…",
-    "url": "https://www.youtube.com/watch?v=HEGxe7mwumk",
-    "ts": 1797739234,
-    "added": 1797786137
-   }
-  ],
-  "https://t.me/dossiercenter": [
-   {
-    "title": "Агентура ФСБ: как устроена система изнутри?",
-    "subtitle": "В новом выпуске наш собеседник, бывший подполковник ФСБ Александр Федотов, расскажет о механике работы спецслужбы с агентурой. — Как и кого вербует ФСБ? — Сколько платят за сотрудничество со спецслужбой? — Может ли агент уйти на пенсию? — Как…",
-    "url": "https://t.me/dossiercenter/459",
-    "ts": 1797739801,
-    "added": 1797786137
-   }
-  ],
-  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
-   {
-    "title": "ferlosec/haveibeenartexed",
-    "subtitle": "Scanner for ARTEX indicators and agentic intrusion traces in web server logs and on hosts",
-    "url": "https://github.com/ferlosec/haveibeenartexed",
-    "added": 1797786137
-   },
-   {
-    "title": "condusing/Lattice",
-    "subtitle": "Self-hosted OSINT workbench: username, email, phone, IP/domain and crypto lookups merged into one entity graph.",
-    "url": "https://github.com/condusing/Lattice",
-    "added": 1797786137
-   }
-  ]
- },
  "2026-12-21": {
   "https://verstka.media/category/article/feed": [
    {
@@ -95,32 +61,6 @@
     "added": 1797872550
    }
   ],
-  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
-   {
-    "title": "Уязвимость в 1Password позволяла сайтам красть данные карт и email",
-    "subtitle": "Уязвимость 1Password позволяла красть данные карт и email через побочный канал. Разработчики выпустили исправления. Рекомендуется обновить расширение и отключить автозаполнение.",
-    "url": "https://techora.ru/news/uyazvimost-v-1password-pozvolyala-saytam-krast-2026-12-21",
-    "added": 1797872550
-   },
-   {
-    "title": "Хакер похитил базу данных itch.io за 2015 год с паролями и ключами",
-    "subtitle": "Хакер похитил базу данных itch.io за 2015 год с хэшами паролей и ключами разработчиков. Пользователям с аккаунтами до апреля 2015 года рекомендуют сменить пароли.",
-    "url": "https://techora.ru/news/khaker-pokhitil-bazu-dannykh-itch-io-2026-12-21",
-    "added": 1797872550
-   },
-   {
-    "title": "Счетчик калорий Yazio подтвердил утечку данных",
-    "subtitle": "Счетчик калорий Yazio подтвердил утечку данных: скомпрометированы почта, имя, дата рождения, вес. Пострадали более 4,2 тыс. жителей Техаса. Узнайте подробности.",
-    "url": "https://techora.ru/news/schetchik-kaloriy-yazio-podtverdil-utechku-dannykh-2026-12-21",
-    "added": 1797872550
-   },
-   {
-    "title": "Eurostar сообщил о кибератаке с утечкой данных пассажиров",
-    "subtitle": "Кибератака на Eurostar: утечка персональных данных пассажиров. Платежная информация не пострадала. Компания рекомендует быть бдительными.",
-    "url": "https://techora.ru/news/eurostar-soobshchil-o-kiberatake-s-utechkoy-2026-12-20",
-    "added": 1797872550
-   }
-  ],
   "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
    {
     "title": "Toolbloxindex/ROUTEKEY",
@@ -178,6 +118,125 @@
     "subtitle": "Geolocation OSINT and image verification. Locate, date and check photos.",
     "url": "https://github.com/ferlosec/geosint",
     "added": 1797958964
+   }
+  ]
+ },
+ "2026-12-23": {
+  "https://verstka.media/category/article/feed": [
+   {
+    "title": "Свыше 500 дел: что погрануправления ФСБ ищут в соцсетях и переписках россиян",
+    "subtitle": "«Дискредитирующие» лайки и комментарии находят во время мониторинга или осмотра телефона на КПП The post Свыше 500 дел: что погрануправления ФСБ ищут в соцсетях и переписках россиян first appeared on Вёрстка .",
+    "url": "https://verstka.media/svyshe-500-del-chto-pogranupravleniya-fsb-ishhut-v-soczsetyah-i-perepiskah-rossiyan",
+    "ts": 1798019233,
+    "added": 1798045369
+   }
+  ],
+  "https://istories.media/stories/": [
+   {
+    "title": "Сквоттинг по-путински",
+    "subtitle": "Как инвестор из окружения братьев Ротенбергов спровоцировал масштабные уличные столкновения в Берлине",
+    "url": "https://istories.media/stories/2026/12/23/skvotting-po-putinski/",
+    "added": 1798045369
+   }
+  ],
+  "https://t.me/metlapress": [
+   {
+    "title": "Паспорта «за заслуги» перед Сербией потребуют отнять",
+    "subtitle": "Сербское гражданство в ускоренном порядке «в интересах республики» с начала войны получил ряд чиновников, силовиков, представителей бизнеса, а также члены их семей. Еврокомиссия потребует , чтобы принятые после 2021 года решения пересмотрели.…",
+    "url": "https://t.me/metlapress/2907",
+    "ts": 1798026220,
+    "added": 1798045369
+   }
+  ],
+  "https://www.youtube.com/playlist?list=PLNJFUkCCIG7xovl9sCclp7w423KKD-PTb": [
+   {
+    "title": "Секретные игры офицеров ФСБ. Генералы в ярости! Опасное хобби чекистов| Расследование. Центр «Досье»",
+    "subtitle": "Новое расследование Центра «Досье» о том, во что и зачем играют российские силовики. В 2020 году внутри ФСБ сформировалось закрытое сообщество геймеров. Они сами придумывают друг для друга сюжетные квесты, чтобы оттачивать кибердетективные навыки.…",
+    "url": "https://www.youtube.com/watch?v=WguWpIluDDM",
+    "ts": 1798012812,
+    "added": 1798045369
+   }
+  ],
+  "https://t.me/dossiercenter": [
+   {
+    "title": "Маленькие войны. Как генералы планируют боевые действия, играя в ролевые игры Напряжение между Россией и НАТО достигло почти максимального градуса. Как стороны готовятся к вероятной войне? Масштабное…",
+    "subtitle": "",
+    "url": "https://t.me/dossiercenter/460",
+    "ts": 1798013941,
+    "added": 1798045369
+   }
+  ],
+  "https://t.me/investigations": [
+   {
+    "title": "Happy holidays to everyone.",
+    "subtitle": "I have multiple investigations scheduled to publish after New Year’s. My website will finally go live around then. Also I recently hired my first full-time analyst. Will be looking to grow my team in 2027.",
+    "url": "https://t.me/investigations/380",
+    "ts": 1797970573,
+    "added": 1798045369
+   }
+  ],
+  "https://t.me/zakharovchannel": [
+   {
+    "title": "О рандомности «белых списков».",
+    "subtitle": "Когда «белые списки» сайтов только появились в 2025 году, было много рассуждений, что это хитрый план гаражных дедов: под предлогом борьбы с беспилотниками отключать мобильный интернет, оставлять доступными только проверенные суверенные сервисы – и…",
+    "url": "https://t.me/zakharovchannel/2092",
+    "ts": 1798036791,
+    "added": 1798045369
+   }
+  ],
+  "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": [
+   {
+    "title": "Хакеры выложили 365 ГБ данных Росстата о смертях, включая боевые потери",
+    "subtitle": "Хакеры выложили 365 ГБ данных Росстата о смертях россиян, включая боевые потери. База содержит сведения о погибших в ходе боевых действий в форматах JSON и SQL.",
+    "url": "https://techora.ru/news/khakery-vylozhili-365-gb-dannykh-rosstata-2026-12-23",
+    "added": 1798045369
+   },
+   {
+    "title": "W3C сбросил пароли всех аккаунтов после взлома и кражи хэшей через HTML-валидатор",
+    "subtitle": "Консорциум W3C сбросил пароли всех аккаунтов после взлома через HTML-валидатор. Злоумышленник скопировал хэши паролей и служебную почту. Уязвимость критическая (CVSS 9.8).",
+    "url": "https://techora.ru/news/w3c-sbrosil-paroli-vsekh-akkauntov-posle-2026-12-23",
+    "added": 1798045369
+   },
+   {
+    "title": "Arch Linux не называет дату открытия AUR, вводит защиту, ушел автор pacman",
+    "subtitle": "Arch Linux не называет дату открытия AUR, вводит защиту от вредоносных пакетов. Проект покинул разработчик pacman, а дистрибутив перешел на OpenSSL 4.0.",
+    "url": "https://techora.ru/news/arch-linux-ne-nazyvaet-datu-otkrytiya-2026-12-23",
+    "added": 1798045369
+   }
+  ],
+  "https://www.ixbt.com/news/categories/166": [
+   {
+    "title": "Российский ответ Boeing 737 и Airbus A320: «Аэрофлот» оформил контракт на 108 лайнеров МС-21 — первые поставки ожидаются в 2027 году",
+    "subtitle": "«Аэрофлот» планирует получать до 34 самолётов в год",
+    "url": "https://www.ixbt.com/news/2026/12/23/rossiiskii-otvet-boeing-737-i-airbus-a320-aeroflot-oformil-kontrakt-na-108-lainerov-ms-21-pervye-postavki-ozidaiutsia-v-2027-godu.html",
+    "ts": 1798043400,
+    "added": 1798045369
+   }
+  ],
+  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
+   {
+    "title": "Toolbloxindex/Chronos-OSINT",
+    "subtitle": "Estimate when audio and video recordings began by matching electrical hum and light flicker to historical power grid measurements. Runs locally.",
+    "url": "https://github.com/Toolbloxindex/Chronos-OSINT",
+    "added": 1798045369
+   },
+   {
+    "title": "johnnyliat/IP-Checkup",
+    "subtitle": "让 AI 帮你验 IP｜辨真假家宽、查历史信誉、看网络画像、摸清同段环境。自主调查，独立研判，有据可查。零安装 · 零配置 · 零密钥。",
+    "url": "https://github.com/johnnyliat/IP-Checkup",
+    "added": 1798045369
+   },
+   {
+    "title": "dhabaleshwar/cve-poc-engine",
+    "subtitle": "Find every public exploit, proof of concept and write-up for a CVE in one search. 29 public sources, no API key, free and open source.",
+    "url": "https://github.com/dhabaleshwar/cve-poc-engine",
+    "added": 1798045369
+   },
+   {
+    "title": "metopq/phonescope",
+    "subtitle": "Zero-bloat Global Phone Number OSINT & Metadata Toolkit for Termux (No Root) & Linux — 240+ countries, area-code city lookup, CNAM API & reports",
+    "url": "https://github.com/metopq/phonescope",
+    "added": 1798045369
    }
   ]
  }
