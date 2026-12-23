@@ -38,6 +38,8 @@ TIMEOUT = 20
 MAX_NEW_PER_SOURCE = 30
 MAX_SEEN_PER_SOURCE = 2000
 HISTORY_DAYS = 3
+SHEET_SECTIONS = {"Информационная безопасность"}  # эти разделы уходят в Google Таблицу, а не на страницу
+SHEET_QUEUE = os.path.join(HERE, "sheet_queue.json")  # что ещё не отправлено в таблицу (на случай сбоя)
 SECTION_DAYS = {"Информационная безопасность": 2}  # у этих разделов срок хранения свой, у остальных HISTORY_DAYS
 AI_MODEL = "claude-haiku-5-5"
 MAX_CANDIDATES = 120
@@ -751,6 +753,8 @@ li a{color:#3a22b0;font-weight:600;text-decoration:none;font-size:16px;line-heig
 li a:hover{text-decoration:underline}
 li p{margin:4px 0 0;color:#4b4960;font-size:14px;line-height:1.45}
 .stack{display:flex;flex-direction:column;gap:32px}
+.sheetbtn{display:inline-block;margin:4px 0 18px;padding:9px 16px;border-radius:8px;background:#1f2937;color:#fff;text-decoration:none;font-weight:600}
+.sheetbtn:hover{background:#374151}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
 h2{color:#fff;font-size:21px;margin:0 0 12px}
 h2 .n{background:rgba(255,255,255,.22)}
@@ -914,8 +918,8 @@ SAVED_JS = r"""
 """
 
 
-UNDER_SECTION = {"Авиация": "Информационная безопасность"}  # раздел показывается в той же колонке, под указанным
-UNDER_SAVED = {"OSINT-инструменты"}  # разделы, которые показываются не отдельной колонкой, а под «Сохраненным»
+UNDER_SECTION = {"Авиация": "OSINT-инструменты"}  # раздел показывается в той же колонке, под указанным
+UNDER_SAVED = set()  # разделы, которые показываются не отдельной колонкой, а под «Сохраненным»
 
 
 def hidden(src, item):
@@ -928,6 +932,8 @@ def hidden(src, item):
 def render_page(history, section_of, note="", failed=(), interactive=True, report=None):
     cols, under, html_of = [], [], {}
     for sec in dict.fromkeys(section_of.values()):
+        if interactive and sec in SHEET_SECTIONS:
+            continue  # этот раздел ведётся в Google Таблице, на странице только кнопка
         days = []
         for d in sorted(history, reverse=True):
             srcs = {u: it for u, it in history[d].items() if it and section_of.get(u) == sec}
@@ -968,6 +974,10 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
     body = []
     if note:
         body.append(f"<div class='empty'>{esc(note)}</div>")
+    sheet_url = os.getenv("SHEET_URL")
+    if interactive and sheet_url and SHEET_SECTIONS:
+        body.append(f"<p><a class='sheetbtn' href='{esc(sheet_url)}' target='_blank' rel='noopener'>"
+                    f"{esc(next(iter(SHEET_SECTIONS)))} →</a></p>")
     body.append("<div class='grid'>" + "".join(cols) + "</div>")
     if interactive and report:
         rows = []
@@ -1072,6 +1082,33 @@ def recent_items(mode, items, src, section, n):
     return [dict(i) for i in pool]
 
 
+def sheet_row(item, day):
+    ts = item.get("ts")
+    when = datetime.fromtimestamp(ts, TZ) if ts else datetime.fromisoformat(day)
+    return {"date": f"{when:%d.%m.%Y}", "title": item["title"], "subtitle": item.get("subtitle") or "", "url": item["url"]}
+
+
+def push_sheet(queue):
+    """Отправляет накопленные строки в Google Таблицу (скрипт Apps Script принимает их и ставит наверх).
+    Возвращает оставшуюся очередь: пустую при успехе, прежнюю при ошибке, чтобы ничего не потерялось."""
+    hook, token = os.getenv("SHEET_WEBHOOK"), os.getenv("SHEET_TOKEN")
+    if not queue:
+        return queue
+    if not (hook and token):
+        print("[!] Таблица: не заданы SHEET_WEBHOOK и SHEET_TOKEN, строки ждут в очереди", file=sys.stderr)
+        return queue
+    try:
+        r = requests.post(hook, json={"token": token, "rows": queue}, timeout=90)
+        data = r.json()
+        if data.get("ok"):
+            print(f"Таблица: отправлено {len(queue)}, добавлено новых {data.get('added')}")
+            return []
+        print(f"[!] Таблица: ответ скрипта {data}", file=sys.stderr)
+    except Exception as e:
+        print(f"[!] Таблица: не удалось отправить ({e}), строки ждут в очереди", file=sys.stderr)
+    return queue
+
+
 def main():
     state = load_json(STATE, {})
     history = load_json(HISTORY, {})
@@ -1162,6 +1199,8 @@ def main():
     if results:
         day = history.setdefault(TODAY, {})
         for src, items in results.items():
+            if section_of.get(src) in SHEET_SECTIONS:
+                continue
             have = {i["url"] for i in day.get(src, [])}
             fresh = [i for i in items if i["url"] not in have]
             for i in fresh:
@@ -1180,6 +1219,23 @@ def main():
                 for src in list(history[d]):
                     if SECTION_DAYS.get(section_of.get(src)) == n:
                         del history[d][src]
+
+    # разделы для Google Таблицы: новое и то, что уже лежало в ленте, уходит в таблицу и со страницы убирается
+    queue = load_json(SHEET_QUEUE, [])
+    have = {r["url"] for r in queue}
+    fresh = []
+    for src, items in results.items():
+        if section_of.get(src) in SHEET_SECTIONS:
+            fresh += [sheet_row(i, TODAY) for i in items if i["url"] not in have]
+    for d in sorted(history, reverse=True):
+        for src in list(history[d]):
+            if section_of.get(src) in SHEET_SECTIONS:
+                fresh += [sheet_row(i, d) for i in history[d][src] if i["url"] not in have]
+                del history[d][src]
+    seen_rows = set()
+    queue = [r for r in fresh + queue if not (r["url"] in seen_rows or seen_rows.add(r["url"]))]  # новые сверху
+    queue = push_sheet(queue)
+    save_json(SHEET_QUEUE, queue)
 
     save_json(STATE, state)
     save_json(HISTORY, history)
