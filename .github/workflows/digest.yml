@@ -84,7 +84,7 @@ jobs:
 
       - name: Зашифровать страницу паролем
         run: |
-          npx --yes staticrypt@3 site/index.html \
+          npx --yes staticrypt@3 site/index.html site/tools.html \
             -p "$PAGE_PASSWORD" --short -d docs \
             --template-title "Дайджест" \
             --template-instructions "Введите пароль"
@@ -96,5 +96,5 @@ jobs:
           date -u +%s > last_run.txt
           git config user.name "digest-bot"
           git config user.email "digest-bot@users.noreply.github.com"
-          git add seen.json history.json sheet_queue.json .staticrypt.json last_run.txt docs
+          git add seen.json history.json sheet_queue.json tools.json .staticrypt.json last_run.txt docs
           git diff --cached --quiet || (git commit -m "Digest $(date -u +%F)" && git push)
