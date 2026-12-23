@@ -301,8 +301,129 @@ def from_html(url, soup, selector=None):
     return items or _links(url, host, [soup])
 
 
+TOOLS_PATH = os.path.join(HERE, "tools.json")
+TOOLS = {}  # id репозитория -> {name, url, date, short, long}: подробные разборы, хранятся постоянно
+
+
+def summarize_repo(item):
+    """Новый репозиторий GitHub: читаем описание и README, Claude пишет по-русски (1) короткий абзац, он идёт
+    в ленту вместо подзаголовка, и (2) подробный разбор, он сохраняется на странице tools.html, а в ленте
+    на него ведёт ссылка. Без ключа или при ошибке остаётся прежнее описание репозитория."""
+    key = os.getenv("ANTHROPIC_API_KEY")
+    if not key:
+        return
+    name = urlparse(item["url"]).path.strip("/")
+    headers = {"Accept": "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28",
+               "User-Agent": "media-stalker"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    readme = ""
+    try:
+        r = requests.get(f"https://api.github.com/repos/{name}/readme", headers=headers, timeout=TIMEOUT)
+        if r.ok:
+            readme = r.text[:14000]
+    except Exception:
+        pass
+    desc = item.get("subtitle") or ""
+    if not (desc or readme):
+        return
+    prompt = (
+        "Ниже описание и README нового репозитория GitHub по теме OSINT (разведка по открытым источникам).\n"
+        "Подготовь два текста по-русски, опираясь только на то, что есть в материалах ниже, ничего не выдумывай "
+        "(если чего-то из текста не видно, так и скажи или пропусти).\n"
+        "1) short: один краткий абзац, 2-4 предложения: что это за инструмент, для чего нужен, что умеет. "
+        "Без вступлений вроде «Этот репозиторий».\n"
+        "2) long: подробный разбор для человека, который решает, стоит ли пробовать инструмент. Несколько абзацев, "
+        "разделённых пустой строкой: что это и какую задачу решает; что умеет (можно списком, строки начинаются "
+        "с «- »); как устроен и что нужно для запуска, если это есть в README; для кого полезен; ограничения и на "
+        "что обратить внимание (лицензия, зависимость от сторонних сервисов, возможные юридические нюансы, "
+        "если они упомянуты). Без заголовков, без markdown кроме списков с «- ».\n"
+        'Ответ: только JSON-объект {"short": "...", "long": "..."}.\n\n'
+        f"Репозиторий: {name}\nОписание: {desc or '-'}\n\nREADME:\n{readme or '(нет)'}"
+    )
+    for attempt in range(2):
+        try:
+            r = requests.post(
+                "https://api.anthropic.com/v1/messages",
+                headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                json={"model": AI_MODEL, "max_tokens": 2500, "messages": [{"role": "user", "content": prompt}]},
+                timeout=90,
+            )
+            r.raise_for_status()
+            text = "".join(b.get("text", "") for b in r.json().get("content", [])).strip()
+            m = re.search(r"\{.*\}", text, re.S)
+            data = json.loads(m.group(0)) if m else {}
+            short, long_ = (data.get("short") or "").strip(), (data.get("long") or "").strip()
+            if short:
+                item["subtitle"] = short
+                if long_:
+                    tid = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+                    item["tool"] = tid
+                    TOOLS[tid] = {"name": name, "url": item["url"], "date": f"{NOW:%d.%m.%Y}",
+                                  "added": int(time.time()), "short": short, "long": long_}
+                return
+        except Exception as e:
+            print(f"[!] ИИ-разбор {name}: {why(e)}", file=sys.stderr)
+        time.sleep(3)
+
+
+def tool_body(text):
+    """Подробный разбор: абзацы разделены пустой строкой, строки с «- » это список (даже сразу после строки-подводки)."""
+    out = []
+    for block in re.split(r"\n\s*\n", text):
+        para, items = [], []
+
+        def flush():
+            if para:
+                out.append("<p>" + "<br>".join(esc(l) for l in para) + "</p>")
+                para.clear()
+            if items:
+                out.append("<ul class='tl'>" + "".join(f"<li>{esc(l)}</li>" for l in items) + "</ul>")
+                items.clear()
+
+        for l in (x.strip() for x in block.split("\n")):
+            if not l:
+                continue
+            if l.startswith("- "):
+                if para:
+                    flush()
+                items.append(l[2:])
+            else:
+                if items:
+                    flush()
+                para.append(l)
+        flush()
+    return "".join(out)
+
+
+def render_tools_page(tools):
+    """tools.html: подробные разборы инструментов, новые сверху, хранятся постоянно."""
+    cards = []
+    for tid, t in sorted(tools.items(), key=lambda kv: kv[1].get("added", 0), reverse=True):
+        cards.append(
+            f"<section class='tool' id='{esc(tid)}'><h2>{esc(t['name'])}</h2>"
+            f"<p class='when'>{esc(t.get('date', ''))} · <a href='{esc(t['url'])}' target='_blank' rel='noopener'>репозиторий на GitHub →</a></p>"
+            f"<p class='lead'>{esc(t['short'])}</p>{tool_body(t['long'])}</section>"
+        )
+    body = "".join(cards) or "<p class='sub'>Подробных разборов пока нет.</p>"
+    extra = (".tool{background:rgba(255,255,255,.95);border-radius:16px;margin:0 0 18px;padding:6px 24px 14px;max-width:860px}"
+             ".tool h2{color:#1c1b29;font-size:20px;margin:14px 0 4px}.tool p{line-height:1.55;font-size:15px;margin:8px 0}"
+             ".tool .when{color:#6b6880;font-size:13px}.tool a{color:#3a22b0;font-weight:600}.tool .lead{font-weight:600}"
+             ".tool ul.tl{margin:8px 0;padding-left:20px;list-style:disc}.tool ul.tl li{border:0;padding:2px 0;font-size:15px}"
+             ".back{display:inline-block;margin-bottom:16px;color:#fff;font-weight:600}")
+    return ("<!doctype html><html lang='ru'><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+            "<meta name='robots' content='noindex, nofollow'><title>Media Stalker: OSINT-инструменты</title>"
+            f"<style>{CSS}{extra}</style></head><body><main><a class='back' href='./'>← Дайджест</a>"
+            f"<h1>OSINT-инструменты: подробные разборы</h1><p class='sub'>Новые сверху, разборы хранятся постоянно.</p>"
+            f"{body}</main></body></html>")
+
+
 def fill_subtitle(item):
     """Подзаголовок для новой статьи берём из meta description страницы."""
+    if urlparse(item["url"]).netloc == "github.com":
+        summarize_repo(item)
+        return
     if item["subtitle"] or urlparse(item["url"]).netloc in ("t.me", "fbk.info"):
         return
     try:
@@ -753,6 +874,7 @@ li a{color:#3a22b0;font-weight:600;text-decoration:none;font-size:16px;line-heig
 li a:hover{text-decoration:underline}
 li p{margin:4px 0 0;color:#4b4960;font-size:14px;line-height:1.45}
 .stack{display:flex;flex-direction:column;gap:32px}
+.flat .more{font-size:13px;font-weight:600}
 .sheetbtn{display:inline-block;margin:4px 0 18px;padding:9px 16px;border-radius:8px;background:#1f2937;color:#fff;text-decoration:none;font-weight:600}
 .sheetbtn:hover{background:#374151}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
@@ -809,6 +931,8 @@ def flat_block(entries, interactive=True, new_after=None):
     parts = ["<div class='flat'><ul>"]
     for src, i in entries:
         sub = f"<p>{esc(i['subtitle'])}</p>" if i.get("subtitle") else ""
+        if interactive and i.get("tool"):  # у репозиториев под абзацем ссылка на подробный разбор на странице инструментов
+            sub += f"<p><a class='more' href='tools.html#{esc(i['tool'])}' target='_blank' rel='noopener'>Подробный разбор →</a></p>"
         btn = "<button class='sv add' title='Сохранить' aria-label='Сохранить'>☆</button>" if interactive else ""
         parts.append(
             f"<li{' class=\'new\'' if new_after and (i.get('added') or 0) >= new_after else ''} "
@@ -1112,6 +1236,7 @@ def push_sheet(queue):
 def main():
     state = load_json(STATE, {})
     history = load_json(HISTORY, {})
+    TOOLS.update(load_json(TOOLS_PATH, {}))
     results, baselined, failed, report = {}, 0, [], {}
     sources = load_sources()
     section_of = {u: sec for sec, u, _ in sources}
@@ -1239,6 +1364,7 @@ def main():
 
     save_json(STATE, state)
     save_json(HISTORY, history)
+    save_json(TOOLS_PATH, TOOLS)
 
     note = ""
     if baselined and not any(history.values()):
@@ -1246,6 +1372,8 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_page(history, section_of, note, failed, report=report))
+    with open(os.path.join(OUT_DIR, "tools.html"), "w", encoding="utf-8") as f:
+        f.write(render_tools_page(TOOLS))
 
     if not results:
         print("Новых публикаций нет.")
