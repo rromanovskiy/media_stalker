@@ -14,7 +14,7 @@ import re
 import smtplib
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from email.mime.text import MIMEText
 from urllib.parse import parse_qs, urljoin, urlparse
 from zoneinfo import ZoneInfo
@@ -338,7 +338,10 @@ def summarize_repo(item):
         "с «- »); как устроен и что нужно для запуска, если это есть в README; для кого полезен; ограничения и на "
         "что обратить внимание (лицензия, зависимость от сторонних сервисов, возможные юридические нюансы, "
         "если они упомянуты). Без заголовков, без markdown кроме списков с «- ».\n"
-        'Ответ: только JSON-объект {"short": "...", "long": "..."}.\n\n'
+        "3) category: категория инструмента, одно-два слова по-русски или общепринятый термин, например: GEOINT, Соцсети, "
+        "Утечки, Телефоны, Домены и IP, Изображения, Транспорт, Компании, Крипто, Фреймворк, Прочее (если ничего не "
+        "подходит, придумай свою короткую).\n"
+        'Ответ: только JSON-объект {"short": "...", "long": "...", "category": "..."}.\n\n'
         f"Репозиторий: {name}\nОписание: {desc or '-'}\n\nREADME:\n{readme or '(нет)'}"
     )
     for attempt in range(2):
@@ -356,6 +359,8 @@ def summarize_repo(item):
             short, long_ = (data.get("short") or "").strip(), (data.get("long") or "").strip()
             if short:
                 item["subtitle"] = short
+                if data.get("category"):
+                    item["category"] = clean(str(data["category"]), 40)
                 if long_:
                     tid = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
                     item["tool"] = tid
@@ -417,6 +422,107 @@ def render_tools_page(tools):
             f"<style>{CSS}{extra}</style></head><body><main><a class='back' href='./'>← Дайджест</a>"
             f"<h1>OSINT-инструменты: подробные разборы</h1><p class='sub'>Новые сверху, разборы хранятся постоянно.</p>"
             f"{body}</main></body></html>")
+
+
+TOOLS_SECTIONS = {"OSINT-инструменты"}       # инструменты из этих разделов копируются в таблицу «Инструменты»
+TOOLS_SHEET = "Инструменты"
+TOOLS_QUEUE = os.path.join(HERE, "tools_queue.json")
+CATEGORY_GUESS = [  # запасное определение категории по словам, если ИИ недоступен
+    (r"geo|геолок|спутник|карт[аыуе]|maps|street ?view", "GEOINT"),
+    (r"phone|телефон|номер", "Телефоны"),
+    (r"leak|breach|утечк|парол", "Утечки"),
+    (r"instagram|telegram|twitter|tiktok|vkontakte|\bvk\b|соцсет|username|никнейм|social", "Соцсети"),
+    (r"domain|dns|whois|домен|subdomain|\bip\b|shodan", "Домены и IP"),
+    (r"image|photo|face|фото|изображени|лиц", "Изображения"),
+    (r"crypto|bitcoin|wallet|крипт|кошел|blockchain", "Крипто"),
+    (r"company|компани|egrul|реестр", "Компании"),
+    (r"flight|vessel|ship|plane|aircraft|рейс|судн|самол", "Транспорт"),
+]
+
+
+def tool_category(item):
+    """Категория инструмента одним-двумя словами: по ключу ИИ, иначе по словам в названии и описании."""
+    if item.get("category"):
+        return item["category"]
+    text = f"{item.get('title', '')} {item.get('subtitle', '')}"
+    key = os.getenv("ANTHROPIC_API_KEY")
+    if key:
+        prompt = ("Определи категорию OSINT-инструмента одним-двумя словами по-русски или общепринятым термином, "
+                  "например: GEOINT, Соцсети, Утечки, Телефоны, Домены и IP, Изображения, Транспорт, Компании, Крипто, "
+                  "Фреймворк, Прочее. Ответь только названием категории, без пояснений.\n\n" + text[:1500])
+        try:
+            r = requests.post(
+                "https://api.anthropic.com/v1/messages",
+                headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                json={"model": AI_MODEL, "max_tokens": 30, "messages": [{"role": "user", "content": prompt}]},
+                timeout=60,
+            )
+            r.raise_for_status()
+            ans = clean("".join(b.get("text", "") for b in r.json().get("content", [])).strip(), 40).strip(" .\"«»")
+            if ans:
+                return ans
+        except Exception as e:
+            print(f"[!] категория {item.get('title')}: {why(e)}", file=sys.stderr)
+    low = text.lower()
+    for pat, label in CATEGORY_GUESS:
+        if re.search(pat, low):
+            return label
+    return "Прочее"
+
+
+def tool_row(item, day):
+    name = item["title"]
+    if urlparse(item["url"]).netloc == "github.com" and "/" in name:
+        name = name.split("/", 1)[1]  # у репозитория берём само имя без владельца
+    return {"date": datetime.fromisoformat(day).strftime("%d.%m.%Y"), "name": name,
+            "description": item.get("subtitle") or "", "category": item.get("category") or "Прочее", "url": item["url"]}
+
+
+TRANSLATE_SECTIONS = {"Расследования"}  # английские материалы этих разделов переводим на русский сразу
+
+
+def is_english(text):
+    letters = [c for c in text if c.isalpha()]
+    return len(letters) >= 8 and sum(c.isascii() for c in letters) / len(letters) > 0.8
+
+
+def translate_item(item):
+    """Заголовок и описание английского материала переводим на русский (Claude). При сбое остаётся оригинал."""
+    key = os.getenv("ANTHROPIC_API_KEY")
+    if not key or not is_english(item.get("title", "")):
+        return
+    prompt = ("Переведи на русский язык заголовок и описание материала. Названия организаций, изданий и имена людей "
+              "передавай общепринятыми русскими написаниями (Bellingcat, OCCRP можно оставить латиницей). Ничего не "
+              "добавляй и не пересказывай. Если описания нет, верни пустую строку.\n"
+              'Ответ: только JSON-объект {"title": "...", "subtitle": "..."}.\n\n'
+              f"Заголовок: {item['title']}\nОписание: {item.get('subtitle') or ''}")
+    for attempt in range(2):
+        try:
+            r = requests.post(
+                "https://api.anthropic.com/v1/messages",
+                headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                json={"model": AI_MODEL, "max_tokens": 700, "messages": [{"role": "user", "content": prompt}]},
+                timeout=60,
+            )
+            r.raise_for_status()
+            text = "".join(b.get("text", "") for b in r.json().get("content", [])).strip()
+            m = re.search(r"\{.*\}", text, re.S)
+            data = json.loads(m.group(0)) if m else {}
+            if data.get("title"):
+                item["orig_title"] = item["title"]
+                item["title"] = clean(data["title"], 300)
+                if item.get("subtitle"):
+                    item["subtitle"] = clean(data.get("subtitle") or item["subtitle"])
+                return
+        except Exception as e:
+            print(f"[!] перевод «{item.get('title')}»: {why(e)}", file=sys.stderr)
+        time.sleep(3)
+
+
+def enrich(item, section):
+    fill_subtitle(item)
+    if section in TRANSLATE_SECTIONS:
+        translate_item(item)
 
 
 def fill_subtitle(item):
@@ -933,6 +1039,87 @@ def from_ixbt(url, page):
     return items
 
 
+RU_MONTHS = {"января": 1, "февраля": 2, "марта": 3, "апреля": 4, "мая": 5, "июня": 6, "июля": 7,
+             "августа": 8, "сентября": 9, "октября": 10, "ноября": 11, "декабря": 12}
+
+
+def from_bellingcat(url, page):
+    """Bellingcat, рубрика News. Сначала пробуем RSS рубрики (там есть описания и точные даты);
+    если его нет, берём ссылки вида /news/ГГГГ/ММ/ДД/название/ со страницы, дата читается из самой ссылки."""
+    base = url.split("?")[0].rstrip("/")
+    try:
+        r = fetch(base + "/feed/")
+        if r.content[:500].lstrip().lower().startswith((b"<?xml", b"<rss", b"<feed")):
+            items = from_feed(feedparser.parse(r.content))
+            if items:
+                return items
+    except Exception as e:
+        print(f"[i] bellingcat RSS недоступен: {why(e)}", file=sys.stderr)
+    soup = BeautifulSoup(page, "html.parser")
+    items, seen_u = [], set()
+    for a in soup.find_all("a", href=True):
+        link = urljoin(url, a["href"]).split("#")[0]
+        m = re.match(r"https?://(?:www\.)?bellingcat\.com/news/(\d{4})/(\d\d)/(\d\d)/[^/]+/?$", link)
+        if not m or link in seen_u:
+            continue
+        title = clean(a.get_text(" ", strip=True), 300)
+        if not title:
+            continue
+        seen_u.add(link)
+        item = {"title": title, "subtitle": "", "url": link}
+        try:
+            item["ts"] = int(datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), 12, tzinfo=timezone.utc).timestamp())
+        except ValueError:
+            pass
+        items.append(item)
+    return items
+
+
+def from_thebell(url, page):
+    """The Bell, рубрика «Расследование»: карточки со ссылкой на материал, заголовком и датой вида «2 августа 2026».
+    Берём ссылки на материалы (не на рубрики и не на теги), заголовок — самый длинный текст внутри карточки."""
+    soup = BeautifulSoup(page, "html.parser")
+    items, seen_u = [], set()
+    base = urlparse(url)
+    for a in soup.find_all("a", href=True):
+        link = urljoin(url, a["href"]).split("#")[0].split("?")[0]
+        p = urlparse(link)
+        if p.netloc.replace("www.", "") != base.netloc.replace("www.", ""):
+            continue
+        parts = [x for x in p.path.split("/") if x]
+        if len(parts) < 2 or parts[0] in ("category", "tag", "author", "page", "about", "search", "subscribe"):
+            continue
+        if link in seen_u:
+            continue
+        card = a
+        text = ""
+        for _ in range(5):  # поднимаемся до карточки, где есть заголовок и дата
+            text = card.get_text("\n", strip=True)
+            if re.search(r"\d{1,2}\s+[а-я]+\s+20\d\d", text):
+                break
+            if card.parent is None:
+                break
+            card = card.parent
+        lines = [clean(x, 300) for x in text.split("\n") if x.strip()]
+        lines = [x for x in lines if x.lower() != "расследование" and not re.fullmatch(r"\d{1,2}\s+[а-я]+\s+20\d\d", x)]
+        title = max(lines, key=len) if lines else ""
+        if len(title) < 15:
+            continue
+        seen_u.add(link)
+        item = {"title": title, "subtitle": "", "url": link}
+        m = re.search(r"(\d{1,2})\s+([а-я]+)\s+(20\d\d)", card.get_text(" ", strip=True))
+        if m and m.group(2) in RU_MONTHS:
+            try:
+                item["ts"] = int(datetime(int(m.group(3)), RU_MONTHS[m.group(2)], int(m.group(1)), 12, tzinfo=timezone.utc).timestamp())
+            except ValueError:
+                pass
+        rest = [x for x in lines if x != title and len(x) > 30]
+        if rest:
+            item["subtitle"] = rest[0]
+        items.append(item)
+    return items
+
+
 def collect(url, selector=None):
     """Возвращает (способ, элементы). Способ «html» значит: это кандидаты, их ещё нужно отфильтровать."""
     p = urlparse(url)
@@ -960,6 +1147,10 @@ def collect(url, selector=None):
         return "отдельный разбор Дождя", from_tvrain(url, resp.content)
     if host.endswith("occrp.org"):
         return "отдельный разбор OCCRP", from_occrp(url, resp.text)
+    if host.endswith("bellingcat.com") and "/category/" in p.path:
+        return "отдельный разбор Bellingcat", from_bellingcat(url, resp.text)
+    if host.endswith("thebell.io") and "/category/" in p.path:
+        return "отдельный разбор The Bell", from_thebell(url, resp.text)
     if host.endswith("explainer.one") and p.path.startswith("/category/"):
         return "отдельный разбор Explainer", from_explainer(url, resp.content)
     if host.endswith("dept.one") and p.path.startswith("/category/story"):
@@ -1074,6 +1265,9 @@ li p{margin:4px 0 0;color:#4b4960;font-size:14px;line-height:1.45}
 .flat .more{font-size:13px;font-weight:600}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .top .sheetbtn{margin:2px 0 0;white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.warn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:12px;border-radius:50%;background:#ff3b5c;color:#fff;font-size:17px;font-weight:800;text-decoration:none;vertical-align:middle;box-shadow:0 0 0 4px rgba(255,59,92,.28)}
+.warn:hover{background:#e0213f}
 .sheetbtn{display:inline-block;margin:4px 0 18px;padding:9px 16px;border-radius:8px;background:#1f2937;color:#fff;text-decoration:none;font-weight:600}
 .sheetbtn:hover{background:#374151}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
@@ -1302,6 +1496,15 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
     if interactive and sheet_url and SHEET_SECTIONS:
         sheet_btn = (f"<a class='sheetbtn' href='{esc(sheet_url)}' target='_blank' rel='noopener'>"
                      f"{esc(next(iter(SHEET_SECTIONS)))} →</a>")
+    tools_url = os.getenv("SHEET_URL_TOOLS")
+    if interactive and tools_url:
+        sheet_btn += (f"<a class='sheetbtn' href='{esc(tools_url)}' target='_blank' rel='noopener'>Инструменты →</a>")
+    if sheet_btn:
+        sheet_btn = f"<div class='btns'>{sheet_btn}</div>"
+    warn = ""
+    if interactive and failed:
+        tip = "Не удалось прочитать: " + ", ".join(urlparse(u).netloc + urlparse(u).path for u, _ in failed)
+        warn = f"<a class='warn' href='#errors' title='{esc(tip)}'>!</a>"
     body.append("<div class='grid'>" + "".join(cols) + "</div>")
     if interactive and report:
         rows = []
@@ -1317,7 +1520,7 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
         )
     if failed:
         names = ", ".join(esc(urlparse(u).netloc + urlparse(u).path) + f" ({esc(w)})" for u, w in failed)
-        body.append(f"<p class='sub' style='margin-top:20px'>Не удалось прочитать: {names}</p>")
+        body.append(f"<p class='sub' id='errors' style='margin-top:20px'>Не удалось прочитать: {names}</p>")
         for u, d in DIAG.items():
             body.append(
                 "<details class='diag' style='margin-top:10px'><summary>Что видит робот: "
@@ -1330,7 +1533,7 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
         "<meta name='robots' content='noindex, nofollow'>"
         "<title>Media Stalker</title>"
         f"<style>{CSS}</style></head><body><main>"
-        "<div class='top'><div><h1>Media Stalker</h1>"
+        f"<div class='top'><div><h1>Media Stalker{warn}</h1>"
         f"<p class='sub'>Обновлено {NOW:%d.%m.%Y в %H:%M} (Прага)</p></div>{sheet_btn}</div>"
         + "".join(body)
         + "</main>" + (SAVED_JS if interactive else "") + "</body></html>"
@@ -1412,7 +1615,7 @@ def sheet_row(item, day):
     return {"date": f"{when:%d.%m.%Y}", "title": item["title"], "subtitle": item.get("subtitle") or "", "url": item["url"]}
 
 
-def push_sheet(queue):
+def push_sheet(queue, sheet=None):
     """Отправляет накопленные строки в Google Таблицу (скрипт Apps Script принимает их и ставит наверх).
     Возвращает оставшуюся очередь: пустую при успехе, прежнюю при ошибке, чтобы ничего не потерялось."""
     hook, token = os.getenv("SHEET_WEBHOOK"), os.getenv("SHEET_TOKEN")
@@ -1422,7 +1625,10 @@ def push_sheet(queue):
         print("[!] Таблица: не заданы SHEET_WEBHOOK и SHEET_TOKEN, строки ждут в очереди", file=sys.stderr)
         return queue
     try:
-        r = requests.post(hook, json={"token": token, "rows": queue}, timeout=90)
+        payload = {"token": token, "rows": queue}
+        if sheet:
+            payload["sheet"] = sheet  # без имени строки идут на первый лист («Взломы»)
+        r = requests.post(hook, json=payload, timeout=90)
         data = r.json()
         if data.get("ok"):
             print(f"Таблица: отправлено {len(queue)}, добавлено новых {data.get('added')}")
@@ -1481,7 +1687,7 @@ def main():
                 rep["sample"] = [i["title"] for i in items[:3]]
             if extra:
                 for i in extra:
-                    fill_subtitle(i)
+                    enrich(i, section_of[src])
                 results[src] = extra
                 rep["new"] = len(extra)
             state[src] = urls
@@ -1514,7 +1720,7 @@ def main():
             have = {i["url"] for i in new}
             new += [i for i in extra if i["url"] not in have]
         for i in new:
-            fill_subtitle(i)
+            enrich(i, section_of[src])
         if new:
             results[src] = new
         rep["new"] = len(new)
@@ -1561,6 +1767,22 @@ def main():
     queue = [r for r in fresh + queue if not (r["url"] in seen_rows or seen_rows.add(r["url"]))]  # новые сверху
     queue = push_sheet(queue)
     save_json(SHEET_QUEUE, queue)
+
+    # инструменты: остаются на странице 3 дня (как все разделы) и сразу копируются в таблицу «Инструменты»
+    tq = load_json(TOOLS_QUEUE, [])
+    have_t = {r["url"] for r in tq}
+    cand = []
+    for d in sorted(history, reverse=True):
+        for src, its in history[d].items():
+            if section_of.get(src) in TOOLS_SECTIONS:
+                cand += [(d, i) for i in its if not i.get("sheeted") and i["url"] not in have_t]
+    rows = []
+    for d, i in cand:
+        i["category"] = tool_category(i)
+        i["sheeted"] = True  # дальше строка живёт в очереди, пока не уйдёт в таблицу
+        rows.append(tool_row(i, d))
+    tq = push_sheet(rows + tq, TOOLS_SHEET)
+    save_json(TOOLS_QUEUE, tq)
 
     save_json(STATE, state)
     save_json(HISTORY, history)
