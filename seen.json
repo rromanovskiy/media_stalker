@@ -22,6 +22,7 @@
   "https://novayagazeta.eu/articles/2025/09/14/fabrika-trollei-dlia-kishineva"
  ],
  "https://verstka.media/category/article/feed": [
+  "https://verstka.media/k-chemu-privykli-rossiyane-v-2026-godu",
   "https://verstka.media/svyshe-500-del-chto-pogranupravleniya-fsb-ishhut-v-soczsetyah-i-perepiskah-rossiyan",
   "https://verstka.media/kak-ustroeno-elitnoe-podrazdelenie-bespilotnyh-voisk-rubikon",
   "https://verstka.media/kak-teshha-glavy-verhovnogo-suda-igorya-krasnova-raskryla-svyazi-semi-s-polkovnikom-fsb",
@@ -37,6 +38,8 @@
   "https://verstka.media/kak-ustroeny-speczklassy-gde-shkolnicz-uchat-byt-blagorodnymi-deviczami"
  ],
  "https://istories.media/stories/": [
+  "https://istories.media/stories/2026/12/24/losos-ne-zashel-pochemu-vzleteli-tseni-na-krasnuyu-ikru/",
+  "https://istories.media/stories/2026/12/24/po-lyudyam-ochen-skuchayu-vladimir-kara-murza-o-tyurme-pase-i-zhene/",
   "https://istories.media/stories/2026/12/23/skvotting-po-putinski/",
   "https://istories.media/stories/2026/12/21/vsu-vserez-vzyalis-za-zheleznodorozhnii-krimskii-most-on-obrechen/",
   "https://istories.media/stories/2026/12/21/realnoe-chislo-ubiistv-i-samoubiistv/",
@@ -116,10 +119,11 @@
   "https://theins.ru/inv/294245",
   "https://theins.ru/inv/294328",
   "https://theins.ru/inv/290965",
-  "https://theins.ru/politika/300531",
+  "https://theins.ru/ekonomika/300869",
   "https://theins.ru/politika/300273",
-  "https://theins.ru/ekonomika/300578",
+  "https://theins.ru/politika/300531",
   "https://theins.ru/politika/300760",
+  "https://theins.ru/ekonomika/300578",
   "https://theins.ru/obshestvo/300201",
   "https://theins.ru/opinions/georgy-chizhov/300759",
   "https://theins.ru/opinions/bilunov/300620",
@@ -621,6 +625,7 @@
   "https://www.youtube.com/watch?v=aZVhTG-8sjs"
  ],
  "https://arctida.io/ru/projects": [
+  "https://arctida.io/ru/projects/impact2026",
   "https://arctida.io/ru/projects/komi-inner-circle",
   "https://arctida.io/ru/projects/board",
   "https://arctida.io/ru/projects/arctic-of-the-future",
@@ -745,7 +750,6 @@
   "https://metla.press/2024/ruchnoy-dirizher-putina/"
  ],
  "https://t.me/metlapress": [
-  "https://t.me/metlapress/2888",
   "https://t.me/metlapress/2889",
   "https://t.me/metlapress/2895",
   "https://t.me/metlapress/2896",
@@ -760,6 +764,9 @@
   "https://t.me/metlapress/2905",
   "https://t.me/metlapress/2906",
   "https://t.me/metlapress/2907",
+  "https://t.me/metlapress/2908",
+  "https://t.me/metlapress/2911",
+  "https://t.me/metlapress/2888",
   "https://t.me/metlapress/2885",
   "https://t.me/metlapress/2881",
   "https://t.me/metlapress/2884",
@@ -1097,6 +1104,7 @@
   "https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512": "html"
  },
  "https://www.proekt.media/feed/": [
+  "https://www.proekt.media/film/utechki-o-semye-putina/",
   "https://www.proekt.media/film/poteri-na-ukraine-statistika/",
   "https://www.proekt.media/investigation/ubiytsy-nemzova-na-svobode/",
   "https://www.proekt.media/investigation/korrupciya-v-onkologii/",
@@ -1265,10 +1273,10 @@
   "https://github.com/Isonimus/doxed-as-a-service",
   "https://github.com/ferlosec/geosint",
   "https://github.com/Phrourios/Watchpost",
-  "https://github.com/JohnnyTheTank/githubs-eye-view",
-  "https://github.com/condusing/Lattice",
   "https://github.com/dhabaleshwar/cve-poc-engine",
   "https://github.com/metopq/phonescope",
+  "https://github.com/JohnnyTheTank/githubs-eye-view",
+  "https://github.com/condusing/Lattice",
   "https://github.com/shegongkuAPI/sgk-api-docs",
   "https://github.com/StasonJatham/crt.sh",
   "https://github.com/PeterPotter1980/FindMe",
@@ -1319,6 +1327,7 @@
   "https://t.me/zakharovchannel/2088",
   "https://t.me/zakharovchannel/2089",
   "https://t.me/zakharovchannel/2092",
+  "https://t.me/zakharovchannel/2094",
   "https://t.me/zakharovchannel/2070"
  ],
  "https://dept.one/category/story/": [
@@ -1419,8 +1428,6 @@
   "https://therussiansource.substack.com/p/hotels"
  ],
  "https://t.me/aviatorshina": [
-  "https://t.me/aviatorshina/7784",
-  "https://t.me/aviatorshina/7785",
   "https://t.me/aviatorshina/7786",
   "https://t.me/aviatorshina/7787",
   "https://t.me/aviatorshina/7788",
@@ -1436,11 +1443,13 @@
   "https://t.me/aviatorshina/7801",
   "https://t.me/aviatorshina/7802",
   "https://t.me/aviatorshina/7804",
-  "https://t.me/aviatorshina/7805"
+  "https://t.me/aviatorshina/7805",
+  "https://t.me/aviatorshina/7806",
+  "https://t.me/aviatorshina/7807",
+  "https://t.me/aviatorshina/7784",
+  "https://t.me/aviatorshina/7785"
  ],
  "https://t.me/irozysk": [
-  "https://t.me/irozysk/17740",
-  "https://t.me/irozysk/17741",
   "https://t.me/irozysk/17742",
   "https://t.me/irozysk/17743",
   "https://t.me/irozysk/17745",
@@ -1449,6 +1458,27 @@
   "https://t.me/irozysk/17750",
   "https://t.me/irozysk/17752",
   "https://t.me/irozysk/17753",
-  "https://t.me/irozysk/17754"
+  "https://t.me/irozysk/17754",
+  "https://t.me/irozysk/17758",
+  "https://t.me/irozysk/17759",
+  "https://t.me/irozysk/17760",
+  "https://t.me/irozysk/17740",
+  "https://t.me/irozysk/17741"
+ ],
+ "https://www.bellingcat.com/category/news/": [
+  "https://www.bellingcat.com/news/2026/12/16/ukrainian-intelligence-operatives-pictured-on-drc-frontline-in-photo-shared-by-former-spy-chief/",
+  "https://www.bellingcat.com/news/2026/12/05/beyond-nitazenes-a-new-generation-of-deadly-synthetic-opioids-emerges/",
+  "https://www.bellingcat.com/news/2026/11/28/kinahan-cartel-linked-pilot-flew-cocaine-from-south-america-to-australia-in-hobby-plane-police-say/",
+  "https://www.bellingcat.com/news/2026/11/05/how-online-maps-lay-bare-the-us-military-bases-targeted-by-iran/",
+  "https://www.bellingcat.com/news/2026/11/02/ai-super-pacs-political-advertising/",
+  "https://www.bellingcat.com/news/2026/10/29/eu-satellite-imagery-delayed-over-gaza-and-parts-of-west-bank-by-24-hours/",
+  "https://www.bellingcat.com/news/us-canada/2026/10/15/satellite-images-show-extent-of-trump-admins-tree-felling-at-dc-golf-course/",
+  "https://www.bellingcat.com/news/2026/10/06/dafs-india-rss-donations/",
+  "https://www.bellingcat.com/news/middle-east/2026/10/01/viral-google-maps-images-shared-widely-this-week-show-gaza-ruins-we-obtained-more-recent-satellite-imagery/",
+  "https://www.bellingcat.com/news/2026/09/19/christy-kinahans-uae-residence-visa-cancelled/"
+ ],
+ "https://thebell.io/category/rassledovanie": [
+  "https://thebell.io/account/login",
+  "https://thebell.io/assets/docs/the_bell_mediakit.pdf"
  ]
 }

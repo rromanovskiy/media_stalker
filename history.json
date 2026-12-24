@@ -14,7 +14,9 @@
     "title": "ferlosec/geosint",
     "subtitle": "Geolocation OSINT and image verification. Locate, date and check photos.",
     "url": "https://github.com/ferlosec/geosint",
-    "added": 1797958964
+    "added": 1797958964,
+    "category": "GEOINT",
+    "sheeted": true
    }
   ]
  },
@@ -95,25 +97,33 @@
     "title": "Toolbloxindex/Chronos-OSINT",
     "subtitle": "Estimate when audio and video recordings began by matching electrical hum and light flicker to historical power grid measurements. Runs locally.",
     "url": "https://github.com/Toolbloxindex/Chronos-OSINT",
-    "added": 1798045369
+    "added": 1798045369,
+    "category": "Прочее",
+    "sheeted": true
    },
    {
     "title": "johnnyliat/IP-Checkup",
     "subtitle": "让 AI 帮你验 IP｜辨真假家宽、查历史信誉、看网络画像、摸清同段环境。自主调查，独立研判，有据可查。零安装 · 零配置 · 零密钥。",
     "url": "https://github.com/johnnyliat/IP-Checkup",
-    "added": 1798045369
+    "added": 1798045369,
+    "category": "Домены и IP",
+    "sheeted": true
    },
    {
     "title": "dhabaleshwar/cve-poc-engine",
     "subtitle": "Find every public exploit, proof of concept and write-up for a CVE in one search. 29 public sources, no API key, free and open source.",
     "url": "https://github.com/dhabaleshwar/cve-poc-engine",
-    "added": 1798045369
+    "added": 1798045369,
+    "category": "Прочее",
+    "sheeted": true
    },
    {
     "title": "metopq/phonescope",
     "subtitle": "Zero-bloat Global Phone Number OSINT & Metadata Toolkit for Termux (No Root) & Linux — 240+ countries, area-code city lookup, CNAM API & reports",
     "url": "https://github.com/metopq/phonescope",
-    "added": 1798045369
+    "added": 1798045369,
+    "category": "Телефоны",
+    "sheeted": true
    }
   ]
  },
@@ -123,7 +133,124 @@
     "title": "Phrourios/Watchpost",
     "subtitle": "Self-hosted intelligence fusion and operational awareness; living operational twin.",
     "url": "https://github.com/Phrourios/Watchpost",
-    "added": 1798100798
+    "added": 1798100798,
+    "category": "Прочее",
+    "sheeted": true
+   }
+  ],
+  "https://verstka.media/category/article/feed": [
+   {
+    "title": "К чему привыкли россияне в 2026 году?",
+    "subtitle": "Что формировало российскую повседневность в уходящем году и чего станет больше в 2027 году The post К чему привыкли россияне в 2026 году? first appeared on Вёрстка .",
+    "url": "https://verstka.media/k-chemu-privykli-rossiyane-v-2026-godu",
+    "ts": 1798107740,
+    "added": 1798128963
+   }
+  ],
+  "https://istories.media/stories/": [
+   {
+    "title": "«Лосось не зашел». Почему взлетели цены на красную икру",
+    "subtitle": "Разбираемся, как получилось, что 100-граммовая банка стоит 2000 рублей и больше",
+    "url": "https://istories.media/stories/2026/12/24/losos-ne-zashel-pochemu-vzleteli-tseni-na-krasnuyu-ikru/",
+    "added": 1798128963
+   },
+   {
+    "title": "«По людям очень скучаю». Владимир Кара-Мурза о тюрьме, ПАСЕ и жене",
+    "subtitle": "На что рассчитывает российская оппозиция",
+    "url": "https://istories.media/stories/2026/12/24/po-lyudyam-ochen-skuchayu-vladimir-kara-murza-o-tyurme-pase-i-zhene/",
+    "added": 1798128963
+   }
+  ],
+  "https://www.proekt.media/feed/": [
+   {
+    "title": "Человек-легенда",
+    "subtitle": "",
+    "url": "https://www.proekt.media/film/utechki-o-semye-putina/",
+    "ts": 1798112881,
+    "added": 1798128963
+   }
+  ],
+  "https://arctida.io/ru/projects": [
+   {
+    "title": "Что мы узнали о российской Арктике в 2026 году",
+    "subtitle": "Исследования, расследования и другие материалы, которые помогают понять, как меняется регион",
+    "url": "https://arctida.io/ru/projects/impact2026",
+    "ctx": "div.grid.w-full<div.flex.flex-col<div.flex.flex-col<main<section.min-h-screen",
+    "head": "Материалы",
+    "in_main": true,
+    "blob": true,
+    "text": "24.12.2026 Безопасность и милитар... + 7 Импакт Что мы узнали о российской Арктике в 2026 году Исследования, расследования и другие материалы, которые помогают понять, как меняется регион",
+    "added": 1798128963
+   }
+  ],
+  "https://t.me/metlapress": [
+   {
+    "title": "Спонсор семьи Фрадковых отправил детей в Лондон",
+    "subtitle": "Семья российского оборонного поставщика Николая Шутова живет в Великобритании, выяснил для «Сирены» расследователь ФБК Сергей Ежов. Как минимум одна из дочерей бизнесмена получила британское гражданство. Шутов — владелец компаний…",
+    "url": "https://t.me/metlapress/2908",
+    "ts": 1798108754,
+    "added": 1798128963
+   },
+   {
+    "title": "Младшего сына Путина записали на подставную мать",
+    "subtitle": "Иван и Владимир Спиридоновы — дети Владимира Путина и Алины Кабаевой. Вымышленную фамилию им дали в честь прадеда Спиридона, их отчество — Игоревичи. Как выяснил «Проект», у мальчиков по документам еще и разные матери: у Владимира матерью числится…",
+    "url": "https://t.me/metlapress/2911",
+    "ts": 1798126334,
+    "added": 1798128963
+   }
+  ],
+  "https://t.me/zakharovchannel": [
+   {
+    "title": "🫂",
+    "subtitle": "Переживать хмурые времена легче, когда рядом близкие – хотя бы онлайн. Соберите всех в звонке или чате с Paper VPN: купите подписку с выгодой 68 % до 11 января Новый год – время надежд. Когда поводов для радости не слишком много, важно сохранять…",
+    "url": "https://t.me/zakharovchannel/2094",
+    "ts": 1798119617,
+    "added": 1798128963
+   }
+  ],
+  "https://t.me/aviatorshina": [
+   {
+    "title": "Россия предложила ИКАО оценить последствия санкций для мировой авиации и заявила протест против принятия декларации без обсуждения",
+    "subtitle": "Россия предложила ИКАО оценить влияние односторонних ограничений на гражданскую авиацию и создать для этого целевую группу при Секретариате организации. Результаты её работы должны стать основой для рекомендаций по созданию глобального механизма…",
+    "url": "https://t.me/aviatorshina/7806",
+    "ts": 1798105813,
+    "added": 1798128963
+   },
+   {
+    "title": "✈️",
+    "subtitle": "Время полёта над Поволжьем сократится на несколько минут: в самарской зоне заработала свободная маршрутизация С 24 декабря Госкорпорация по ОрВД внедрила воздушное пространство свободной маршрутизации (ВПСМ) во всём районе полётной информации…",
+    "url": "https://t.me/aviatorshina/7807",
+    "ts": 1798111944,
+    "added": 1798128963
+   }
+  ],
+  "https://t.me/irozysk": [
+   {
+    "title": "QuSou",
+    "subtitle": "— бесплатный поисковик и каталог публичных каналов, групп, ботов и постов в Telegram (с фокусом на китайскоязычный сегмент), работающий без регистрации и авторизации. Незаменимый инструмент для SOCMINT-исследований в азиатском сегменте Telegram без необходимости засвечивать собственный аккаунт при…",
+    "url": "https://t.me/irozysk/17758",
+    "ts": 1798102862,
+    "added": 1798128963,
+    "category": "Соцсети",
+    "sheeted": true
+   },
+   {
+    "title": "Browsers & Antidetect",
+    "subtitle": "— это курируемый каталог и справочник по антидетект-браузерам и инструментам для подмены цифровых отпечатков (fingerprinting). Проект помогает исследователям быстро подобрать подходящую среду для анонимной работы и безопасного веб-скрейпинга без утечек данных.",
+    "url": "https://t.me/irozysk/17759",
+    "ts": 1798113754,
+    "added": 1798128963,
+    "category": "Прочее",
+    "sheeted": true
+   },
+   {
+    "title": "Samsung Galaxy S10 отличается от многих телефонов. Это один из немногих телефонов, в который можно установить прошивку nexmon на встроенный Wi-Fi-чип Broadcom,…",
+    "subtitle": "Большинство телефонов NetHunter предоставляют доступ к Kali chroot, HID-атакам, возможно, инструментам Bluetooth, но внутренний Wi-Fi-чип остается заблокированным. В S10 (версия Exynos) используется чип Broadcom BCM4375, и проект nexmon может пропатчить его прошивку.",
+    "url": "https://t.me/irozysk/17760",
+    "ts": 1798124611,
+    "added": 1798128963,
+    "category": "Телефоны",
+    "sheeted": true
    }
   ]
  }
