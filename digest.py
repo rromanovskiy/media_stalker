@@ -435,6 +435,34 @@ def render_tools_page(tools):
             f"{body}</main></body></html>")
 
 
+AUTO_RUNS = os.path.join(HERE, "auto_runs.json")   # времена окончания «дневных» запусков (первый запуск после 18:00)
+LAST_RUN_FILE = os.path.join(HERE, "last_run.txt")
+YELLOW_CUT = None  # граница жёлтого: окончание предпоследнего дневного запуска (None - старое правило «после 18:00»)
+
+
+def last_18():
+    c = NOW.replace(hour=18, minute=0, second=0, microsecond=0)
+    return c - timedelta(days=1) if NOW < c else c
+
+
+def yellow_boundary():
+    """Дневной запуск - первый после последних 18:00 (его же считает за дневной и сам workflow), ручные
+    запуски в течение дня границу не двигают. Жёлтое: всё, что найдено после окончания ПРЕДпоследнего дневного запуска."""
+    try:
+        prev = int("".join(ch for ch in open(LAST_RUN_FILE).read() if ch.isdigit()) or 0)
+    except OSError:
+        prev = 0
+    runs = load_json(AUTO_RUNS, None)
+    if runs is None:  # первый раз: считаем, что последний дневной запуск был сразу после последних 18:00
+        runs = [int(last_18().timestamp()) + 120]
+    runs = [int(x) for x in runs]
+    if prev < last_18().timestamp():  # этот запуск - дневной
+        runs.append(int(time.time()))
+    runs = runs[-6:]
+    save_json(AUTO_RUNS, runs)
+    return runs[-2] if len(runs) >= 2 else None
+
+
 TOOLS_SECTIONS = {"OSINT-инструменты"}       # инструменты из этих разделов копируются в таблицу «Инструменты»
 TOOLS_SHEET = "Инструменты"
 TOOLS_QUEUE = os.path.join(HERE, "tools_queue.json")
@@ -489,7 +517,7 @@ def tool_row(item, day):
             "description": item.get("subtitle") or "", "category": item.get("category") or "Прочее", "url": item["url"]}
 
 
-TRANSLATE_SECTIONS = {"Расследования"}  # английские материалы этих разделов переводим на русский сразу
+TRANSLATE_SECTIONS = {"Расследования", "Утечки"}  # английские материалы этих разделов переводим на русский сразу
 
 
 def is_english(text):
@@ -536,11 +564,30 @@ def enrich(item, section):
         translate_item(item)
 
 
+def proekt_subtitle(item):
+    """Проект: подзаголовок материала это курсивный H2 под заголовком H1 на странице материала
+    (в RSS и в meta description его нет). Для остальных источников не используется."""
+    try:
+        soup = BeautifulSoup(fetch(item["url"]).text, "html.parser")
+        h1 = soup.find("h1")
+        h2 = h1.find_next("h2") if h1 else None
+        text = clean(h2.get_text(" ", strip=True), 300) if h2 else ""
+        if text and len(text) <= 200 and text != item["title"]:
+            item["subtitle"] = text
+        item["sub_fixed"] = True
+    except Exception as e:
+        print(f"[!] Проект, подзаголовок {item.get('url')}: {why(e)}", file=sys.stderr)
+
+
 def fill_subtitle(item):
     """Подзаголовок для новой статьи берём из meta description страницы."""
     if urlparse(item["url"]).netloc == "github.com":
         summarize_repo(item)
         return
+    if urlparse(item["url"]).netloc.endswith("proekt.media"):
+        proekt_subtitle(item)
+        if item.get("subtitle"):
+            return
     if item["subtitle"] or urlparse(item["url"]).netloc in ("t.me", "fbk.info"):
         return
     try:
@@ -1131,6 +1178,45 @@ def from_thebell(url, page):
     return items
 
 
+def from_ddosecrets(url, page):
+    """DDoSecrets: страница-список статей (у самой статьи списка нет). Карточка: ссылка на /article/..., строка
+    «Published by ... on ГГГГ-ММ-ДД чч:мм», усечённое описание. Список не отсортирован по дате, поэтому сортируем сами."""
+    soup = BeautifulSoup(page, "html.parser")
+    items, seen_u = [], set()
+    for a in soup.find_all("a", href=True):
+        link = urljoin(url, a["href"]).split("#")[0].split("?")[0]
+        if not re.match(r"https?://(?:www\.)?ddosecrets\.org/article/[^/]+/?$", link) or link in seen_u:
+            continue
+        title = clean(a.get_text(" ", strip=True), 300)
+        if not title or title.lower().startswith(("read more", "...")):
+            continue
+        card, text = a, ""
+        for _ in range(4):  # поднимаемся до карточки, где есть строка с датой
+            card = card.parent
+            if card is None:
+                break
+            text = card.get_text(" ", strip=True)
+            if "Published by" in text or re.search(r"20\d\d-\d\d-\d\d", text):
+                break
+        seen_u.add(link)
+        item = {"title": title, "subtitle": "", "url": link}
+        m = re.search(r"(20\d\d)-(\d\d)-(\d\d)(?:\s+(\d\d):(\d\d))?", text or "")
+        if m:
+            try:
+                item["ts"] = int(datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                                          int(m.group(4) or 12), int(m.group(5) or 0), tzinfo=timezone.utc).timestamp())
+            except ValueError:
+                pass
+            desc = text[m.end():]
+            desc = re.sub(r"\s*Read more.*$", "", desc, flags=re.S).strip(" .…")
+            desc = re.sub(r"^\W+", "", desc)
+            if len(desc) > 20:
+                item["subtitle"] = clean(desc)
+        items.append(item)
+    items.sort(key=lambda i: i.get("ts", 0), reverse=True)
+    return items[:40]
+
+
 def collect(url, selector=None):
     """Возвращает (способ, элементы). Способ «html» значит: это кандидаты, их ещё нужно отфильтровать."""
     p = urlparse(url)
@@ -1158,6 +1244,10 @@ def collect(url, selector=None):
         return "отдельный разбор Дождя", from_tvrain(url, resp.content)
     if host.endswith("occrp.org"):
         return "отдельный разбор OCCRP", from_occrp(url, resp.text)
+    if host.endswith("ddosecrets.org"):
+        # у статьи списка нет: берём страницу-список статей про Россию (адрес статьи из sources.txt сюда не подходит)
+        lst = "https://ddosecrets.org/country/Russian%20Federation"
+        return "отдельный разбор DDoSecrets", from_ddosecrets(lst, fetch(lst).text)
     if host.endswith("bellingcat.com") and "/category/" in p.path:
         return "отдельный разбор Bellingcat", from_bellingcat(url, resp.text)
     if host.endswith("thebell.io") and "/category/" in p.path:
@@ -1287,6 +1377,8 @@ h2 .n{background:rgba(255,255,255,.22)}
 .sv{position:absolute;right:0;top:8px;border:0;background:none;font-size:21px;line-height:1;cursor:pointer;color:#8a86a3;padding:4px}
 .sv:hover{color:#4a2fc4}
 .sv.on{color:#d99a00}
+.sv.del{right:34px;font-size:17px;top:10px}
+.sv.del:hover{color:#d12b4a}
 .saved-card{background:rgba(255,255,255,.95);border-radius:16px;padding:4px 20px}
 .saved-card ul{margin:0}
 .saved-card li:first-child{border-top:0}
@@ -1330,7 +1422,10 @@ def sort_key(item, day):
     return item.get("ts") or item.get("added") or datetime.fromisoformat(day).timestamp()
 
 
-def flat_block(entries, interactive=True, new_after=None):
+DELETABLE = {"OSINT-инструменты"}  # в этих разделах рядом со звёздочкой крестик: скрыть публикацию (только на странице)
+
+
+def flat_block(entries, interactive=True, new_after=None, deletable=False):
     """Одна общая лента колонки: (источник, публикация) в порядке от новых к старым."""
     parts = ["<div class='flat'><ul>"]
     for src, i in entries:
@@ -1338,6 +1433,8 @@ def flat_block(entries, interactive=True, new_after=None):
         if interactive and i.get("tool"):  # у репозиториев под абзацем ссылка на подробный разбор на странице инструментов
             sub += f"<p><a class='more' href='tools.html#{esc(i['tool'])}' target='_blank' rel='noopener'>Подробный разбор →</a></p>"
         btn = "<button class='sv add' title='Сохранить' aria-label='Сохранить'>☆</button>" if interactive else ""
+        if interactive and deletable:
+            btn += "<button class='sv del' title='Скрыть со страницы' aria-label='Скрыть'>✕</button>"
         parts.append(
             f"<li{' class=\'new\'' if new_after and (i.get('added') or 0) >= new_after else ''} "
             f"data-url='{esc(i['url'])}' data-title='{esc(i['title'])}' "
@@ -1403,10 +1500,28 @@ SAVED_JS = r"""
     });
   }
 
+  var HKEY = 'digest_hidden_v1';
+  function hiddenList() {
+    try { var v = JSON.parse(localStorage.getItem(HKEY) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function applyHidden() {
+    var h = hiddenList();
+    document.querySelectorAll('li[data-url]').forEach(function (li) {
+      if (li.querySelector('.sv.del') && h.indexOf(li.dataset.url) >= 0) li.style.display = 'none';
+    });
+  }
   function refresh() { syncStars(); renderSaved(); }
 
   document.addEventListener('click', function (e) {
     var t = e.target;
+    if (t.classList.contains('del')) {
+      var li0 = t.closest('li'), h = hiddenList();
+      if (h.indexOf(li0.dataset.url) < 0) h.push(li0.dataset.url);
+      try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch (e) {}
+      li0.style.display = 'none';
+      return;
+    }
     if (t.classList.contains('add')) {
       var li = t.closest('li'), url = li.dataset.url, list = load();
       var i = list.findIndex(function (x) { return x.url === url; });
@@ -1440,6 +1555,7 @@ SAVED_JS = r"""
       } catch (err) { alert('Не удалось прочитать список: проверьте, что вставлен весь текст.'); }
     }
   });
+  applyHidden();
   refresh();
 })();
 </script>
@@ -1447,7 +1563,7 @@ SAVED_JS = r"""
 
 
 UNDER_SECTION = {"Авиация": "OSINT-инструменты"}  # раздел показывается в той же колонке, под указанным
-UNDER_SAVED = set()  # разделы, которые показываются не отдельной колонкой, а под «Сохраненным»
+UNDER_SAVED = {"Утечки"}  # разделы, которые показываются не отдельной колонкой, а под «Сохраненным»
 
 
 def hidden(src, item):
@@ -1486,7 +1602,7 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
                         entries.append((sort_key(i, d), u, i))
         entries.sort(key=lambda e: e[0], reverse=True)  # сортировка устойчивая: при равенстве порядок сохраняется
         if entries:
-            col.append(flat_block([(u, i) for _, u, i in entries], interactive, cut.timestamp()))
+            col.append(flat_block([(u, i) for _, u, i in entries], interactive, YELLOW_CUT or cut.timestamp(), sec in DELETABLE))
         col.append("</section>")
         html_of[sec] = "".join(col)
     for sec, h in html_of.items():
@@ -1749,6 +1865,10 @@ def main():
                 if i.get("ai_failed") or d == TODAY:
                     if summarize_repo(i):
                         i["sheeted"] = False  # новое описание уйдёт в таблицу (если строку там удалить)
+    for srcs in history.get(TODAY, {}).values():  # материалы Проекта, найденные сегодня до этой правки
+        for i in srcs:
+            if urlparse(i["url"]).netloc.endswith("proekt.media") and not i.get("sub_fixed"):
+                proekt_subtitle(i)
     for msg in AI_ERRORS[:3]:
         failed.append(("https://api.anthropic.com", msg))
     if results:
@@ -1811,6 +1931,9 @@ def main():
     save_json(STATE, state)
     save_json(HISTORY, history)
     save_json(TOOLS_PATH, TOOLS)
+
+    global YELLOW_CUT
+    YELLOW_CUT = yellow_boundary()
 
     note = ""
     if baselined and not any(history.values()):
