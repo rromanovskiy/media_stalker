@@ -33,15 +33,19 @@ https://t.me/dossiercenter
 https://t.me/investigations
 https://t.me/zakharovchannel
 https://dept.one/category/story/
+https://explainer.one/category/rassledovaniya
+https://substack.com/@therussiansource/posts
  
-[Информационная безопасность]
+[Взломы]
 https://techora.ru/s/kiberincidenty-i-utecki-dannyx-s1512
  
 [Авиация]
 https://www.ixbt.com/news/categories/166
+https://t.me/aviatorshina
  
 [OSINT-инструменты]
 # Новые репозитории GitHub по теме osint (не форки, от 5 звёзд, созданные за последние 14 дней).
 # Условия меняются прямо в адресе, в параметре q.
 https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false
+https://t.me/irozysk
  
