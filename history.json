@@ -137,6 +137,15 @@
     "category": "Мониторинг угроз",
     "sheeted": true,
     "tool": "phrourios-watchpost"
+   },
+   {
+    "title": "AlenAxiom/geolocate-photos",
+    "subtitle": "Навык (agent skill) для ИИ-ассистентов, который определяет, где было сделано фото, скриншот или кадр видео. При достаточных данных он также оценивает точную позицию камеры, направление съёмки и время. Инструмент ориентирован на задачи вроде «图寻», GeoGuessr и GeoOSINT, а поддержка китайских городских и природных сцен в нём, по описанию, шире.",
+    "url": "https://github.com/AlenAxiom/geolocate-photos",
+    "category": "GEOINT",
+    "tool": "alenaxiom-geolocate-photos",
+    "added": 1798134978,
+    "sheeted": true
    }
   ],
   "https://verstka.media/category/article/feed": [
@@ -165,10 +174,11 @@
   "https://www.proekt.media/feed/": [
    {
     "title": "Человек-легенда",
-    "subtitle": "",
+    "subtitle": "Рассказ о том, как прятались Путины",
     "url": "https://www.proekt.media/film/utechki-o-semye-putina/",
     "ts": 1798112881,
-    "added": 1798128963
+    "added": 1798128963,
+    "sub_fixed": true
    }
   ],
   "https://arctida.io/ru/projects": [
@@ -207,6 +217,13 @@
     "url": "https://t.me/zakharovchannel/2094",
     "ts": 1798119617,
     "added": 1798128963
+   },
+   {
+    "title": "Новое слово в защиту Дзержинского сказал лидер фракции «Единой России» в петербургском парламенте Павел Крупник.",
+    "subtitle": "Оправдать палача он решил тезисом, что работа ЧК «кого-то спасала». «Вы что, хотите сказать, что у нас не было контрреволюционеров, которые хотели сместить власть Советов? Конечно, принимались на ходу достаточно серь е зные, ж е сткие, порой, может…",
+    "url": "https://t.me/zakharovchannel/2095",
+    "ts": 1798134265,
+    "added": 1798134978
    }
   ],
   "https://t.me/aviatorshina": [
