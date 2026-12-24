@@ -38,9 +38,9 @@ TIMEOUT = 20
 MAX_NEW_PER_SOURCE = 30
 MAX_SEEN_PER_SOURCE = 2000
 HISTORY_DAYS = 3
-SHEET_SECTIONS = {"Информационная безопасность"}  # эти разделы уходят в Google Таблицу, а не на страницу
+SHEET_SECTIONS = {"Взломы"}  # эти разделы уходят в Google Таблицу, а не на страницу
 SHEET_QUEUE = os.path.join(HERE, "sheet_queue.json")  # что ещё не отправлено в таблицу (на случай сбоя)
-SECTION_DAYS = {"Информационная безопасность": 2}  # у этих разделов срок хранения свой, у остальных HISTORY_DAYS
+SECTION_DAYS = {}  # у этих разделов срок хранения свой, у остальных HISTORY_DAYS
 AI_MODEL = "claude-haiku-5-5"
 MAX_CANDIDATES = 120
 FEED_GUESSES = ["/feed", "/rss", "/feed.xml", "/rss.xml", "/atom.xml", "/index.xml"]
@@ -454,6 +454,56 @@ TG_EXCLUDE = {
 }
 
 
+# Канал, где в ленту нужны только посты о новых инструментах и сервисах. Пост оценивается по баллам:
+#  - «ядро»: слова, которыми называют инструмент или сервис (+3 за каждую группу, максимум 6);
+#  - сигналы новизны: «запустили», «представил», «вышел», «новый», «бесплатно», ссылка на сторонний сайт или GitHub (+1, максимум 3);
+#  - реклама и прочий шум: «#реклама», «erid», «промокод», «розыгрыш», «курс», «вебинар» (минус 6).
+# В ленту попадает пост, у которого есть слово из ядра и сумма баллов не меньше TOOL_MIN_SCORE.
+TOOL_CORE = [
+    r"инструмент", r"сервис", r"утилит", r"плагин|расширени[ея] для|аддон|add-?on", r"приложени", r"платформ",
+    r"парсер|скрапер|сканер|краулер", r"поисковик|поисковая система|агрегатор", r"\bбот\b|телеграм-бот|telegram-бот",
+    r"скрипт|библиотек|open[ -]?source|опенсорс|github", r"\bсайт[а-я]* (?:для|позволяет)|веб-?сервис|онлайн-?сервис",
+]
+TOOL_SIGNALS = [
+    r"запустил|запустили|представил|представила|выпустил|выпустили|вышел|вышла|появил[а-я]*|открыл[а-я]* доступ",
+    r"\bнов(?:ый|ая|ое|ые|ого|ому|ым)\b|\bнов(?:инка|шество)\b", r"бесплатн|без регистрации|доступен|доступна",
+    r"https?://(?!t\.me/)\S+",
+]
+TOOL_NOISE = r"#реклама|реклама|erid|промокод|скидк|розыгрыш|конкурс|курс по|вебинар|запишись|записаться|подпишись"
+TOOL_MIN_SCORE = 4
+TG_TOOLS_ONLY = {"irozysk"}  # каналы, где включён фильтр инструментов и формат «название + 1-2 предложения»
+
+
+def tool_post_score(text):
+    low = text.lower()
+    if re.search(TOOL_NOISE, low):
+        return -1, 0
+    core = sum(1 for p in TOOL_CORE if re.search(p, low))
+    sig = sum(1 for p in TOOL_SIGNALS if re.search(p, low))
+    return core, min(core, 2) * 3 + min(sig, 3)
+
+
+def is_tool_post(text):
+    core, score = tool_post_score(text)
+    return core >= 1 and score >= TOOL_MIN_SCORE
+
+
+def tool_post_item(text, link):
+    """Название и суть из самого поста: первая строка и первые 1-2 предложения после неё, без пересказа."""
+    lines = [l.strip() for l in text.split("\n") if l.strip()]
+    lines = [l for l in lines if not re.fullmatch(r"(?:#\S+\s*)+", l) and not re.fullmatch(r"https?://\S+", l)]
+    if not lines:
+        return None
+    head = re.sub(r"^[^\w«\"“(\[]+", "", lines[0]).strip()  # убираем эмодзи и значки в начале
+    rest = " ".join(lines[1:])
+    sentences = lambda t: [x for x in re.split(r"(?<=[.!?…])\s+", t) if x.strip()]
+    if not rest and len(head) > 120:  # весь пост одной строкой: заголовок это первое предложение
+        sents = sentences(head)
+        head, rest = sents[0], " ".join(sents[1:])
+    sub = " ".join(sentences(rest)[:2])
+    return {"title": clean(head, 160), "subtitle": clean(sub, 300), "url": link}
+
+
 def from_telegram(url):
     """Публичный Telegram-канал читаем через веб-версию t.me/s/<канал>."""
     name = urlparse(url).path.strip("/").split("/")[-1]
@@ -475,6 +525,18 @@ def from_telegram(url):
         if not (a and t and a.get("href")):
             continue
         lines = [l for l in t.get_text("\n", strip=True).split("\n") if l.strip()]
+        if name.lower() in TG_TOOLS_ONLY:
+            if not is_tool_post(t.get_text("\n", strip=True)):
+                continue
+            item = tool_post_item(t.get_text("\n", strip=True), a["href"])
+            if item:
+                tag = w.select_one("time[datetime]")
+                try:
+                    item["ts"] = int(datetime.fromisoformat(tag["datetime"]).timestamp())
+                except Exception:
+                    pass
+                items.append(item)
+            continue
         if lines:
             item = {"title": clean(lines[0], 200), "subtitle": clean(" ".join(lines[1:])), "url": a["href"]}
             tag = w.select_one("time[datetime]")
@@ -483,6 +545,137 @@ def from_telegram(url):
             except Exception:
                 pass
             items.append(item)
+    return items
+
+
+def from_substack(url):
+    """Профиль Substack (substack.com/@имя или /@имя/posts): список записей на странице строится скриптами, но в коде
+    страницы лежат данные профиля (номер и адрес публикации). Записи берём из публикации автора: сначала JSON архива
+    с подзаголовками, затем RSS, затем список записей профиля по его номеру."""
+    handle = urlparse(url).path.strip("/").split("/")[0].lstrip("@")
+    bases, user_id, name = [], None, None
+    try:
+        page = fetch("https://substack.com/@" + handle).text
+        m = re.search(r'id="preloads-json"[^>]*>(.*?)</script>', page, re.S)
+        prof = (json.loads(m.group(1)).get("profile") or {}) if m else {}
+        user_id = prof.get("id")
+        pub = prof.get("primaryPublication") or {}
+        name = pub.get("name")
+        if pub.get("custom_domain"):
+            bases.append("https://" + pub["custom_domain"])
+        if pub.get("subdomain"):
+            bases.append(f"https://{pub['subdomain']}.substack.com")
+    except Exception:
+        pass
+    if f"https://{handle}.substack.com" not in bases:
+        bases.append(f"https://{handle}.substack.com")
+
+    def rows(data):
+        items = []
+        for d in data or []:
+            link, title = d.get("canonical_url"), clean(d.get("title"), 300)
+            if link and title:
+                item = {"title": title, "subtitle": clean(d.get("subtitle") or d.get("description")), "url": link}
+                try:
+                    item["ts"] = int(datetime.fromisoformat(d["post_date"].replace("Z", "+00:00")).timestamp())
+                except Exception:
+                    pass
+                items.append(item)
+        return items
+
+    items = []
+    for base in bases:
+        try:
+            items = rows(fetch(base + "/api/v1/archive?sort=new&limit=15").json())
+        except Exception:
+            items = []
+        if not items:
+            try:
+                parsed = feedparser.parse(fetch(base + "/feed").content)
+                items = from_feed(parsed)
+                name = name or parsed.feed.get("title")
+            except Exception:
+                items = []
+        if items:
+            break
+    if not items and user_id:
+        try:
+            data = fetch(f"https://substack.com/api/v1/profile/posts?profile_user_id={user_id}&limit=15").json()
+            items = rows(data.get("posts") if isinstance(data, dict) else data)
+        except Exception:
+            items = []
+    if items:
+        LABELS[url] = clean(name or handle, 60)
+    return items
+
+
+def from_explainer(url, page):
+    """explainer.one (Next.js): карточки материалов лежат в данных страницы, в HTML-ссылок на них нет. Для каждой
+    карточки: ссылка /materials/<адрес>, заголовок (h3), лид (p) и дата публикации. Если данных нет, запасной разбор по HTML."""
+    text = page.decode("utf-8", "replace") if isinstance(page, bytes) else page
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', text)
+    blob = "".join(json.loads('"' + c + '"') for c in chunks)
+    marks = list(re.finditer(r'"href":"(/materials/[^"]+)"', blob))
+    unq = lambda g: json.loads('"' + g + '"')
+    items, seen_u = [], set()
+    for n, m in enumerate(marks):
+        chunk = blob[m.start(): marks[n + 1].start() if n + 1 < len(marks) else m.start() + 6000]
+        link = urljoin(url, m.group(1))
+        h = re.search(r'"h\d",null,\{[^{}]*"children":"((?:[^"\\]|\\.)*)"', chunk)
+        p = re.search(r'"p",null,\{[^{}]*"children":"((?:[^"\\]|\\.)*)"', chunk)
+        title = clean(unq(h.group(1)), 300) if h else ""
+        if not title:
+            alt = re.search(r'"alt":"((?:[^"\\]|\\.)*)"', chunk)
+            title = clean(unq(alt.group(1)), 300) if alt else ""
+        if not title or link in seen_u:
+            continue
+        seen_u.add(link)
+        item = {"title": title, "subtitle": clean(unq(p.group(1))) if p else "", "url": link}
+        d = re.search(r'"date":"(\d{4}-\d{2}-\d{2}T[^"]+)"', chunk)
+        if d:
+            try:
+                item["ts"] = int(datetime.fromisoformat(d.group(1).replace("Z", "+00:00")).timestamp())
+            except Exception:
+                pass
+        items.append(item)
+    return items or explainer_dom(url, page)
+
+
+EXPLAINER_PAGE = re.compile(r"^/materials/[^/]+/?$")
+
+
+def explainer_dom(url, page):
+    """Запасной разбор по HTML-ссылкам /materials/<адрес>. Карточка это рубрика, заголовок и лид; рубрику
+    («Расследования» и подобные короткие подписи) и дату отбрасываем."""
+    soup = BeautifulSoup(page, "html.parser")
+    host = urlparse(url).netloc
+    hrefs = {}
+    for a in soup.find_all("a", href=True):
+        link = urljoin(url, a["href"]).split("#")[0].split("?")[0]
+        p = urlparse(link)
+        if p.netloc == host and EXPLAINER_PAGE.match(p.path):
+            hrefs.setdefault(link, []).append(a)
+
+    def story_links(node):
+        out = set()
+        for a in node.find_all("a", href=True):
+            link = urljoin(url, a["href"]).split("#")[0].split("?")[0]
+            if link in hrefs:
+                out.add(link)
+        return out
+
+    items = []
+    for link, anchors in hrefs.items():
+        node = anchors[0]
+        while node.parent is not None and node.parent.name not in ("body", "html", "[document]", "main") \
+                and len(story_links(node.parent)) <= 1:
+            node = node.parent
+        lines = [clean(l, 400) for l in node.get_text("\n", strip=True).split("\n") if l.strip()]
+        lines = [l for l in lines if not re.fullmatch(r"\d{1,2}[ .][\w.]+ ?\d{0,4}", l)]
+        if len(lines) >= 3 and len(lines[0]) <= 25 and len(lines[0].split()) <= 2:
+            lines = lines[1:]  # первая короткая строка это рубрика
+        if lines:
+            items.append({"title": lines[0], "subtitle": clean(" ".join(lines[1:])), "url": link})
     return items
 
 
@@ -756,6 +949,8 @@ def collect(url, selector=None):
         return "поиск GitHub", from_github_search(url)
     if host.endswith("techora.ru"):
         return "отдельный разбор techora", techora_items(url)  # без ИИ
+    if host.endswith("substack.com") and p.path.startswith("/@"):
+        return "отдельный разбор Substack", from_substack(url)
     resp = fetch(url)
     if host.endswith("fbk.info") and "investigations" in p.path:
         return "данные страницы", from_fbk(url, resp.text)
@@ -765,6 +960,8 @@ def collect(url, selector=None):
         return "отдельный разбор Дождя", from_tvrain(url, resp.content)
     if host.endswith("occrp.org"):
         return "отдельный разбор OCCRP", from_occrp(url, resp.text)
+    if host.endswith("explainer.one") and p.path.startswith("/category/"):
+        return "отдельный разбор Explainer", from_explainer(url, resp.content)
     if host.endswith("dept.one") and p.path.startswith("/category/story"):
         return "отдельный разбор Dept", from_dept(url, resp.content)
     if host.endswith("ixbt.com") and "/news/categories/" in p.path:
@@ -875,6 +1072,8 @@ li a:hover{text-decoration:underline}
 li p{margin:4px 0 0;color:#4b4960;font-size:14px;line-height:1.45}
 .stack{display:flex;flex-direction:column;gap:32px}
 .flat .more{font-size:13px;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.top .sheetbtn{margin:2px 0 0;white-space:nowrap}
 .sheetbtn{display:inline-block;margin:4px 0 18px;padding:9px 16px;border-radius:8px;background:#1f2937;color:#fff;text-decoration:none;font-weight:600}
 .sheetbtn:hover{background:#374151}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:start}
@@ -1099,9 +1298,10 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
     if note:
         body.append(f"<div class='empty'>{esc(note)}</div>")
     sheet_url = os.getenv("SHEET_URL")
+    sheet_btn = ""
     if interactive and sheet_url and SHEET_SECTIONS:
-        body.append(f"<p><a class='sheetbtn' href='{esc(sheet_url)}' target='_blank' rel='noopener'>"
-                    f"{esc(next(iter(SHEET_SECTIONS)))} →</a></p>")
+        sheet_btn = (f"<a class='sheetbtn' href='{esc(sheet_url)}' target='_blank' rel='noopener'>"
+                     f"{esc(next(iter(SHEET_SECTIONS)))} →</a>")
     body.append("<div class='grid'>" + "".join(cols) + "</div>")
     if interactive and report:
         rows = []
@@ -1130,8 +1330,8 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
         "<meta name='robots' content='noindex, nofollow'>"
         "<title>Media Stalker</title>"
         f"<style>{CSS}</style></head><body><main>"
-        "<h1>Media Stalker</h1>"
-        f"<p class='sub'>Обновлено {NOW:%d.%m.%Y в %H:%M} (Прага)</p>"
+        "<div class='top'><div><h1>Media Stalker</h1>"
+        f"<p class='sub'>Обновлено {NOW:%d.%m.%Y в %H:%M} (Прага)</p></div>{sheet_btn}</div>"
         + "".join(body)
         + "</main>" + (SAVED_JS if interactive else "") + "</body></html>"
     )
