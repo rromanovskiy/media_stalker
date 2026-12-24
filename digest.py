@@ -305,6 +305,9 @@ TOOLS_PATH = os.path.join(HERE, "tools.json")
 TOOLS = {}  # id репозитория -> {name, url, date, short, long}: подробные разборы, хранятся постоянно
 
 
+AI_ERRORS = []  # причины сбоев ИИ за этот запуск (показываем знаком «!» в шапке)
+
+
 def summarize_repo(item):
     """Новый репозиторий GitHub: читаем описание и README, Claude пишет по-русски (1) короткий абзац, он идёт
     в ленту вместо подзаголовка, и (2) подробный разбор, он сохраняется на странице tools.html, а в ленте
@@ -326,6 +329,7 @@ def summarize_repo(item):
         pass
     desc = item.get("subtitle") or ""
     if not (desc or readme):
+        print(f"[!] ИИ-разбор {name}: нет ни описания, ни README", file=sys.stderr)
         return
     prompt = (
         "Ниже описание и README нового репозитория GitHub по теме OSINT (разведка по открытым источникам).\n"
@@ -344,12 +348,13 @@ def summarize_repo(item):
         'Ответ: только JSON-объект {"short": "...", "long": "...", "category": "..."}.\n\n'
         f"Репозиторий: {name}\nОписание: {desc or '-'}\n\nREADME:\n{readme or '(нет)'}"
     )
+    reason = "пустой ответ"
     for attempt in range(2):
         try:
             r = requests.post(
                 "https://api.anthropic.com/v1/messages",
                 headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                json={"model": AI_MODEL, "max_tokens": 2500, "messages": [{"role": "user", "content": prompt}]},
+                json={"model": AI_MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}]},
                 timeout=90,
             )
             r.raise_for_status()
@@ -359,6 +364,7 @@ def summarize_repo(item):
             short, long_ = (data.get("short") or "").strip(), (data.get("long") or "").strip()
             if short:
                 item["subtitle"] = short
+                item.pop("ai_failed", None)
                 if data.get("category"):
                     item["category"] = clean(str(data["category"]), 40)
                 if long_:
@@ -366,10 +372,15 @@ def summarize_repo(item):
                     item["tool"] = tid
                     TOOLS[tid] = {"name": name, "url": item["url"], "date": f"{NOW:%d.%m.%Y}",
                                   "added": int(time.time()), "short": short, "long": long_}
-                return
+                return True
+            reason = "ИИ ответил без текста разбора"
         except Exception as e:
-            print(f"[!] ИИ-разбор {name}: {why(e)}", file=sys.stderr)
+            reason = why(e)
+        print(f"[!] ИИ-разбор {name}: {reason}", file=sys.stderr)
         time.sleep(3)
+    item["ai_failed"] = True  # повторим при следующем запуске
+    AI_ERRORS.append(f"ИИ-разбор {name}: {reason}")
+    return False
 
 
 def tool_body(text):
@@ -1727,6 +1738,19 @@ def main():
         rep["sample"] = [i["title"] for i in new[:2]]
         state[src] = list(dict.fromkeys(urls + known))[:MAX_SEEN_PER_SOURCE]
 
+    # повтор ИИ-разбора: инструменты, у которых он не получился (метка ai_failed), и сегодняшние репозитории без разбора
+    for d, srcs in history.items():
+        for src, its in srcs.items():
+            if section_of.get(src) not in TOOLS_SECTIONS:
+                continue
+            for i in its:
+                if urlparse(i["url"]).netloc != "github.com" or i.get("tool"):
+                    continue
+                if i.get("ai_failed") or d == TODAY:
+                    if summarize_repo(i):
+                        i["sheeted"] = False  # новое описание уйдёт в таблицу (если строку там удалить)
+    for msg in AI_ERRORS[:3]:
+        failed.append(("https://api.anthropic.com", msg))
     if results:
         day = history.setdefault(TODAY, {})
         for src, items in results.items():
