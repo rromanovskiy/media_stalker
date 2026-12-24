@@ -131,11 +131,12 @@
   "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
    {
     "title": "Phrourios/Watchpost",
-    "subtitle": "Self-hosted intelligence fusion and operational awareness; living operational twin.",
+    "subtitle": "Watchpost — self-hosted разведывательная доска с открытым кодом (AGPL-3.0). По таймеру она читает RSS/Atom-ленты и каталог CISA KEV, проверяет заданные вами цели и сводит данные в одно JSON-хранилище с веб-интерфейсом на loopback-адресе. Помогает следить за событиями, сопоставлять уязвимости с учтёнными активами и оценивать влияние на зависимости; работает на стандартной библиотеке Python 3.11+ без облака и телеметрии.",
     "url": "https://github.com/Phrourios/Watchpost",
     "added": 1798100798,
-    "category": "Прочее",
-    "sheeted": true
+    "category": "Мониторинг угроз",
+    "sheeted": true,
+    "tool": "phrourios-watchpost"
    }
   ],
   "https://verstka.media/category/article/feed": [
