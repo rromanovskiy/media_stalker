@@ -1,75 +1,4 @@
 {
- "2026-12-21": {
-  "https://verstka.media/category/article/feed": [
-   {
-    "title": "Поборы, подвалы и «бабломойка». Как устроено элитное подразделение беспилотных войск «Рубикон»",
-    "subtitle": "Бойцов секретного отряда хорошо снабжают, но избивают, отбирают деньги и не разрешают уйти после годового спецконтракта The post Поборы, подвалы и «бабломойка». Как устроено элитное подразделение беспилотных войск «Рубикон» first appeared on Вёрстка…",
-    "url": "https://verstka.media/kak-ustroeno-elitnoe-podrazdelenie-bespilotnyh-voisk-rubikon",
-    "ts": 1797843113,
-    "added": 1797872550
-   }
-  ],
-  "https://istories.media/stories/": [
-   {
-    "title": "ВСУ всерьез взялись за железнодорожный Крымский мост. Он обречен?",
-    "subtitle": "Разбираемся, устоит ли мост в случае новых атак",
-    "url": "https://istories.media/stories/2026/12/21/vsu-vserez-vzyalis-za-zheleznodorozhnii-krimskii-most-on-obrechen/",
-    "added": 1797872550
-   },
-   {
-    "title": "Реальное число убийств в России может быть в пять раз выше официального, самоубийств — в два раза",
-    "subtitle": "В 2025 году от домашнего насилия могли погибнуть порядка 2,3 тыс. женщин и девочек. Это одно убийство каждые четыре часа",
-    "url": "https://istories.media/stories/2026/12/21/realnoe-chislo-ubiistv-i-samoubiistv/",
-    "added": 1797872550
-   },
-   {
-    "title": "«Холодно, темно, все бесит»",
-    "subtitle": "В декабре в домах Киева тепла не бывает сутками. Как выживает город под ударами России",
-    "url": "https://istories.media/stories/2026/12/21/kholodno-temno-vse-besit/",
-    "added": 1797872550
-   }
-  ],
-  "https://metla.press/": [
-   {
-    "title": "Партия с КГБ",
-    "subtitle": "Как обогащаются депутаты Госдумы, связанные в прошлом с КГБ.",
-    "url": "https://metla.press/2026/partiya-s-kgb/",
-    "ts": 1797789857,
-    "added": 1797872550
-   }
-  ],
-  "https://t.me/metlapress": [
-   {
-    "title": "Как обогащаются депутаты Госдумы, связанные в прошлом с КГБ",
-    "subtitle": "https://metla.press/2026/partiya-s-kgb/",
-    "url": "https://t.me/metlapress/2903",
-    "ts": 1797790063,
-    "added": 1797872550
-   },
-   {
-    "title": "Большое голосование «Метлы»! Ваши любимые эксперты, СМИ и расследователи:",
-    "subtitle": "https://forms.gle/DkGDxgY5ov7ebeVD9 Кому доверяете? Кто авторитетнее? Чьи материалы самые важные и интересные? Чтобы проголосовать, нужно войти в форму, используя свой аккаунт Google. Так мы защищаем опрос от накруток. Но голосование анонимное, мы…",
-    "url": "https://t.me/metlapress/2904",
-    "ts": 1797844817,
-    "added": 1797872550
-   },
-   {
-    "title": "Илан Шор — протеже главного раввина и главы Федерации еврейских общин России",
-    "subtitle": "Беглый молдавский олигарх Илан Шор помогает российским властям обходить санкции с помощью его платежной системы А7. Шор при этом находится под протекцией Романа Абрамовича. Два источника Financial Times утверждают, что первыми порекомендовали Шора…",
-    "url": "https://t.me/metlapress/2905",
-    "ts": 1797854849,
-    "added": 1797872550
-   }
-  ],
-  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
-   {
-    "title": "Toolbloxindex/ROUTEKEY",
-    "subtitle": "Global GPS-free driving video geolocation from OpenStreetMap road geometry.",
-    "url": "https://github.com/Toolbloxindex/ROUTEKEY",
-    "added": 1797872550
-   }
-  ]
- },
  "2026-12-22": {
   "https://t.me/metlapress": [
    {
@@ -185,6 +114,16 @@
     "subtitle": "Zero-bloat Global Phone Number OSINT & Metadata Toolkit for Termux (No Root) & Linux — 240+ countries, area-code city lookup, CNAM API & reports",
     "url": "https://github.com/metopq/phonescope",
     "added": 1798045369
+   }
+  ]
+ },
+ "2026-12-24": {
+  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
+   {
+    "title": "Phrourios/Watchpost",
+    "subtitle": "Self-hosted intelligence fusion and operational awareness; living operational twin.",
+    "url": "https://github.com/Phrourios/Watchpost",
+    "added": 1798100798
    }
   ]
  }
