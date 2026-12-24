@@ -35,6 +35,7 @@ https://t.me/zakharovchannel
 https://dept.one/category/story/
 https://explainer.one/category/rassledovaniya
 https://substack.com/@therussiansource/posts
+https://www.youtube.com/@proekt_media/videos
 https://www.bellingcat.com/category/news/
 https://thebell.io/category/rassledovanie
  
@@ -50,4 +51,7 @@ https://t.me/aviatorshina
 # Условия меняются прямо в адресе, в параметре q.
 https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false
 https://t.me/irozysk
+ 
+[Утечки]
+https://ddosecrets.org/article/russian-birth-marriage-and-divorce-databases
  
