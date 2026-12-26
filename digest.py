@@ -435,32 +435,17 @@ def render_tools_page(tools):
             f"{body}</main></body></html>")
 
 
-AUTO_RUNS = os.path.join(HERE, "auto_runs.json")   # времена окончания «дневных» запусков (первый запуск после 18:00)
-LAST_RUN_FILE = os.path.join(HERE, "last_run.txt")
-YELLOW_CUT = None  # граница жёлтого: окончание предпоследнего дневного запуска (None - старое правило «после 18:00»)
-
-
-def last_18():
-    c = NOW.replace(hour=18, minute=0, second=0, microsecond=0)
-    return c - timedelta(days=1) if NOW < c else c
+YELLOW_CUT = None  # граница жёлтого (время), считается в yellow_boundary()
 
 
 def yellow_boundary():
-    """Дневной запуск - первый после последних 18:00 (его же считает за дневной и сам workflow), ручные
-    запуски в течение дня границу не двигают. Жёлтое: всё, что найдено после окончания ПРЕДпоследнего дневного запуска."""
-    try:
-        prev = int("".join(ch for ch in open(LAST_RUN_FILE).read() if ch.isdigit()) or 0)
-    except OSError:
-        prev = 0
-    runs = load_json(AUTO_RUNS, None)
-    if runs is None:  # первый раз: считаем, что последний дневной запуск был сразу после последних 18:00
-        runs = [int(last_18().timestamp()) + 120]
-    runs = [int(x) for x in runs]
-    if prev < last_18().timestamp():  # этот запуск - дневной
-        runs.append(int(time.time()))
-    runs = runs[-6:]
-    save_json(AUTO_RUNS, runs)
-    return runs[-2] if len(runs) >= 2 else None
+    """Жёлтое = найдено роботом сегодня. В 18:00 по Праге всё, что найдено в предыдущие дни, гаснет.
+    До 18:00 ещё жёлтое найденное вчера (его погасят в сегодняшние 18:00), после 18:00 только найденное сегодня.
+    Важна дата находки, время суток не важно; ручные запуски границу не двигают."""
+    day0 = NOW.replace(hour=0, minute=0, second=0, microsecond=0)
+    if NOW.hour < 18:
+        day0 -= timedelta(days=1)
+    return int(day0.timestamp())
 
 
 TOOLS_SECTIONS = {"OSINT-инструменты"}       # инструменты из этих разделов копируются в таблицу «Инструменты»
