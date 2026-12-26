@@ -1,111 +1,4 @@
 {
- "2026-12-23": {
-  "https://verstka.media/category/article/feed": [
-   {
-    "title": "Свыше 500 дел: что погрануправления ФСБ ищут в соцсетях и переписках россиян",
-    "subtitle": "«Дискредитирующие» лайки и комментарии находят во время мониторинга или осмотра телефона на КПП The post Свыше 500 дел: что погрануправления ФСБ ищут в соцсетях и переписках россиян first appeared on Вёрстка .",
-    "url": "https://verstka.media/svyshe-500-del-chto-pogranupravleniya-fsb-ishhut-v-soczsetyah-i-perepiskah-rossiyan",
-    "ts": 1798019233,
-    "added": 1798045369
-   }
-  ],
-  "https://istories.media/stories/": [
-   {
-    "title": "Сквоттинг по-путински",
-    "subtitle": "Как инвестор из окружения братьев Ротенбергов спровоцировал масштабные уличные столкновения в Берлине",
-    "url": "https://istories.media/stories/2026/12/23/skvotting-po-putinski/",
-    "added": 1798045369
-   }
-  ],
-  "https://t.me/metlapress": [
-   {
-    "title": "Паспорта «за заслуги» перед Сербией потребуют отнять",
-    "subtitle": "Сербское гражданство в ускоренном порядке «в интересах республики» с начала войны получил ряд чиновников, силовиков, представителей бизнеса, а также члены их семей. Еврокомиссия потребует , чтобы принятые после 2021 года решения пересмотрели.…",
-    "url": "https://t.me/metlapress/2907",
-    "ts": 1798026220,
-    "added": 1798045369
-   }
-  ],
-  "https://www.youtube.com/playlist?list=PLNJFUkCCIG7xovl9sCclp7w423KKD-PTb": [
-   {
-    "title": "Секретные игры офицеров ФСБ. Генералы в ярости! Опасное хобби чекистов| Расследование. Центр «Досье»",
-    "subtitle": "Новое расследование Центра «Досье» о том, во что и зачем играют российские силовики. В 2020 году внутри ФСБ сформировалось закрытое сообщество геймеров. Они сами придумывают друг для друга сюжетные квесты, чтобы оттачивать кибердетективные навыки.…",
-    "url": "https://www.youtube.com/watch?v=WguWpIluDDM",
-    "ts": 1798012812,
-    "added": 1798045369
-   }
-  ],
-  "https://t.me/dossiercenter": [
-   {
-    "title": "Маленькие войны. Как генералы планируют боевые действия, играя в ролевые игры Напряжение между Россией и НАТО достигло почти максимального градуса. Как стороны готовятся к вероятной войне? Масштабное…",
-    "subtitle": "",
-    "url": "https://t.me/dossiercenter/460",
-    "ts": 1798013941,
-    "added": 1798045369
-   }
-  ],
-  "https://t.me/investigations": [
-   {
-    "title": "Happy holidays to everyone.",
-    "subtitle": "I have multiple investigations scheduled to publish after New Year’s. My website will finally go live around then. Also I recently hired my first full-time analyst. Will be looking to grow my team in 2027.",
-    "url": "https://t.me/investigations/380",
-    "ts": 1797970573,
-    "added": 1798045369
-   }
-  ],
-  "https://t.me/zakharovchannel": [
-   {
-    "title": "О рандомности «белых списков».",
-    "subtitle": "Когда «белые списки» сайтов только появились в 2025 году, было много рассуждений, что это хитрый план гаражных дедов: под предлогом борьбы с беспилотниками отключать мобильный интернет, оставлять доступными только проверенные суверенные сервисы – и…",
-    "url": "https://t.me/zakharovchannel/2092",
-    "ts": 1798036791,
-    "added": 1798045369
-   }
-  ],
-  "https://www.ixbt.com/news/categories/166": [
-   {
-    "title": "Российский ответ Boeing 737 и Airbus A320: «Аэрофлот» оформил контракт на 108 лайнеров МС-21 — первые поставки ожидаются в 2027 году",
-    "subtitle": "«Аэрофлот» планирует получать до 34 самолётов в год",
-    "url": "https://www.ixbt.com/news/2026/12/23/rossiiskii-otvet-boeing-737-i-airbus-a320-aeroflot-oformil-kontrakt-na-108-lainerov-ms-21-pervye-postavki-ozidaiutsia-v-2027-godu.html",
-    "ts": 1798043400,
-    "added": 1798045369
-   }
-  ],
-  "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
-   {
-    "title": "Toolbloxindex/Chronos-OSINT",
-    "subtitle": "Estimate when audio and video recordings began by matching electrical hum and light flicker to historical power grid measurements. Runs locally.",
-    "url": "https://github.com/Toolbloxindex/Chronos-OSINT",
-    "added": 1798045369,
-    "category": "Прочее",
-    "sheeted": true
-   },
-   {
-    "title": "johnnyliat/IP-Checkup",
-    "subtitle": "让 AI 帮你验 IP｜辨真假家宽、查历史信誉、看网络画像、摸清同段环境。自主调查，独立研判，有据可查。零安装 · 零配置 · 零密钥。",
-    "url": "https://github.com/johnnyliat/IP-Checkup",
-    "added": 1798045369,
-    "category": "Домены и IP",
-    "sheeted": true
-   },
-   {
-    "title": "dhabaleshwar/cve-poc-engine",
-    "subtitle": "Find every public exploit, proof of concept and write-up for a CVE in one search. 29 public sources, no API key, free and open source.",
-    "url": "https://github.com/dhabaleshwar/cve-poc-engine",
-    "added": 1798045369,
-    "category": "Прочее",
-    "sheeted": true
-   },
-   {
-    "title": "metopq/phonescope",
-    "subtitle": "Zero-bloat Global Phone Number OSINT & Metadata Toolkit for Termux (No Root) & Linux — 240+ countries, area-code city lookup, CNAM API & reports",
-    "url": "https://github.com/metopq/phonescope",
-    "added": 1798045369,
-    "category": "Телефоны",
-    "sheeted": true
-   }
-  ]
- },
  "2026-12-24": {
   "https://api.github.com/search/repositories?q=topic:osint+stars:>=5+fork:false": [
    {
@@ -309,5 +202,6 @@
     "sheeted": true
    }
   ]
- }
+ },
+ "2026-12-26": {}
 }
