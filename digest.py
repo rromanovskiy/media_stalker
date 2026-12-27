@@ -1551,11 +1551,19 @@ UNDER_SECTION = {"Авиация": "OSINT-инструменты"}  # разде
 UNDER_SAVED = {"Утечки"}  # разделы, которые показываются не отдельной колонкой, а под «Сохраненным»
 
 
+def digest_day():
+    """Дата «дня дайджеста»: меняется в 18:00 по Праге, а не в полночь. По ней решаем, какие дни ещё хранить."""
+    return (NOW if NOW.hour >= 18 else NOW - timedelta(days=1)).date()
+
+
 def hidden(src, item):
     """Не показываем Shorts и старые видео YouTube (попали в ленту при смене источника)."""
     if "/shorts/" in item["url"]:
         return True
-    return "youtube.com" in src and bool(item.get("ts")) and item["ts"] < NOW.timestamp() - HISTORY_DAYS * 86400
+    if "youtube.com" in src and item.get("ts"):  # старые видео: тот же срок, что у остальных, смена в 18:00
+        first = datetime.combine(digest_day() - timedelta(days=HISTORY_DAYS - 1), datetime.min.time(), tzinfo=TZ)
+        return item["ts"] < first.timestamp()
+    return False
 
 
 def render_page(history, section_of, note="", failed=(), interactive=True, report=None):
@@ -1871,7 +1879,8 @@ def main():
         for src, its in history[d].items():
             pos = {u: n for n, u in enumerate(state.get(src, []))}
             its.sort(key=lambda i: pos.get(i["url"], 10**9))
-    history = {d: history[d] for d in sorted(history)[-HISTORY_DAYS:]}
+    keep_from = (digest_day() - timedelta(days=HISTORY_DAYS - 1)).isoformat()  # старые дни уходят только в 18:00
+    history = {d: history[d] for d in sorted(history) if d >= keep_from}
     for n in set(SECTION_DAYS.values()):  # короткий срок для отдельных разделов
         keep = set(sorted(history)[-n:])
         for d in history:
