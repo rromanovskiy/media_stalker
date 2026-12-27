@@ -26,7 +26,8 @@
     "category": "Фреймворк",
     "tool": "x0arch-sonde",
     "added": 1798218185,
-    "sheeted": true
+    "sheeted": true,
+    "in_sheet": true
    }
   ],
   "https://t.me/irozysk": [
@@ -37,7 +38,8 @@
     "ts": 1798182160,
     "added": 1798218185,
     "category": "Прочее",
-    "sheeted": true
+    "sheeted": true,
+    "in_sheet": true
    },
    {
     "title": "Работа по открытым источникам (OSINT) в сфере изучения неопознанных аномальных явлений (UAP) давно вышла за рамки любительских форумов. Сегодня аналитики,…",
@@ -46,7 +48,8 @@
     "ts": 1798210987,
     "added": 1798218185,
     "category": "Изображения",
-    "sheeted": true
+    "sheeted": true,
+    "in_sheet": true
    }
   ]
  },
@@ -68,7 +71,8 @@
     "category": "Игровые читы",
     "tool": "unknownkile-hunt-showdown-menu",
     "added": 1798304553,
-    "sheeted": true
+    "sheeted": true,
+    "in_sheet": true
    }
   ]
  },
@@ -99,7 +103,8 @@
     "category": "Мессенджеры",
     "tool": "osintcommunity-tgtoys",
     "added": 1798365535,
-    "sheeted": true
+    "sheeted": true,
+    "in_sheet": true
    }
   ],
   "https://t.me/zakharovchannel": [
@@ -118,7 +123,8 @@
     "url": "https://t.me/irozysk/17757",
     "ts": 1798095598,
     "added": 1798392430,
-    "category": "Прочее"
+    "category": "Прочее",
+    "in_sheet": true
    },
    {
     "title": "Однако запрет на размещение рекламы в Telegram с 1 января 2027 года затронет не только маркетинг, но и ряд прикладных методик OSINT и киберрасследований.…",
@@ -126,7 +132,8 @@
     "url": "https://t.me/irozysk/17767",
     "ts": 1798200252,
     "added": 1798392430,
-    "category": "Соцсети"
+    "category": "Соцсети",
+    "in_sheet": true
    },
    {
     "title": "Создал OSINTbro Extractor — автоматизированное извлечение данных из текста.",
@@ -134,7 +141,8 @@
     "url": "https://t.me/irozysk/17772",
     "ts": 1798364890,
     "added": 1798392430,
-    "category": "Телефоны"
+    "category": "Телефоны",
+    "in_sheet": true
    }
   ]
  }
