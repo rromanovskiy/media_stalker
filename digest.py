@@ -648,11 +648,13 @@ def ai_is_tool(item):
     боте, приложении или другом ресурсе. True/False; без ключа или при сбое False (сбой виден знаком «!»)."""
     key = os.getenv("ANTHROPIC_API_KEY")
     if not key:
-        return False
-    prompt = ("Это пост из телеграм-канала про OSINT и поиск информации. Рассказывает ли он о конкретном инструменте, "
-              "сервисе, программе, утилите, боте, приложении, сайте-ресурсе или базе для поиска и анализа информации "
-              "(а не новость, не разбор случая, не реклама курса или услуги, не размышление)? "
-              "Ответь одним словом: ДА или НЕТ.\n\n" + item.get("ai_text", ""))
+        return bool(item.get("kw"))  # без ИИ остаётся только подсказка по ключевым словам
+    prompt = ("Это пост из телеграм-канала про OSINT и поиск информации. Ответь ДА, только если пост представляет "
+              "КОНКРЕТНЫЙ инструмент, сервис, программу, утилиту, бота, приложение, расширение, сайт-ресурс или базу "
+              "для поиска и анализа информации: у него есть название или ссылка, и сказано, что он делает. "
+              "Ответь НЕТ, если это новость, аналитика, рассуждение, разбор случая или расследование, обзор событий, "
+              "реклама курса или услуги, даже если в тексте мельком встречаются слова «инструмент», «инструментарий», "
+              "«сервис», «платформа» или «приложение». Ответь одним словом: ДА или НЕТ.\n\n" + item.get("ai_text", ""))
     for attempt in range(2):
         try:
             r = requests.post(
@@ -669,7 +671,7 @@ def ai_is_tool(item):
             time.sleep(3)
     print(f"[!] ИИ-оценка поста {item.get('url')}: {reason}", file=sys.stderr)
     AI_ERRORS.append(f"ИИ-оценка поста: {reason}")
-    return False
+    return bool(item.get("kw"))  # ИИ не ответил: берём по ключевым словам, сбой виден знаком «!»
 
 
 def tool_post_item(text, link):
@@ -711,13 +713,13 @@ def from_telegram(url):
         lines = [l for l in t.get_text("\n", strip=True).split("\n") if l.strip()]
         if name.lower() in TG_TOOLS_ONLY:
             full = t.get_text("\n", strip=True)
-            maybe = not is_tool_post(full)
-            if maybe and re.search(TOOL_NOISE, full.lower()):
+            kw = is_tool_post(full)
+            if re.search(TOOL_NOISE, full.lower()):
                 continue  # явная реклама
             item = tool_post_item(full, a["href"])
             if item:
-                if maybe:  # слов-ключей нет: решит ИИ, но только для новых постов (см. main)
-                    item["maybe"], item["ai_text"] = True, full[:1800]
+                # слово-ключ только подсказка: окончательно решает ИИ, прочитав текст (для новых постов, см. main)
+                item["maybe"], item["kw"], item["ai_text"] = True, kw, full[:1800]
                 tag = w.select_one("time[datetime]")
                 try:
                     item["ts"] = int(datetime.fromisoformat(tag["datetime"]).timestamp())
@@ -1446,9 +1448,6 @@ def sort_key(item, day):
     return item.get("ts") or item.get("added") or datetime.fromisoformat(day).timestamp()
 
 
-DELETABLE = {"OSINT-инструменты"}  # в этих разделах рядом со звёздочкой крестик: скрыть публикацию (только на странице)
-
-
 def flat_block(entries, interactive=True, new_after=None, deletable=False):
     """Одна общая лента колонки: (источник, публикация) в порядке от новых к старым."""
     parts = ["<div class='flat'><ul>"]
@@ -1634,7 +1633,7 @@ def render_page(history, section_of, note="", failed=(), interactive=True, repor
                         entries.append((sort_key(i, d), u, i))
         entries.sort(key=lambda e: e[0], reverse=True)  # сортировка устойчивая: при равенстве порядок сохраняется
         if entries:
-            col.append(flat_block([(u, i) for _, u, i in entries], interactive, YELLOW_CUT or cut.timestamp(), sec in DELETABLE))
+            col.append(flat_block([(u, i) for _, u, i in entries], interactive, YELLOW_CUT or cut.timestamp(), True))
         col.append("</section>")
         html_of[sec] = "".join(col)
     for sec, h in html_of.items():
@@ -1885,8 +1884,8 @@ def main():
         for i in new:
             if i.get("maybe") and not ai_is_tool(i):
                 continue
-            i.pop("maybe", None)
-            i.pop("ai_text", None)
+            for k in ("maybe", "kw", "ai_text"):
+                i.pop(k, None)
             kept.append(i)
         new = kept[:MAX_NEW_PER_SOURCE]
         if extra:
@@ -1928,8 +1927,8 @@ def main():
             fresh = [i for i in items if i["url"] not in have]
             for i in fresh:
                 i["added"] = int(time.time())  # когда робот нашёл (если даты публикации нет)
-                i.pop("maybe", None)
-                i.pop("ai_text", None)
+                for k in ("maybe", "kw", "ai_text"):
+                    i.pop(k, None)
             day[src] = fresh + day.get(src, [])  # свежие сверху
     # порядок как на сайте-источнике: в state[src] адреса идут в порядке страницы (новые первыми)
     for d in history:
