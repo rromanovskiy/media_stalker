@@ -612,13 +612,14 @@ TOOL_CORE = [
     r"инструмент", r"сервис", r"утилит", r"плагин|расширени[ея] для|аддон|add-?on", r"приложени", r"платформ",
     r"парсер|скрапер|сканер|краулер", r"поисковик|поисковая система|агрегатор", r"\bбот\b|телеграм-бот|telegram-бот",
     r"скрипт|библиотек|open[ -]?source|опенсорс|github", r"\bсайт[а-я]* (?:для|позволяет)|веб-?сервис|онлайн-?сервис",
+    r"программ[аыуе]|\bсофт\b|приложени|нейросет|\bии-(?:инструмент|сервис|бот|ассистент)",
 ]
 TOOL_SIGNALS = [
     r"запустил|запустили|представил|представила|выпустил|выпустили|вышел|вышла|появил[а-я]*|открыл[а-я]* доступ",
     r"\bнов(?:ый|ая|ое|ые|ого|ому|ым)\b|\bнов(?:инка|шество)\b", r"бесплатн|без регистрации|доступен|доступна",
     r"https?://(?!t\.me/)\S+",
 ]
-TOOL_NOISE = r"#реклама|реклама|erid|промокод|скидк|розыгрыш|конкурс|курс по|вебинар|запишись|записаться|подпишись"
+TOOL_NOISE = r"#реклама|реклама|erid|промокод|скидк|розыгрыш|конкурс|курс по|вебинар|запишись|записаться"
 TOOL_MIN_SCORE = 4
 TG_TOOLS_ONLY = {"irozysk"}  # каналы, где включён фильтр инструментов и формат «название + 1-2 предложения»
 
@@ -632,9 +633,43 @@ def tool_post_score(text):
     return core, min(core, 2) * 3 + min(sig, 3)
 
 
+TOOL_STRONG = r"инструмент|утилит|плагин|расширени[ея] для|аддон|add-?on|парсер|скрапер|сканер|краулер|open[ -]?source|опенсорс|github"
+
+
 def is_tool_post(text):
-    core, score = tool_post_score(text)
-    return core >= 1 and score >= TOOL_MIN_SCORE
+    """Пост берём, если в тексте назван инструмент, сервис, программа, утилита, бот, приложение и т.п.
+    Новизну не оцениваем. Исключаем только явную рекламу."""
+    core, _ = tool_post_score(text)
+    return core >= 1
+
+
+def ai_is_tool(item):
+    """Пост без слов-ключей: ИИ читает текст и решает, рассказывает ли он об инструменте, сервисе, программе,
+    боте, приложении или другом ресурсе. True/False; без ключа или при сбое False (сбой виден знаком «!»)."""
+    key = os.getenv("ANTHROPIC_API_KEY")
+    if not key:
+        return False
+    prompt = ("Это пост из телеграм-канала про OSINT и поиск информации. Рассказывает ли он о конкретном инструменте, "
+              "сервисе, программе, утилите, боте, приложении, сайте-ресурсе или базе для поиска и анализа информации "
+              "(а не новость, не разбор случая, не реклама курса или услуги, не размышление)? "
+              "Ответь одним словом: ДА или НЕТ.\n\n" + item.get("ai_text", ""))
+    for attempt in range(2):
+        try:
+            r = requests.post(
+                "https://api.anthropic.com/v1/messages",
+                headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                json={"model": AI_MODEL, "max_tokens": 10, "messages": [{"role": "user", "content": prompt}]},
+                timeout=60,
+            )
+            r.raise_for_status()
+            ans = "".join(b.get("text", "") for b in r.json().get("content", [])).strip().upper()
+            return ans.startswith("ДА")
+        except Exception as e:
+            reason = why(e)
+            time.sleep(3)
+    print(f"[!] ИИ-оценка поста {item.get('url')}: {reason}", file=sys.stderr)
+    AI_ERRORS.append(f"ИИ-оценка поста: {reason}")
+    return False
 
 
 def tool_post_item(text, link):
@@ -675,10 +710,14 @@ def from_telegram(url):
             continue
         lines = [l for l in t.get_text("\n", strip=True).split("\n") if l.strip()]
         if name.lower() in TG_TOOLS_ONLY:
-            if not is_tool_post(t.get_text("\n", strip=True)):
-                continue
-            item = tool_post_item(t.get_text("\n", strip=True), a["href"])
+            full = t.get_text("\n", strip=True)
+            maybe = not is_tool_post(full)
+            if maybe and re.search(TOOL_NOISE, full.lower()):
+                continue  # явная реклама
+            item = tool_post_item(full, a["href"])
             if item:
+                if maybe:  # слов-ключей нет: решит ИИ, но только для новых постов (см. main)
+                    item["maybe"], item["ai_text"] = True, full[:1800]
                 tag = w.select_one("time[datetime]")
                 try:
                     item["ts"] = int(datetime.fromisoformat(tag["datetime"]).timestamp())
@@ -1735,6 +1774,9 @@ def sheet_row(item, day):
     return {"date": f"{when:%d.%m.%Y}", "title": item["title"], "subtitle": item.get("subtitle") or "", "url": item["url"]}
 
 
+SHEET_ERRORS = []  # причины сбоев отправки в Google Таблицу за этот запуск
+
+
 def push_sheet(queue, sheet=None):
     """Отправляет накопленные строки в Google Таблицу (скрипт Apps Script принимает их и ставит наверх).
     Возвращает оставшуюся очередь: пустую при успехе, прежнюю при ошибке, чтобы ничего не потерялось."""
@@ -1743,6 +1785,7 @@ def push_sheet(queue, sheet=None):
         return queue
     if not (hook and token):
         print("[!] Таблица: не заданы SHEET_WEBHOOK и SHEET_TOKEN, строки ждут в очереди", file=sys.stderr)
+        SHEET_ERRORS.append("не заданы SHEET_WEBHOOK и SHEET_TOKEN")
         return queue
     try:
         payload = {"token": token, "rows": queue}
@@ -1754,8 +1797,10 @@ def push_sheet(queue, sheet=None):
             print(f"Таблица: отправлено {len(queue)}, добавлено новых {data.get('added')}")
             return []
         print(f"[!] Таблица: ответ скрипта {data}", file=sys.stderr)
+        SHEET_ERRORS.append(f"скрипт ответил {data.get('error') or data}")
     except Exception as e:
         print(f"[!] Таблица: не удалось отправить ({e}), строки ждут в очереди", file=sys.stderr)
+        SHEET_ERRORS.append(f"не удалось отправить: {why(e)}")
     return queue
 
 
@@ -1835,7 +1880,15 @@ def main():
                 new = [i for i in unseen if i.get("in_main")]
         else:
             new = unseen
-        new = new[:MAX_NEW_PER_SOURCE]
+        # посты без слов-ключей (канал инструментов): новые отдаём ИИ на оценку, служебные поля убираем
+        kept = []
+        for i in new:
+            if i.get("maybe") and not ai_is_tool(i):
+                continue
+            i.pop("maybe", None)
+            i.pop("ai_text", None)
+            kept.append(i)
+        new = kept[:MAX_NEW_PER_SOURCE]
         if extra:
             have = {i["url"] for i in new}
             new += [i for i in extra if i["url"] not in have]
@@ -1857,11 +1910,13 @@ def main():
                     continue
                 if i.get("ai_failed") or d == TODAY:
                     if summarize_repo(i):
-                        i["sheeted"] = False  # новое описание уйдёт в таблицу (если строку там удалить)
+                        i.pop("in_sheet", None)  # новое описание уйдёт в таблицу (если строку там удалить)
     for srcs in history.get(TODAY, {}).values():  # материалы Проекта, найденные сегодня до этой правки
         for i in srcs:
             if urlparse(i["url"]).netloc.endswith("proekt.media") and not i.get("sub_fixed"):
                 proekt_subtitle(i)
+    for msg in SHEET_ERRORS[:2]:
+        failed.append(("https://docs.google.com/spreadsheets", msg))
     for msg in AI_ERRORS[:3]:
         failed.append(("https://api.anthropic.com", msg))
     if results:
@@ -1873,6 +1928,8 @@ def main():
             fresh = [i for i in items if i["url"] not in have]
             for i in fresh:
                 i["added"] = int(time.time())  # когда робот нашёл (если даты публикации нет)
+                i.pop("maybe", None)
+                i.pop("ai_text", None)
             day[src] = fresh + day.get(src, [])  # свежие сверху
     # порядок как на сайте-источнике: в state[src] адреса идут в порядке страницы (новые первыми)
     for d in history:
@@ -1913,13 +1970,21 @@ def main():
     for d in sorted(history, reverse=True):
         for src, its in history[d].items():
             if section_of.get(src) in TOOLS_SECTIONS:
-                cand += [(d, i) for i in its if not i.get("sheeted") and i["url"] not in have_t]
+                cand += [(d, i) for i in its if not i.get("in_sheet") and i["url"] not in have_t]
     rows = []
     for d, i in cand:
         i["category"] = tool_category(i)
-        i["sheeted"] = True  # дальше строка живёт в очереди, пока не уйдёт в таблицу
         rows.append(tool_row(i, d))
-    tq = push_sheet(rows + tq, TOOLS_SHEET)
+    sending = rows + tq
+    tq = push_sheet(sending, TOOLS_SHEET)
+    if sending and not tq:  # таблица подтвердила приём: только теперь помечаем (повторы таблица сама отбрасывает по ссылке)
+        sent = {r["url"] for r in sending}
+        for d in history:
+            for src, its in history[d].items():
+                if section_of.get(src) in TOOLS_SECTIONS:
+                    for i in its:
+                        if i["url"] in sent:
+                            i["in_sheet"] = True
     save_json(TOOLS_QUEUE, tq)
 
     save_json(STATE, state)
